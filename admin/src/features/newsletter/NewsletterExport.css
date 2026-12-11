@@ -1,0 +1,927 @@
+/* =========================================================
+   SUE ADMIN - NEWSLETTER CSV EXPORT MANAGEMENT
+========================================================= */
+
+.newsletter-export {
+    --ne-surface: var(--color-surface, #ffffff);
+    --ne-background: var(--color-background, #f6f8f7);
+    --ne-text: var(--color-text, #18251f);
+    --ne-muted: var(--color-text-muted, #68766e);
+    --ne-border: var(--color-border, #e0e7e3);
+    --ne-primary: var(--color-primary, #245b43);
+    --ne-radius: var(--radius-lg, 12px);
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    gap: 22px;
+
+    color: var(--ne-text);
+}
+
+.newsletter-export *,
+.newsletter-export *::before,
+.newsletter-export *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   1. HEADER
+========================================================= */
+
+.newsletter-export__header {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+    padding: 22px;
+
+    background: var(--ne-surface);
+
+    border: 1px solid var(--ne-border);
+    border-radius: var(--ne-radius);
+}
+
+.newsletter-export__heading-icon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    background: #e5efe8;
+    color: #245b43;
+
+    border-radius: 13px;
+}
+
+.newsletter-export__eyebrow {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--ne-primary);
+
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.newsletter-export__header h2 {
+    margin: 0;
+
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.newsletter-export__header p {
+    max-width: 720px;
+    margin: 7px 0 0;
+
+    color: var(--ne-muted);
+
+    font-size: 0.84rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   2. PRIVACY NOTICE
+========================================================= */
+
+.newsletter-export__notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+    padding: 20px;
+
+    background: #eef6f0;
+    color: #315d46;
+
+    border: 1px solid #d8e8dc;
+    border-radius: var(--ne-radius);
+}
+
+.newsletter-export__notice-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.newsletter-export__notice h3 {
+    margin: 0 0 8px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.newsletter-export__notice p,
+.newsletter-export__notice li {
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+.newsletter-export__notice p {
+    margin: 0;
+}
+
+.newsletter-export__notice ul {
+    margin: 10px 0;
+    padding-left: 19px;
+}
+
+.newsletter-export__notice li + li {
+    margin-top: 5px;
+}
+
+/* =========================================================
+   3. PANELS AND LAYOUT
+========================================================= */
+
+.newsletter-export__layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.9fr)
+        minmax(0, 1.1fr);
+
+    align-items: start;
+
+    gap: 20px;
+}
+
+.newsletter-export__panel {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 20px;
+    padding: 22px;
+
+    background: var(--ne-surface);
+
+    border: 1px solid var(--ne-border);
+    border-radius: var(--ne-radius);
+}
+
+.newsletter-export__panel-heading {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+}
+
+.newsletter-export__step {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    flex-shrink: 0;
+
+    background: #e5efe8;
+    color: #245b43;
+
+    border-radius: 9px;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.newsletter-export__panel-heading h3 {
+    margin: 0;
+
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.newsletter-export__panel-heading p {
+    margin: 5px 0 0;
+
+    color: var(--ne-muted);
+
+    font-size: 0.79rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   4. FORM CONTROLS
+========================================================= */
+
+.newsletter-export__control {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+}
+
+.newsletter-export__control > label {
+    font-size: 0.83rem;
+    font-weight: 600;
+}
+
+.newsletter-export__control select {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 10px 13px;
+
+    background: var(--ne-surface);
+    color: var(--ne-text);
+
+    border: 1px solid var(--ne-border);
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.newsletter-export__control select:disabled {
+    background: var(--ne-background);
+    opacity: 0.75;
+    cursor: not-allowed;
+}
+
+.newsletter-export__control select[aria-invalid='true'] {
+    border-color: #b42318;
+}
+
+.newsletter-export__field-error {
+    margin: 0;
+
+    color: #b42318;
+
+    font-size: 0.76rem;
+    line-height: 1.6;
+}
+
+.newsletter-export__muted {
+    margin: 0;
+
+    color: var(--ne-muted);
+
+    font-size: 0.76rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   5. FILE FORMAT
+========================================================= */
+
+.newsletter-export__format {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    gap: 12px;
+    padding: 15px;
+
+    background: var(--ne-background);
+
+    border: 1px solid var(--ne-border);
+    border-radius: 10px;
+}
+
+.newsletter-export__file-icon {
+    display: grid;
+    place-items: center;
+
+    width: 39px;
+    height: 39px;
+
+    flex-shrink: 0;
+
+    background: var(--ne-surface);
+    color: var(--ne-primary);
+
+    border: 1px solid var(--ne-border);
+    border-radius: 9px;
+}
+
+.newsletter-export__format > div {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+    gap: 5px;
+}
+
+.newsletter-export__format strong {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.newsletter-export__format > div > span {
+    color: var(--ne-muted);
+    font-size: 0.74rem;
+}
+
+.newsletter-export__file-tag {
+    padding: 5px 8px;
+
+    background: #e5efe8;
+    color: #245b43;
+
+    border-radius: 6px;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+/* =========================================================
+   6. CONFIRMATION
+========================================================= */
+
+.newsletter-export__confirmation {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 11px;
+    padding: 14px;
+
+    background: var(--ne-background);
+
+    border: 1px solid var(--ne-border);
+    border-radius: 9px;
+
+    cursor: pointer;
+}
+
+.newsletter-export__confirmation input {
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    margin: 3px 0 0;
+
+    accent-color: var(--ne-primary);
+}
+
+.newsletter-export__confirmation input:disabled {
+    cursor: not-allowed;
+}
+
+.newsletter-export__confirmation span {
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   7. BUTTONS
+========================================================= */
+
+.newsletter-export__actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.newsletter-export__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 15px;
+
+    background: var(--ne-surface);
+    color: var(--ne-text);
+
+    border: 1px solid var(--ne-border);
+    border-radius: 8px;
+
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.newsletter-export__button:hover:not(:disabled) {
+    background: var(--ne-background);
+}
+
+.newsletter-export__button--primary {
+    background: var(--ne-primary);
+    color: #ffffff;
+
+    border-color: var(--ne-primary);
+}
+
+.newsletter-export__button--primary:hover:not(:disabled) {
+    background: #194b35;
+    border-color: #194b35;
+}
+
+.newsletter-export__button--danger {
+    background: #b42318;
+    color: #ffffff;
+
+    border-color: #b42318;
+}
+
+.newsletter-export__button--danger:hover:not(:disabled) {
+    background: #912018;
+    border-color: #912018;
+}
+
+.newsletter-export__button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.newsletter-export__button:focus-visible,
+.newsletter-export__control select:focus-visible,
+.newsletter-export__confirmation input:focus-visible {
+    outline: 3px solid var(--ne-primary);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   8. PROGRESS
+========================================================= */
+
+.newsletter-export__progress {
+    display: flex;
+    align-items: center;
+
+    gap: 15px;
+    padding: 18px;
+
+    background: #f0f6fc;
+
+    border: 1px solid #d7e5f4;
+    border-radius: var(--ne-radius);
+
+    color: #315477;
+}
+
+.newsletter-export__spinner {
+    width: 27px;
+    height: 27px;
+
+    flex-shrink: 0;
+
+    border: 3px solid #cbdced;
+    border-top-color: #315477;
+    border-radius: 50%;
+
+    animation:
+        newsletter-export-spin
+        850ms linear infinite;
+}
+
+@keyframes newsletter-export-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.newsletter-export__progress-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.newsletter-export__progress strong {
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.newsletter-export__progress p {
+    margin: 5px 0 0;
+
+    font-size: 0.77rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   9. ERROR FEEDBACK
+========================================================= */
+
+.newsletter-export__feedback {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+    padding: 18px;
+
+    border: 1px solid var(--ne-border);
+    border-radius: var(--ne-radius);
+}
+
+.newsletter-export__feedback > svg {
+    flex-shrink: 0;
+}
+
+.newsletter-export__feedback--error {
+    background: #fff2f1;
+    color: #9e2c22;
+
+    border-color: #f1d4d0;
+}
+
+.newsletter-export__feedback--neutral {
+    background: var(--ne-background);
+    color: var(--ne-text);
+}
+
+.newsletter-export__feedback-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.newsletter-export__feedback h4 {
+    margin: 0;
+
+    font-size: 0.87rem;
+    font-weight: 700;
+}
+
+.newsletter-export__feedback p {
+    margin: 7px 0 13px;
+
+    font-size: 0.8rem;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   10. EMPTY AND ACCESS STATES
+========================================================= */
+
+.newsletter-export__empty,
+.newsletter-export__access {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+    padding: 35px 20px;
+
+    text-align: center;
+}
+
+.newsletter-export__empty {
+    min-height: 280px;
+
+    background: var(--ne-background);
+
+    border: 1px dashed var(--ne-border);
+    border-radius: 10px;
+}
+
+.newsletter-export__access {
+    min-height: 300px;
+
+    background: var(--ne-surface);
+
+    border: 1px solid var(--ne-border);
+    border-radius: var(--ne-radius);
+}
+
+.newsletter-export__large-icon {
+    display: grid;
+    place-items: center;
+
+    width: 65px;
+    height: 65px;
+
+    background: #e5efe8;
+    color: #245b43;
+
+    border-radius: 17px;
+}
+
+.newsletter-export__empty h4,
+.newsletter-export__access h3 {
+    margin: 0;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.newsletter-export__empty p,
+.newsletter-export__access p {
+    max-width: 340px;
+    margin: 0;
+
+    color: var(--ne-muted);
+
+    font-size: 0.8rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   11. EXPORT RESULT
+========================================================= */
+
+.newsletter-export__result {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 17px;
+}
+
+.newsletter-export__result-header {
+    display: flex;
+    align-items: center;
+
+    min-width: 0;
+    gap: 12px;
+    padding: 15px;
+
+    background: var(--ne-background);
+
+    border: 1px solid var(--ne-border);
+    border-radius: 10px;
+}
+
+.newsletter-export__result-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    background: #e5efe8;
+    color: #245b43;
+
+    border-radius: 11px;
+}
+
+.newsletter-export__result-name {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+}
+
+.newsletter-export__result-name strong {
+    font-size: 0.84rem;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+.newsletter-export__result-name > span {
+    color: var(--ne-muted);
+    font-size: 0.74rem;
+}
+
+.newsletter-export__ready-tag {
+    padding: 5px 9px;
+
+    background: #e5f4eb;
+    color: #17663c;
+
+    border-radius: 999px;
+
+    font-size: 0.72rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   12. EXPORT METADATA
+========================================================= */
+
+.newsletter-export__metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+    margin: 0;
+}
+
+.newsletter-export__field {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 8px;
+    padding: 13px;
+
+    border: 1px solid var(--ne-border);
+    border-radius: 9px;
+}
+
+.newsletter-export__field dt {
+    color: var(--ne-muted);
+
+    font-size: 0.73rem;
+    font-weight: 500;
+}
+
+.newsletter-export__field dd {
+    margin: 0;
+
+    color: var(--ne-text);
+
+    font-size: 0.83rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   13. CONTINUATION
+========================================================= */
+
+.newsletter-export__continuation,
+.newsletter-export__zero {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 11px;
+    padding: 14px;
+
+    background: #f0f6fc;
+    color: #315477;
+
+    border: 1px solid #d7e5f4;
+    border-radius: 9px;
+}
+
+.newsletter-export__continuation > svg,
+.newsletter-export__zero > svg {
+    flex-shrink: 0;
+}
+
+.newsletter-export__continuation--warning,
+.newsletter-export__zero {
+    background: #fff7e7;
+    color: #865b12;
+
+    border-color: #f1e1b8;
+}
+
+.newsletter-export__continuation--success {
+    background: #eef7f0;
+    color: #25603d;
+
+    border-color: #d7e9dc;
+}
+
+.newsletter-export__continuation strong {
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.newsletter-export__continuation p,
+.newsletter-export__zero p {
+    margin: 5px 0 0;
+
+    font-size: 0.76rem;
+    line-height: 1.7;
+}
+
+.newsletter-export__zero p {
+    margin: 0;
+}
+
+.newsletter-export__download-note {
+    margin: 0;
+
+    color: var(--ne-primary);
+
+    font-size: 0.76rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   14. RESET CONFIRMATION
+========================================================= */
+
+.newsletter-export__reset-confirmation {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+    padding: 17px;
+
+    background: #fff7e7;
+    color: #865b12;
+
+    border: 1px solid #f1e1b8;
+    border-radius: 10px;
+}
+
+.newsletter-export__reset-confirmation h4 {
+    margin: 0;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.newsletter-export__reset-confirmation p {
+    margin: 0;
+
+    font-size: 0.79rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   15. RESPONSIVE LAYOUT
+========================================================= */
+
+@media (max-width: 1100px) {
+    .newsletter-export__layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .newsletter-export {
+        gap: 16px;
+    }
+
+    .newsletter-export__header,
+    .newsletter-export__panel,
+    .newsletter-export__notice {
+        padding: 17px;
+    }
+
+    .newsletter-export__progress {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+
+    .newsletter-export__progress-content {
+        flex-basis: calc(100% - 45px);
+    }
+
+    .newsletter-export__header h2 {
+        font-size: 1.12rem;
+    }
+
+    .newsletter-export__heading-icon {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (max-width: 480px) {
+    .newsletter-export__metadata {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .newsletter-export__actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .newsletter-export__actions
+    .newsletter-export__button {
+        width: 100%;
+    }
+
+    .newsletter-export__result-header {
+        flex-wrap: wrap;
+    }
+
+    .newsletter-export__notice {
+        flex-direction: column;
+    }
+
+    .newsletter-export__empty {
+        min-height: 230px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .newsletter-export *,
+    .newsletter-export *::before,
+    .newsletter-export *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,1160 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Dynamic Book Grid Stylesheet
+   File: src/components/books/BookGrid.css
+   ========================================================= */
+
+/* =========================================================
+   GRID ROOT
+   ========================================================= */
+
+.sue-book-grid {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 1.5rem;
+}
+
+/* =========================================================
+   GRID HEADER
+   ========================================================= */
+
+.sue-book-grid-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: 1rem;
+}
+
+.sue-book-grid-header-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 0.5rem;
+}
+
+.sue-book-grid-heading {
+    margin: 0;
+
+    color: var(--color-heading,
+            #1d3523);
+
+    font-family: var(--font-heading,
+            Georgia,
+            serif);
+
+    font-size: clamp(1.375rem,
+            2.5vw,
+            2rem);
+
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.025em;
+}
+
+.sue-book-grid-description {
+    max-width: 650px;
+
+    margin: 0;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   VIEW TOGGLE
+   ========================================================= */
+
+.sue-book-grid-view-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+
+    gap: 3px;
+
+    padding: 3px;
+
+    border: 1px solid var(--color-border,
+            #dcdcd1);
+
+    border-radius: var(--radius-md,
+            8px);
+
+    background: var(--color-surface-cream,
+            #f8f5ee);
+}
+
+.sue-book-grid-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 5px;
+
+    background: transparent;
+
+    color: var(--color-text-muted,
+            #72776d);
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease;
+}
+
+.sue-book-grid-view-button svg {
+    width: 18px;
+    height: 18px;
+
+    stroke-width: 1.75;
+}
+
+.sue-book-grid-view-button:not(:disabled):hover {
+    background: var(--color-primary-light,
+            #dce5d4);
+
+    color: var(--color-primary);
+}
+
+.sue-book-grid-view-button--active,
+.sue-book-grid-view-button--active:not(:disabled):hover {
+    background: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+}
+
+.sue-book-grid-view-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   GRID ITEMS
+   ========================================================= */
+
+.sue-book-grid-items {
+    display: grid;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+
+    gap: clamp(0.875rem,
+            1.5vw,
+            1.5rem);
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.sue-book-grid-items--grid {
+    grid-template-columns:
+        repeat(var(--book-grid-columns, 4),
+            minmax(0, 1fr));
+}
+
+.sue-book-grid-item {
+    display: flex;
+    align-items: stretch;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+.sue-book-grid-item>* {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+}
+
+.sue-book-grid-card {
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+}
+
+/* =========================================================
+   LIST VIEW
+
+   Uses the existing BookCard component with a wider,
+   horizontal presentation.
+   ========================================================= */
+
+.sue-book-grid-items--list {
+    grid-template-columns:
+        minmax(0, 1fr);
+
+    gap: 1rem;
+}
+
+.sue-book-grid-card--list {
+    display: grid;
+
+    grid-template-columns:
+        minmax(140px, 190px) minmax(0, 1fr);
+
+    align-items: stretch;
+
+    gap: 1.25rem;
+
+    min-height: 220px;
+}
+
+/*
+ * BookCard compatibility selectors.
+ * These target the common media and content containers.
+ */
+
+.sue-book-grid-card--list:is(.sue-book-card-media,
+    .sue-book-card-image-wrapper,
+    .sue-book-card-cover-wrapper) {
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+
+    aspect-ratio: auto;
+}
+
+.sue-book-grid-card--list:is(.sue-book-card-media,
+    .sue-book-card-image-wrapper,
+    .sue-book-card-cover-wrapper) img {
+    max-height: 250px;
+
+    object-fit: contain;
+}
+
+.sue-book-grid-card--list:is(.sue-book-card-content,
+    .sue-book-card-body,
+    .sue-book-card-details) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 1.25rem 1.25rem 1.25rem 0;
+}
+
+/* =========================================================
+   LOADING CONTAINER
+   ========================================================= */
+
+.sue-book-grid-loading {
+    width: 100%;
+    min-width: 0;
+}
+
+.sue-book-grid-skeleton-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border-light,
+            #e8e5dc);
+
+    border-radius: var(--radius-card,
+            10px);
+
+    background: var(--color-surface-cream,
+            #f8f5ee);
+}
+
+.sue-book-grid-skeleton-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    padding: 1.25rem;
+
+    background: var(--color-background-sage,
+            #e8e9db);
+}
+
+.sue-book-grid-skeleton-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    gap: 0.75rem;
+
+    padding: 1rem;
+}
+
+/* =========================================================
+   SKELETON ANIMATION
+   ========================================================= */
+
+.sue-book-grid-skeleton {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-sm,
+            5px);
+
+    background: #e3e1d7;
+}
+
+.sue-book-grid-skeleton::after {
+    position: absolute;
+
+    inset: 0;
+
+    content: '';
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.6),
+            transparent);
+
+    transform: translateX(-100%);
+
+    animation:
+        sue-book-grid-shimmer 1.6s infinite;
+}
+
+@keyframes sue-book-grid-shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* =========================================================
+   SKELETON ELEMENTS
+   ========================================================= */
+
+.sue-book-grid-skeleton--cover {
+    width: 78%;
+
+    max-height: 100%;
+
+    aspect-ratio: 2 / 3;
+
+    background: #d3d8c9;
+
+    box-shadow:
+        3px 4px 8px rgba(29, 53, 35, 0.08);
+}
+
+.sue-book-grid-skeleton--category {
+    width: 55%;
+    height: 10px;
+}
+
+.sue-book-grid-skeleton--title {
+    width: 95%;
+    height: 17px;
+}
+
+.sue-book-grid-skeleton--author {
+    width: 70%;
+    height: 12px;
+}
+
+.sue-book-grid-skeleton--price {
+    width: 45%;
+    height: 16px;
+
+    margin-top: 0.25rem;
+}
+
+.sue-book-grid-skeleton--button {
+    width: 100%;
+    height: 40px;
+
+    margin-top: auto;
+}
+
+/* =========================================================
+   LIST VIEW SKELETON
+   ========================================================= */
+
+.sue-book-grid-items--list .sue-book-grid-skeleton-card {
+    display: grid;
+
+    grid-template-columns:
+        minmax(140px, 190px) minmax(0, 1fr);
+
+    min-height: 220px;
+}
+
+.sue-book-grid-items--list .sue-book-grid-skeleton-media {
+    height: 100%;
+
+    aspect-ratio: auto;
+}
+
+.sue-book-grid-items--list .sue-book-grid-skeleton-content {
+    justify-content: center;
+
+    gap: 1rem;
+
+    padding: 1.5rem;
+}
+
+.sue-book-grid-items--list .sue-book-grid-skeleton--title {
+    max-width: 320px;
+}
+
+.sue-book-grid-items--list .sue-book-grid-skeleton--button {
+    max-width: 220px;
+
+    margin-top: 0.5rem;
+}
+
+/* =========================================================
+   EMPTY AND ERROR STATES
+   ========================================================= */
+
+.sue-book-grid-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 400px;
+
+    gap: 1.125rem;
+
+    padding: 3rem 1.5rem;
+
+    border: 1px dashed var(--color-border-dark,
+            #b9c0b2);
+
+    border-radius: var(--radius-card,
+            10px);
+
+    background: var(--color-surface-cream,
+            #f8f5ee);
+
+    text-align: center;
+}
+
+.sue-book-grid-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 82px;
+    height: 82px;
+
+    border-radius: 50%;
+
+    background: var(--color-primary-light,
+            #dce5d4);
+
+    color: var(--color-primary,
+            #3b592d);
+}
+
+.sue-book-grid-state-icon svg {
+    width: 36px;
+    height: 36px;
+
+    stroke-width: 1.5;
+}
+
+.sue-book-grid-state-icon--error {
+    background: var(--color-error-light,
+            #fbe9e9);
+
+    color: var(--color-error,
+            #b44242);
+}
+
+.sue-book-grid-state-heading {
+    margin: 0;
+
+    color: var(--color-heading,
+            #1d3523);
+
+    font-family: var(--font-heading);
+
+    font-size: clamp(1.375rem,
+            3vw,
+            1.875rem);
+
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.sue-book-grid-state-description {
+    max-width: 420px;
+
+    margin: 0;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    line-height: 1.8;
+}
+
+.sue-book-grid-state-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.75rem;
+
+    margin-top: 0.375rem;
+}
+
+/* =========================================================
+   SHARED BUTTONS
+   ========================================================= */
+
+.sue-book-grid-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.625rem;
+
+    min-height: 44px;
+
+    padding: 0.75rem 1.25rem;
+
+    border: 1px solid transparent;
+
+    border-radius: var(--radius-button,
+            8px);
+
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.sue-book-grid-button svg {
+    flex: 0 0 auto;
+
+    width: 17px;
+    height: 17px;
+
+    stroke-width: 1.75;
+}
+
+.sue-book-grid-button--primary {
+    border-color: var(--color-primary,
+            #3b592d);
+
+    background: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+}
+
+.sue-book-grid-button--primary:not(:disabled):hover {
+    border-color: var(--color-primary-hover,
+            #304b25);
+
+    background: var(--color-primary-hover,
+            #304b25);
+
+    color: #ffffff;
+}
+
+.sue-book-grid-button--secondary {
+    border-color: var(--color-primary,
+            #3b592d);
+
+    background: transparent;
+
+    color: var(--color-primary,
+            #3b592d);
+}
+
+.sue-book-grid-button--secondary:not(:disabled):hover {
+    background: var(--color-primary-light,
+            #dce5d4);
+}
+
+.sue-book-grid-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   REFRESH STATUS
+   ========================================================= */
+
+.sue-book-grid-refresh-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.625rem;
+
+    width: 100%;
+
+    padding: 0.75rem 1rem;
+
+    border-radius: var(--radius-md, 8px);
+
+    background: var(--color-background-sage,
+            #e8e9db);
+
+    color: var(--color-primary-dark,
+            #1d3523);
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+.sue-book-grid-refresh-status svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* =========================================================
+   REFRESH ERROR
+   ========================================================= */
+
+.sue-book-grid-refresh-error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 0.75rem;
+
+    padding: 0.875rem 1rem;
+
+    border-radius: var(--radius-md, 8px);
+
+    background: var(--color-warning-light,
+            #fbf1dd);
+
+    color: #79561c;
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+.sue-book-grid-refresh-error>svg {
+    flex: 0 0 auto;
+
+    width: 18px;
+    height: 18px;
+}
+
+.sue-book-grid-refresh-error p {
+    flex: 1;
+
+    min-width: 0;
+
+    margin: 0;
+}
+
+.sue-book-grid-refresh-error button {
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    font: inherit;
+    font-weight: 700;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   PAGINATION FOOTER
+   ========================================================= */
+
+.sue-book-grid-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 1.25rem;
+
+    width: 100%;
+
+    margin-top: 0.75rem;
+
+    padding-top: 1.5rem;
+
+    border-top: 1px solid var(--color-border-light,
+            #e8e5dc);
+}
+
+/* =========================================================
+   RESULT SUMMARY
+   ========================================================= */
+
+.sue-book-grid-result-summary {
+    margin: 0;
+
+    color: var(--color-text-muted,
+            #72776d);
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+.sue-book-grid-result-summary strong {
+    color: var(--color-primary-dark,
+            #1d3523);
+
+    font-weight: 600;
+}
+
+/* =========================================================
+   PAGINATION
+   ========================================================= */
+
+.sue-book-grid-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.625rem;
+
+    width: 100%;
+}
+
+.sue-book-grid-page-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.375rem;
+}
+
+.sue-book-grid-page-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.375rem;
+
+    min-width: 40px;
+    min-height: 40px;
+
+    padding: 0.5rem;
+
+    border: 1px solid var(--color-border,
+            #dcdcd1);
+
+    border-radius: var(--radius-md,
+            8px);
+
+    background: var(--color-background-light,
+            #faf8f3);
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.sue-book-grid-page-button:not(:disabled):hover {
+    border-color: var(--color-primary,
+            #3b592d);
+
+    background: var(--color-primary-light,
+            #dce5d4);
+
+    color: var(--color-primary-dark,
+            #1d3523);
+}
+
+.sue-book-grid-page-button--active,
+.sue-book-grid-page-button--active:disabled {
+    border-color: var(--color-primary,
+            #3b592d);
+
+    background: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+
+    opacity: 1;
+
+    font-weight: 600;
+
+    cursor: default;
+}
+
+.sue-book-grid-page-button:disabled:not(.sue-book-grid-page-button--active) {
+    opacity: 0.4;
+
+    cursor: not-allowed;
+}
+
+.sue-book-grid-page-button--direction {
+    padding-inline: 0.875rem;
+}
+
+.sue-book-grid-page-button svg {
+    width: 17px;
+    height: 17px;
+
+    stroke-width: 1.75;
+}
+
+.sue-book-grid-page-ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 24px;
+
+    color: var(--color-text-muted,
+            #72776d);
+
+    font-size: 0.875rem;
+}
+
+/* =========================================================
+   SPINNER
+   ========================================================= */
+
+.sue-book-grid-spinner {
+    animation:
+        sue-book-grid-spin 800ms linear infinite;
+}
+
+@keyframes sue-book-grid-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-book-grid-view-button:focus-visible,
+.sue-book-grid-button:focus-visible,
+.sue-book-grid-page-button:focus-visible,
+.sue-book-grid-refresh-error button:focus-visible {
+    outline: 2px solid var(--color-primary,
+            #3b592d);
+
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1600px) {
+    .sue-book-grid-items {
+        gap: 1.5rem;
+    }
+}
+
+/* =========================================================
+   SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1280px) {
+    .sue-book-grid-items--grid {
+        grid-template-columns:
+            repeat(min(var(--book-grid-columns, 4), 3),
+                minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-book-grid-items--grid {
+        grid-template-columns:
+            repeat(min(var(--book-grid-columns, 4), 3),
+                minmax(0, 1fr));
+    }
+
+    .sue-book-grid {
+        gap: 1.25rem;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-book-grid-items--grid {
+        grid-template-columns:
+            repeat(min(var(--book-grid-columns, 4), 2),
+                minmax(0, 1fr));
+
+        gap: 0.875rem;
+    }
+
+    .sue-book-grid-header {
+        gap: 0.75rem;
+    }
+
+    .sue-book-grid-heading {
+        font-size: 1.375rem;
+    }
+
+    .sue-book-grid-description {
+        font-size: 0.8125rem;
+    }
+
+    .sue-book-grid-card--list,
+    .sue-book-grid-items--list .sue-book-grid-skeleton-card {
+        grid-template-columns:
+            minmax(110px, 140px) minmax(0, 1fr);
+
+        min-height: 180px;
+
+        gap: 0.75rem;
+    }
+
+    .sue-book-grid-card--list :is(.sue-book-card-media,
+        .sue-book-card-image-wrapper,
+        .sue-book-card-cover-wrapper) {
+        min-height: 170px;
+    }
+
+    .sue-book-grid-card--list :is(.sue-book-card-content,
+        .sue-book-card-body,
+        .sue-book-card-details) {
+        padding:
+            0.875rem 0.875rem 0.875rem 0;
+    }
+
+    .sue-book-grid-skeleton-media {
+        padding: 0.875rem;
+    }
+
+    .sue-book-grid-skeleton-content {
+        gap: 0.625rem;
+
+        padding: 0.75rem;
+    }
+
+    .sue-book-grid-state {
+        min-height: 320px;
+
+        padding: 2rem 1rem;
+    }
+
+    .sue-book-grid-state-icon {
+        width: 68px;
+        height: 68px;
+    }
+
+    .sue-book-grid-state-icon svg {
+        width: 30px;
+        height: 30px;
+    }
+
+    .sue-book-grid-pagination {
+        gap: 0.375rem;
+    }
+
+    .sue-book-grid-page-button {
+        min-width: 36px;
+        min-height: 38px;
+    }
+
+    .sue-book-grid-page-button--direction {
+        padding-inline: 0.5rem;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .sue-book-grid-items {
+        gap: 0.625rem;
+    }
+
+    .sue-book-grid-view-button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .sue-book-grid-view-button svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .sue-book-grid-page-button--direction>span {
+        display: none;
+    }
+
+    .sue-book-grid-page-numbers {
+        gap: 0.25rem;
+    }
+
+    .sue-book-grid-page-button {
+        min-width: 32px;
+        min-height: 36px;
+
+        padding: 0.375rem;
+
+        font-size: 0.75rem;
+    }
+
+    .sue-book-grid-page-ellipsis {
+        min-width: 15px;
+    }
+
+    .sue-book-grid-state-actions {
+        flex-direction: column;
+
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .sue-book-grid-state-actions .sue-book-grid-button {
+        width: 100%;
+    }
+
+    .sue-book-grid-card--list,
+    .sue-book-grid-items--list .sue-book-grid-skeleton-card {
+        grid-template-columns:
+            minmax(90px, 115px) minmax(0, 1fr);
+    }
+}
+
+/* =========================================================
+   EXTRA SMALL SCREENS
+   ========================================================= */
+
+@media (max-width: 340px) {
+    .sue-book-grid-items--grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .sue-book-grid-card--list,
+    .sue-book-grid-items--list .sue-book-grid-skeleton-card {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .sue-book-grid-card--list :is(.sue-book-card-content,
+        .sue-book-card-body,
+        .sue-book-card-details) {
+        padding: 1rem;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-book-grid-skeleton::after,
+    .sue-book-grid-spinner {
+        animation: none;
+    }
+
+    .sue-book-grid-button,
+    .sue-book-grid-page-button,
+    .sue-book-grid-view-button {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+
+    .sue-book-grid-view-toggle,
+    .sue-book-grid-pagination,
+    .sue-book-grid-loading,
+    .sue-book-grid-refresh-status,
+    .sue-book-grid-refresh-error,
+    .sue-book-grid-state-actions {
+        display: none;
+    }
+
+    .sue-book-grid-items {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .sue-book-grid-item {
+        break-inside: avoid;
+    }
+}

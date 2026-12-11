@@ -1,0 +1,102 @@
+.customers-page {
+    display: grid;
+    gap: var(--space-6);
+    width: 100%;
+    min-width: 0;
+}
+
+.customers-directory {
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.customers-directory-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.customers-directory-heading h2 {
+    margin: 0 0 var(--space-1);
+    font-size: var(--font-lg);
+    color: var(--color-text);
+}
+
+.customers-directory-heading p {
+    margin: 0;
+    font-size: var(--font-sm);
+    color: var(--color-text-muted);
+}
+
+.customers-result-count {
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-md);
+    font-size: var(--font-sm);
+    white-space: nowrap;
+}
+
+.customers-table-container {
+    min-width: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.customers-table-identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 200px;
+}
+
+.customers-table-avatar {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    border-radius: var(--radius-full);
+}
+
+.customers-table-identity > div {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+}
+
+.customers-table-identity strong {
+    color: var(--color-text);
+    font-size: var(--font-sm);
+}
+
+.customers-table-identity small {
+    color: var(--color-text-muted);
+    font-size: var(--font-xs);
+    overflow-wrap: anywhere;
+}
+
+.customers-pagination {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 600px) {
+    .customers-page {
+        gap: var(--space-4);
+    }
+
+    .customers-directory-heading {
+        padding: var(--space-4);
+    }
+}

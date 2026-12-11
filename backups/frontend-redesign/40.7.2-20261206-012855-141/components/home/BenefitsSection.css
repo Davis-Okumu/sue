@@ -1,0 +1,848 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Dynamic Homepage Benefits Stylesheet
+   File: src/components/home/BenefitsSection.css
+   ========================================================= */
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+.sue-benefits {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    background: var(--color-background,
+            #f6f2e9);
+
+    border-top: 1px solid var(--color-border-light,
+            #e8e5dc);
+
+    border-bottom: 1px solid var(--color-border-light,
+            #e8e5dc);
+}
+
+/* =========================================================
+   SECTION CONTAINER
+   ========================================================= */
+
+.sue-benefits-container {
+    width: 100%;
+
+    max-width: var(--container-max-width,
+            1440px);
+
+    min-width: 0;
+
+    margin-inline: auto;
+
+    padding:
+        1.75rem var(--container-padding, 3.5rem);
+}
+
+/* =========================================================
+   OPTIONAL SECTION HEADING
+   ========================================================= */
+
+.sue-benefits-heading-wrapper {
+    max-width: 720px;
+
+    margin:
+        0 auto 1.75rem;
+
+    text-align: center;
+}
+
+.sue-benefits-heading {
+    margin: 0;
+
+    color: var(--color-heading,
+            #1d3523);
+
+    font-family: var(--font-heading,
+            Georgia,
+            serif);
+
+    font-size: clamp(1.5rem,
+            2.5vw,
+            2rem);
+
+    font-weight: 700;
+
+    line-height: 1.35;
+}
+
+.sue-benefits-section-description {
+    margin: 0.75rem 0 0;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-size: 0.9375rem;
+
+    line-height: 1.7;
+}
+
+/* =========================================================
+   BENEFITS GRID
+   ========================================================= */
+
+.sue-benefits-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: clamp(1rem,
+            2vw,
+            2rem);
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+/* =========================================================
+   DYNAMIC GRID COLUMNS
+   ========================================================= */
+
+.sue-benefits-grid--columns-1 {
+    grid-template-columns:
+        minmax(0, 1fr);
+}
+
+.sue-benefits-grid--columns-2 {
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+}
+
+.sue-benefits-grid--columns-3 {
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+}
+
+.sue-benefits-grid--columns-4 {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+.sue-benefits-grid--columns-5 {
+    grid-template-columns:
+        repeat(5, minmax(0, 1fr));
+}
+
+.sue-benefits-grid--columns-6 {
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+}
+
+/* =========================================================
+   INDIVIDUAL BENEFIT
+   ========================================================= */
+
+.sue-benefit-item {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 0.875rem;
+
+    min-width: 0;
+
+    padding: 0.375rem 0;
+}
+
+/* =========================================================
+   BENEFIT ICON
+   ========================================================= */
+
+.sue-benefit-icon {
+    display: flex;
+
+    flex: 0 0 42px;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    color: var(--color-primary,
+            #3b592d);
+}
+
+.sue-benefit-icon svg {
+    display: block;
+
+    width: 32px;
+    height: 32px;
+
+    stroke-width: 1.65;
+}
+
+/* =========================================================
+   PLAIN ICON STYLE
+   ========================================================= */
+
+.sue-benefits--icon-plain .sue-benefit-icon {
+    background: transparent;
+
+    border: 0;
+    border-radius: 0;
+}
+
+/* =========================================================
+   CIRCULAR ICON STYLE
+   ========================================================= */
+
+.sue-benefits--icon-circle .sue-benefit-icon {
+    flex-basis: 48px;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: var(--color-primary-light,
+            #dce5d4);
+}
+
+.sue-benefits--icon-circle .sue-benefit-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+/* =========================================================
+   SQUARE ICON STYLE
+   ========================================================= */
+
+.sue-benefits--icon-square .sue-benefit-icon {
+    flex-basis: 48px;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: var(--radius-lg,
+            12px);
+
+    background: var(--color-primary-light,
+            #dce5d4);
+}
+
+.sue-benefits--icon-square .sue-benefit-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+/* =========================================================
+   BENEFIT CONTENT
+   ========================================================= */
+
+.sue-benefit-content {
+    display: flex;
+
+    flex: 1;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 0.25rem;
+
+    min-width: 0;
+}
+
+/* =========================================================
+   BENEFIT TITLE
+   ========================================================= */
+
+.sue-benefit-title {
+    margin: 0;
+
+    color: var(--color-heading,
+            #1d3523);
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 0.9375rem;
+
+    font-weight: 600;
+
+    line-height: 1.45;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   BENEFIT DESCRIPTION
+   ========================================================= */
+
+.sue-benefit-description {
+    margin: 0;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 0.8125rem;
+
+    font-weight: 400;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   CENTERED BENEFITS
+   ========================================================= */
+
+.sue-benefits--align-center .sue-benefit-item {
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 0.75rem;
+
+    text-align: center;
+}
+
+.sue-benefits--align-center .sue-benefit-icon {
+    flex-basis: auto;
+}
+
+.sue-benefits--align-center .sue-benefit-content {
+    flex: 0 1 auto;
+
+    align-items: center;
+
+    text-align: center;
+}
+
+/* =========================================================
+   BENEFITS WITHOUT ICONS
+   ========================================================= */
+
+.sue-benefit-item--without-icon {
+    gap: 0;
+}
+
+.sue-benefit-item--without-icon .sue-benefit-content {
+    width: 100%;
+}
+
+/* =========================================================
+   SINGLE BENEFIT LAYOUT
+   ========================================================= */
+
+.sue-benefits-grid--columns-1 .sue-benefit-item {
+    width: fit-content;
+
+    max-width: 100%;
+
+    margin-inline: auto;
+}
+
+/* =========================================================
+   LOADING STATE
+   ========================================================= */
+
+.sue-benefit-item--loading {
+    min-height: 54px;
+}
+
+.sue-benefit-skeleton {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-sm,
+            5px);
+
+    background: #e4e1d7;
+}
+
+.sue-benefit-skeleton::after {
+    position: absolute;
+
+    inset: 0;
+
+    content: '';
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.55),
+            transparent);
+
+    transform: translateX(-100%);
+
+    animation:
+        sue-benefits-shimmer 1.6s infinite;
+}
+
+.sue-benefit-skeleton--icon {
+    flex: 0 0 38px;
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+}
+
+.sue-benefit-skeleton--title {
+    width: 80%;
+
+    height: 15px;
+}
+
+.sue-benefit-skeleton--description {
+    width: 95%;
+
+    height: 12px;
+
+    margin-top: 0.375rem;
+}
+
+@keyframes sue-benefits-shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* =========================================================
+   ERROR STATE
+   ========================================================= */
+
+.sue-benefits-error-content {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.75rem;
+
+    min-height: 50px;
+
+    text-align: center;
+}
+
+.sue-benefits-error-icon {
+    flex: 0 0 auto;
+
+    width: 20px;
+    height: 20px;
+
+    color: var(--color-text-muted,
+            #72776d);
+
+    stroke-width: 1.7;
+}
+
+.sue-benefits-error-message {
+    margin: 0;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-size: 0.875rem;
+
+    line-height: 1.5;
+}
+
+/* =========================================================
+   RETRY BUTTON
+   ========================================================= */
+
+.sue-benefits-retry-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.5rem;
+
+    min-height: 36px;
+
+    padding:
+        0.5rem 0.875rem;
+
+    border: 1px solid var(--color-primary,
+            #3b592d);
+
+    border-radius: var(--radius-button,
+            8px);
+
+    background: transparent;
+
+    color: var(--color-primary,
+            #3b592d);
+
+    font-family: var(--font-body);
+
+    font-size: 0.8125rem;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+}
+
+.sue-benefits-retry-button svg {
+    width: 14px;
+    height: 14px;
+
+    stroke-width: 1.8;
+}
+
+.sue-benefits-retry-button:hover {
+    background: var(--color-primary,
+            #3b592d);
+
+    color: var(--color-text-inverse,
+            #ffffff);
+}
+
+.sue-benefits-retry-button:focus-visible {
+    outline: 2px solid var(--color-primary,
+            #3b592d);
+
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1440px) {
+    .sue-benefits-container {
+        padding-block: 2rem;
+    }
+
+    .sue-benefit-item {
+        gap: 1rem;
+    }
+
+    .sue-benefit-title {
+        font-size: 1rem;
+    }
+
+    .sue-benefit-description {
+        font-size: 0.875rem;
+    }
+}
+
+/* =========================================================
+   SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+
+    .sue-benefits-grid--columns-5,
+    .sue-benefits-grid--columns-6 {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+    .sue-benefit-item {
+        gap: 0.625rem;
+    }
+
+    .sue-benefit-icon {
+        flex-basis: 36px;
+
+        width: 36px;
+        height: 36px;
+    }
+
+    .sue-benefit-icon svg {
+        width: 28px;
+        height: 28px;
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-benefits-container {
+        padding-block: 1.5rem;
+    }
+
+    .sue-benefits-grid {
+        gap: 1rem;
+    }
+
+    .sue-benefit-title {
+        font-size: 0.875rem;
+    }
+
+    .sue-benefit-description {
+        font-size: 0.75rem;
+    }
+}
+
+/* =========================================================
+   SMALL TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+
+    .sue-benefits-grid--columns-3,
+    .sue-benefits-grid--columns-4,
+    .sue-benefits-grid--columns-5,
+    .sue-benefits-grid--columns-6 {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .sue-benefits-grid {
+        row-gap: 1.25rem;
+        column-gap: 1.5rem;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-benefits-container {
+        padding:
+            1.25rem var(--container-padding, 1rem);
+    }
+
+    .sue-benefits-heading-wrapper {
+        margin-bottom: 1.25rem;
+    }
+
+    .sue-benefits-heading {
+        font-size: 1.5rem;
+    }
+
+    .sue-benefits-grid {
+        gap: 1.125rem 0.875rem;
+    }
+
+    .sue-benefit-item {
+        align-items: flex-start;
+
+        gap: 0.625rem;
+
+        padding: 0.25rem 0;
+    }
+
+    .sue-benefit-icon {
+        flex-basis: 30px;
+
+        width: 30px;
+        height: 32px;
+    }
+
+    .sue-benefit-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .sue-benefit-title {
+        font-size: 0.8125rem;
+    }
+
+    .sue-benefit-description {
+        font-size: 0.75rem;
+
+        line-height: 1.5;
+    }
+
+    .sue-benefits--icon-circle .sue-benefit-icon,
+    .sue-benefits--icon-square .sue-benefit-icon {
+        flex-basis: 38px;
+
+        width: 38px;
+        height: 38px;
+    }
+
+    .sue-benefits--icon-circle .sue-benefit-icon svg,
+    .sue-benefits--icon-square .sue-benefit-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .sue-benefits--align-center .sue-benefit-icon {
+        flex-basis: auto;
+    }
+
+    .sue-benefit-skeleton--icon {
+        flex-basis: 30px;
+
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .sue-benefits-grid {
+        column-gap: 0.75rem;
+    }
+
+    .sue-benefit-item {
+        gap: 0.375rem;
+    }
+
+    .sue-benefit-icon {
+        flex-basis: 26px;
+
+        width: 26px;
+        height: 28px;
+    }
+
+    .sue-benefit-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .sue-benefit-title {
+        font-size: 0.75rem;
+    }
+
+    .sue-benefit-description {
+        font-size: 0.6875rem;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-benefit-skeleton::after {
+        animation: none;
+    }
+
+    .sue-benefits-retry-button {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+    .sue-benefits {
+        background: transparent;
+
+        border-color: #dddddd;
+    }
+
+    .sue-benefits-container {
+        padding: 1rem 0;
+    }
+
+    .sue-benefits-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .sue-benefit-item {
+        break-inside: avoid;
+    }
+
+    .sue-benefit-title,
+    .sue-benefit-description,
+    .sue-benefit-icon {
+        color: #000000;
+    }
+
+    .sue-benefits--loading,
+    .sue-benefits--error {
+        display: none;
+    }
+}
+
+/* SUE LUXURY HOMEPAGE 40.3A */
+.sue-benefits {
+    background-color: #FDFBF7;
+    border-block: 1px solid #E8E5DF;
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.sue-benefits-container {
+    max-width: 1440px;
+}
+
+.sue-benefits-heading {
+    color: #292E35;
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    font-weight: 500;
+    letter-spacing: -.025em;
+}
+
+.sue-benefits-section-description {
+    color: #465563;
+    line-height: 1.75;
+}
+
+.sue-benefits-grid {
+    gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.sue-benefit-item {
+    color: #292E35;
+}
+
+.sue-benefit-icon {
+    color: #344B60;
+}
+
+.sue-benefits--icon-circle .sue-benefit-icon,
+.sue-benefits--icon-square .sue-benefit-icon {
+    background-color: #DCE7EF;
+    color: #344B60;
+}
+
+.sue-benefit-title {
+    color: #292E35;
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    font-weight: 600;
+}
+
+.sue-benefit-description {
+    color: #465563;
+    line-height: 1.75;
+}
+
+@media (max-width: 767px) {
+    .sue-benefits {
+        padding-block: 2.5rem;
+    }
+}

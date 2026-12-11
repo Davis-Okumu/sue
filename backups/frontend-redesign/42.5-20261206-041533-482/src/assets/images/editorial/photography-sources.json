@@ -1,0 +1,68 @@
+[
+    {
+        "File":  "home-reading.jpg",
+        "Provider":  "Pexels",
+        "PhotoId":  "35955775",
+        "SourceUrl":  "https://www.pexels.com/photo/35955775/",
+        "DownloadUrl":  "https://images.pexels.com/photos/35955775/pexels-photo-35955775.jpeg?auto=compress\u0026cs=tinysrgb\u0026w=1920",
+        "LicenseUrl":  "https://www.pexels.com/license/",
+        "DownloadedAt":  "2026-12-06T00:35:28.1441488+03:00",
+        "VisualReview":  "Pending",
+        "IndividualLicenseReview":  "Pending"
+    },
+    {
+        "File":  "books-collection.jpg",
+        "Provider":  "Pexels",
+        "PhotoId":  "29717668",
+        "SourceUrl":  "https://www.pexels.com/photo/29717668/",
+        "DownloadUrl":  "https://images.pexels.com/photos/29717668/pexels-photo-29717668.jpeg?auto=compress\u0026cs=tinysrgb\u0026w=1920",
+        "LicenseUrl":  "https://www.pexels.com/license/",
+        "DownloadedAt":  "2026-12-06T00:35:28.4828180+03:00",
+        "VisualReview":  "Pending",
+        "IndividualLicenseReview":  "Pending"
+    },
+    {
+        "File":  "wellness-interior.jpg",
+        "Provider":  "Pexels",
+        "PhotoId":  "26932519",
+        "SourceUrl":  "https://www.pexels.com/photo/26932519/",
+        "DownloadUrl":  "https://images.pexels.com/photos/26932519/pexels-photo-26932519.jpeg?auto=compress\u0026cs=tinysrgb\u0026w=1920",
+        "LicenseUrl":  "https://www.pexels.com/license/",
+        "DownloadedAt":  "2026-12-06T00:35:28.7031393+03:00",
+        "VisualReview":  "Pending",
+        "IndividualLicenseReview":  "Pending"
+    },
+    {
+        "File":  "journal-editorial.jpg",
+        "Provider":  "Pexels",
+        "PhotoId":  "8485123",
+        "SourceUrl":  "https://www.pexels.com/photo/8485123/",
+        "DownloadUrl":  "https://images.pexels.com/photos/8485123/pexels-photo-8485123.jpeg?auto=compress\u0026cs=tinysrgb\u0026w=1920",
+        "LicenseUrl":  "https://www.pexels.com/license/",
+        "DownloadedAt":  "2026-12-06T00:35:28.8853700+03:00",
+        "VisualReview":  "Pending",
+        "IndividualLicenseReview":  "Pending"
+    },
+    {
+        "File":  "about-story.jpg",
+        "Provider":  "Pexels",
+        "PhotoId":  "6131411",
+        "SourceUrl":  "https://www.pexels.com/photo/6131411/",
+        "DownloadUrl":  "https://images.pexels.com/photos/6131411/pexels-photo-6131411.jpeg?auto=compress\u0026cs=tinysrgb\u0026w=1920",
+        "LicenseUrl":  "https://www.pexels.com/license/",
+        "DownloadedAt":  "2026-12-06T00:35:29.0493553+03:00",
+        "VisualReview":  "Pending",
+        "IndividualLicenseReview":  "Pending"
+    },
+    {
+        "File":  "contact-interior.jpg",
+        "Provider":  "Pexels",
+        "PhotoId":  "2082090",
+        "SourceUrl":  "https://www.pexels.com/photo/2082090/",
+        "DownloadUrl":  "https://images.pexels.com/photos/2082090/pexels-photo-2082090.jpeg?auto=compress\u0026cs=tinysrgb\u0026w=1920",
+        "LicenseUrl":  "https://www.pexels.com/license/",
+        "DownloadedAt":  "2026-12-06T00:35:29.2505148+03:00",
+        "VisualReview":  "Pending",
+        "IndividualLicenseReview":  "Pending"
+    }
+]

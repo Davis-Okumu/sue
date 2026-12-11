@@ -1,0 +1,117 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206040440
+Username: DESKTOP-DIE4PRU\USER
+RunAs User: DESKTOP-DIE4PRU\USER
+Configuration Name: 
+Machine: DESKTOP-DIE4PRU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Program Files\Microsoft VS Code\645f29cc31\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 20952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\ved\sue\reports\frontend-redesign\20261206-040440-020\42.3-cinematic-global-layout.txt
+============================================================================
+SUE - STEP 42.3
+CINEMATIC GLOBAL WEBSITE ARCHITECTURE
+============================================================================
+
+1. VERIFY COMMITTED BASELINE
+[PASS] Committed Step 42.2 manifest exists.
+[PASS] Authoritative manifest SHA256 verified.
+[PASS] Previous installation committed.
+[PASS] Previous production build passed.
+[PASS] Original inventory: 216 files.
+[PASS] Manifest contains 216 files.
+[PASS] All 216 original source hashes verified.
+[PASS] Local Vite compiler exists.
+
+2. VERIFY EXISTING LAYOUT CONTRACTS
+[PASS] Layout contract: const mainRef = useRef(null)
+[PASS] Layout contract: const isCartOpen = Boolean(
+[PASS] Layout contract: <div className={layoutClassName}>
+[PASS] Layout contract: <Header
+[PASS] Layout contract: <Footer
+[PASS] Layout contract: <CartDrawer
+[PASS] Layout contract: <RouteLifecycle
+[PASS] Layout contract: <GlobalPortalRoots
+[PASS] Layout contract: <EditorialMotion mainRef={mainRef} suspended={isCartOpen} />
+[PASS] Layout contract: id="main-content"
+[PASS] Header contract: sue-v2-header
+[PASS] Header contract: sue-v2-masthead
+[PASS] Header contract: sue-v2-navigation-rail
+[PASS] Header contract: sue-header-nav-link
+[PASS] Header contract: sue-header-mobile-navigation
+[PASS] Header contract: sue-v2-discovery
+[PASS] Footer contract: sue-v2-footer
+[PASS] Footer contract: sue-v2-footer-feature
+[PASS] Footer contract: sue-v2-footer-picture
+[PASS] Footer contract: sue-v2-footer-links
+[PASS] Footer contract: sue-footer-bottom
+
+3. CREATE PROTECTED BACKUP
+[PASS] Complete 216-file backup verified.
+
+4. PREPARE CINEMATIC INTERACTION ENGINE
+
+5. PREPARE GLOBAL CINEMATIC DESIGN
+
+6. PREPARE MAIN LAYOUT INTEGRATION
+[PASS] Existing layout class marker located.
+[PASS] Previous motion engine import located.
+[PASS] New cinematic interaction engine integrated.
+[PASS] Duplicate motion engine prevented.
+[PASS] Functional contract preserved: <Header
+[PASS] Functional contract preserved: <Footer
+[PASS] Functional contract preserved: <CartDrawer
+[PASS] Functional contract preserved: <RouteLifecycle
+[PASS] Functional contract preserved: <GlobalPortalRoots
+[PASS] Functional contract preserved: id="main-content"
+[PASS] Functional contract preserved: onCartClick=
+[PASS] Functional contract preserved: onRouteChange={closeCart}
+[PASS] New target available: components\layout\CinematicMotion.jsx
+[PASS] New target available: components\layout\CinematicMotion.css
+[PASS] New target available: components\layout\CinematicLayout.css
+
+7. INSTALL CINEMATIC GLOBAL ARCHITECTURE
+[PASS] Installed: components\layout\CinematicMotion.jsx
+[PASS] Installed: components\layout\CinematicMotion.css
+[PASS] Installed: components\layout\CinematicLayout.css
+[PASS] Installed: components\layout\MainLayout.jsx
+
+8. VERIFY PROTECTED SOURCE
+[PASS] All 215 protected original files unchanged.
+[PASS] Expected final inventory: 219 files.
+[PASS] Original header functionality preserved.
+[PASS] Original footer functionality preserved.
+
+9. PRODUCTION BUILD
+
+[PASS] Production build completed.
+
+10. COMMIT SOURCE MANIFEST
+[PASS] Committed source manifest saved.
+Manifest: C:\ved\sue\reports\frontend-redesign\20261206-040440-020\42.3-source-integrity-manifest.json
+Manifest SHA256: B724AC6E1C9F7AE354EF5A836D9755B04AFB8AF25320D83C9574FE037D925439
+
+============================================================================
+Committed: True
+Build passed: True
+Rollback failures: 0
+Browser visual approval: Pending
+Header and Footer JSX: Not modified
+Backend, admin and database: Untouched
+Backup: C:\ved\sue\backups\frontend-redesign\42.3-20261206-040440-020
+Report: C:\ved\sue\reports\frontend-redesign\20261206-040440-020\42.3-cinematic-global-layout.txt
+STEP 42.3: PASSED
+============================================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261206040501
+**********************

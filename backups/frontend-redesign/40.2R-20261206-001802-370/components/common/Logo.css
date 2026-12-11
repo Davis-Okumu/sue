@@ -1,0 +1,420 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Brand Logo Stylesheet
+   File: src/components/common/Logo.css
+   ========================================================= */
+
+/* =========================================================
+   BASE LOGO
+   ========================================================= */
+
+.sue-logo {
+    --logo-color: var(--color-primary-dark);
+    --logo-tagline-color: var(--color-text-secondary);
+    --logo-leaf-light: var(--color-secondary);
+    --logo-leaf-dark: var(--color-secondary-dark);
+    --logo-book-fill: var(--color-background);
+
+    --logo-icon-width: 48px;
+    --logo-icon-height: 55px;
+    --logo-name-size: 2.75rem;
+    --logo-tagline-size: 0.625rem;
+    --logo-gap: 9px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: var(--logo-gap);
+
+    width: fit-content;
+    max-width: 100%;
+
+    flex-shrink: 0;
+
+    color: var(--logo-color);
+
+    text-decoration: none;
+    vertical-align: middle;
+}
+
+/* =========================================================
+   BRAND ICON
+   ========================================================= */
+
+.sue-logo-icon {
+    display: block;
+
+    width: var(--logo-icon-width);
+    height: var(--logo-icon-height);
+
+    flex-shrink: 0;
+
+    color: var(--logo-color);
+
+    overflow: visible;
+}
+
+.sue-logo-leaf-light {
+    fill: var(--logo-leaf-light);
+}
+
+.sue-logo-leaf-dark {
+    fill: var(--logo-leaf-dark);
+}
+
+.sue-logo-book-fill {
+    fill: var(--logo-book-fill);
+}
+
+/* =========================================================
+   BRAND CONTENT
+   ========================================================= */
+
+.sue-logo-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+/* =========================================================
+   BRAND NAME
+   ========================================================= */
+
+.sue-logo-name {
+    display: block;
+
+    font-family: var(--font-heading);
+    font-size: var(--logo-name-size);
+    font-weight: var(--font-weight-bold);
+
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+
+    color: var(--logo-color);
+
+    white-space: nowrap;
+}
+
+.sue-logo-period {
+    color: inherit;
+}
+
+/* =========================================================
+   BRAND TAGLINE
+   ========================================================= */
+
+.sue-logo-tagline {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    gap: 4px;
+
+    font-family: var(--font-body);
+    font-size: var(--logo-tagline-size);
+    font-weight: var(--font-weight-medium);
+
+    line-height: 1.4;
+    letter-spacing: 0.015em;
+
+    color: var(--logo-tagline-color);
+
+    white-space: nowrap;
+}
+
+.sue-logo-separator {
+    font-weight: var(--font-weight-bold);
+    color: inherit;
+}
+
+/* =========================================================
+   LINKED LOGO
+   ========================================================= */
+
+.sue-logo--linked {
+    cursor: pointer;
+
+    transition: opacity var(--transition-fast);
+}
+
+.sue-logo--linked:hover {
+    text-decoration: none;
+}
+
+.sue-logo--linked:focus-visible {
+    outline: 2px solid var(--logo-color);
+    outline-offset: 6px;
+
+    border-radius: var(--radius-xs);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-logo--linked:hover {
+        opacity: 0.86;
+    }
+}
+
+/* =========================================================
+   DEFAULT VARIANT
+   Used in the main header and light backgrounds.
+   ========================================================= */
+
+.sue-logo--default {
+    --logo-color: var(--color-primary-dark);
+    --logo-tagline-color: var(--color-text-secondary);
+
+    --logo-leaf-light: var(--color-secondary);
+    --logo-leaf-dark: var(--color-secondary-dark);
+
+    --logo-book-fill: var(--color-background);
+}
+
+/* =========================================================
+   LIGHT VARIANT
+   Used on the dark forest-green footer.
+   ========================================================= */
+
+.sue-logo--light {
+    --logo-color: var(--color-text-footer);
+    --logo-tagline-color: var(--color-text-footer-muted);
+
+    --logo-leaf-light: #b4c3a7;
+    --logo-leaf-dark: #8fa584;
+
+    --logo-book-fill: var(--color-footer-background);
+}
+
+/* =========================================================
+   MONOCHROME VARIANT
+   Used for documents and simplified branding.
+   ========================================================= */
+
+.sue-logo--monochrome {
+    --logo-color: var(--color-primary-dark);
+    --logo-tagline-color: var(--color-primary-dark);
+
+    --logo-leaf-light: transparent;
+    --logo-leaf-dark: transparent;
+
+    --logo-book-fill: transparent;
+}
+
+/* =========================================================
+   LOGO SIZES
+   ========================================================= */
+
+/* Extra small */
+
+.sue-logo--xs {
+    --logo-icon-width: 28px;
+    --logo-icon-height: 32px;
+
+    --logo-name-size: 1.5rem;
+    --logo-tagline-size: 0.5rem;
+
+    --logo-gap: 5px;
+}
+
+/* Small */
+
+.sue-logo--sm {
+    --logo-icon-width: 36px;
+    --logo-icon-height: 42px;
+
+    --logo-name-size: 2rem;
+    --logo-tagline-size: 0.5625rem;
+
+    --logo-gap: 7px;
+}
+
+/* Medium — default header size */
+
+.sue-logo--md {
+    --logo-icon-width: 48px;
+    --logo-icon-height: 55px;
+
+    --logo-name-size: 2.75rem;
+    --logo-tagline-size: 0.625rem;
+
+    --logo-gap: 9px;
+}
+
+/* Large */
+
+.sue-logo--lg {
+    --logo-icon-width: 60px;
+    --logo-icon-height: 69px;
+
+    --logo-name-size: 3.5rem;
+    --logo-tagline-size: 0.75rem;
+
+    --logo-gap: 12px;
+}
+
+/* Extra large */
+
+.sue-logo--xl {
+    --logo-icon-width: 80px;
+    --logo-icon-height: 92px;
+
+    --logo-name-size: 4.5rem;
+    --logo-tagline-size: 0.875rem;
+
+    --logo-gap: 16px;
+}
+
+/* =========================================================
+   ICON-ONLY LOGO
+   ========================================================= */
+
+.sue-logo--icon-only {
+    justify-content: center;
+
+    gap: 0;
+}
+
+.sue-logo--icon-only .sue-logo-icon {
+    margin: 0;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-logo--md {
+        --logo-icon-width: 42px;
+        --logo-icon-height: 48px;
+
+        --logo-name-size: 2.375rem;
+        --logo-tagline-size: 0.5625rem;
+
+        --logo-gap: 8px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-logo--md {
+        --logo-icon-width: 35px;
+        --logo-icon-height: 40px;
+
+        --logo-name-size: 2rem;
+        --logo-tagline-size: 0.5rem;
+
+        --logo-gap: 6px;
+    }
+
+    .sue-logo--lg {
+        --logo-icon-width: 48px;
+        --logo-icon-height: 55px;
+
+        --logo-name-size: 2.75rem;
+        --logo-tagline-size: 0.625rem;
+
+        --logo-gap: 9px;
+    }
+
+    .sue-logo--xl {
+        --logo-icon-width: 60px;
+        --logo-icon-height: 69px;
+
+        --logo-name-size: 3.5rem;
+        --logo-tagline-size: 0.75rem;
+
+        --logo-gap: 12px;
+    }
+
+    .sue-logo-content {
+        gap: 3px;
+    }
+
+    .sue-logo-tagline {
+        gap: 3px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .sue-logo--md {
+        --logo-icon-width: 30px;
+        --logo-icon-height: 35px;
+
+        --logo-name-size: 1.75rem;
+        --logo-tagline-size: 0.46875rem;
+
+        --logo-gap: 5px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-logo--linked {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   PRINT STYLES
+   ========================================================= */
+
+@media print {
+    .sue-logo {
+        --logo-color: #000000;
+        --logo-tagline-color: #333333;
+
+        --logo-leaf-light: transparent;
+        --logo-leaf-dark: transparent;
+
+        --logo-book-fill: #ffffff;
+    }
+}
+
+/* Administrator-configured logo asset */
+
+.sue-logo-custom-image {
+    object-fit: contain;
+    object-position: center;
+}
+
+.sue-logo-name {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+/* SUE LUXURY SHARED 40.2 */
+.sue-logo {
+    --logo-leaf-light: #8FAEC4;
+    --logo-leaf-dark: #536F86;
+}
+
+.sue-logo-icon {
+    filter: none;
+}
+
+.sue-logo :where(.sue-logo-name) {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: .065em;
+}
+
+.sue-logo :where(.sue-logo-tagline) {
+    font-family: var(--font-body);
+    letter-spacing: .10em;
+}

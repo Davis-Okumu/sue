@@ -1,0 +1,701 @@
+/* =========================================================
+   SUE - CINEMATIC BOOKS
+   A considered editorial bookstore experience.
+   ========================================================= */
+
+.sue-cinematic-books {
+    --books-paper: #f7f4ed;
+    --books-light: #fcfaf5;
+    --books-ink: #28332b;
+    --books-muted: #646c60;
+    --books-bronze: #756347;
+    --books-line: rgba(40, 51, 43, .15);
+
+    --books-serif:
+        "Cormorant Garamond",
+        "Libre Baskerville",
+        Georgia,
+        serif;
+
+    --books-sans:
+        "Manrope",
+        "DM Sans",
+        Arial,
+        sans-serif;
+
+    --books-ease: cubic-bezier(.22, 1, .36, 1);
+
+    min-width: 0;
+    color: var(--books-ink);
+    background: var(--books-paper);
+    font-family: var(--books-sans);
+}
+
+.sue-cinematic-books > * {
+    min-width: 0;
+}
+
+/* TYPOGRAPHY */
+
+.sue-cinematic-books h1 {
+    font-family: var(--books-serif);
+    font-size: clamp(42px, 6vw, 88px);
+    font-weight: 400;
+    line-height: 1.03;
+    letter-spacing: -.035em;
+    color: var(--books-ink);
+    overflow-wrap: anywhere;
+}
+
+.sue-cinematic-books h2 {
+    font-family: var(--books-serif);
+    font-weight: 500;
+    letter-spacing: -.025em;
+    line-height: 1.15;
+}
+
+.sue-cinematic-books h3 {
+    font-family: var(--books-serif);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+/* CATALOGUE INTRODUCTION */
+
+.sue-cinematic-books--catalogue :is(
+    .books-page-header,
+    .books-page-hero,
+    .books-hero,
+    .books-page-intro,
+    .books-intro
+) {
+    position: relative;
+    isolation: isolate;
+
+    padding-block: clamp(48px, 8vw, 110px);
+    border-bottom: 1px solid var(--books-line);
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(247, 244, 237, .99) 0%,
+            rgba(247, 244, 237, .96) 38%,
+            rgba(247, 244, 237, .78) 62%,
+            rgba(247, 244, 237, .48) 100%
+        ),
+        url("../../assets/images/editorial/books-collection.jpg");
+
+    background-position: center;
+    background-size: cover;
+}
+
+.sue-cinematic-books--catalogue :is(
+    .books-page-description,
+    .books-page-subtitle,
+    .books-hero-description,
+    .books-intro-description
+) {
+    max-width: 620px;
+    font-size: clamp(14px, 1.4vw, 17px);
+    line-height: 1.85;
+    color: var(--books-muted);
+}
+
+/* FILTERS */
+
+.sue-cinematic-books :is(
+    .book-filters,
+    .books-filters,
+    .books-toolbar,
+    .book-filters-panel
+) {
+    background: var(--books-light);
+    border-color: var(--books-line);
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+.sue-cinematic-books :is(
+    input[type="search"],
+    input[type="text"],
+    select
+) {
+    min-height: 44px;
+    border-color: var(--books-line);
+    border-radius: 2px;
+
+    font-family: var(--books-sans);
+    color: var(--books-ink);
+    background-color: var(--books-light);
+
+    transition:
+        border-color 220ms ease,
+        box-shadow 220ms ease;
+}
+
+.sue-cinematic-books :is(
+    input[type="search"],
+    input[type="text"],
+    select
+):focus {
+    border-color: var(--books-bronze);
+    box-shadow: 0 0 0 2px rgba(117, 99, 71, .12);
+}
+
+/* BOOK GRID */
+
+.sue-cinematic-books :is(
+    .book-grid,
+    .books-grid
+) {
+    gap: clamp(22px, 3vw, 44px);
+}
+
+/* BOOK CARDS */
+
+.sue-cinematic-books .book-card {
+    position: relative;
+    min-width: 0;
+
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    transition:
+        background-color 350ms var(--books-ease),
+        box-shadow 350ms var(--books-ease);
+}
+
+.sue-cinematic-books .book-card :is(
+    .book-card-image,
+    .book-card-image-wrapper,
+    .book-card-image-container,
+    .book-card-cover,
+    .book-card-media,
+    .book-cover
+) {
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #f0ece2,
+            #e7e0d3
+        );
+
+    border-radius: 2px;
+}
+
+.sue-cinematic-books .book-card img {
+    max-width: 100%;
+    object-fit: contain;
+
+    transition:
+        scale 500ms var(--books-ease),
+        translate 180ms ease-out;
+}
+
+.sue-cinematic-books .book-card :is(
+    .book-card-content,
+    .book-card-body,
+    .book-card-information
+) {
+    padding-block: 20px;
+    padding-inline: 0;
+}
+
+.sue-cinematic-books .book-card :is(
+    .book-card-title,
+    .book-title
+) {
+    font-family: var(--books-serif);
+    font-size: clamp(21px, 2vw, 29px);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--books-ink);
+}
+
+.sue-cinematic-books .book-card :is(
+    .book-card-author,
+    .book-author,
+    .book-card-category
+) {
+    font-family: var(--books-sans);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--books-muted);
+}
+
+.sue-cinematic-books .book-card :is(
+    .book-card-price,
+    .book-price
+) {
+    color: var(--books-ink);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sue-cinematic-books .book-card :is(
+    .book-card-description,
+    .book-description
+) {
+    color: var(--books-muted);
+    line-height: 1.75;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-cinematic-books .book-card:hover img {
+        scale: 1.025;
+    }
+
+    .sue-cinematic-books .book-card:hover {
+        box-shadow: 0 18px 45px rgba(40, 51, 43, .045);
+    }
+}
+
+/* PURCHASE ACTIONS */
+
+.sue-cinematic-books :is(
+    .book-card-add-to-cart,
+    .book-card-cart-button,
+    .book-card-button,
+    .book-details-add-to-cart,
+    .book-detail-add-to-cart,
+    .book-add-to-cart,
+    .add-to-cart-button
+) {
+    min-height: 44px;
+
+    border-radius: 2px;
+    background: var(--books-ink);
+    color: var(--books-light);
+    border-color: var(--books-ink);
+
+    font-family: var(--books-sans);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .045em;
+
+    transition:
+        background-color 220ms ease,
+        border-color 220ms ease;
+}
+
+.sue-cinematic-books :is(
+    .book-card-add-to-cart,
+    .book-card-cart-button,
+    .book-details-add-to-cart,
+    .book-detail-add-to-cart,
+    .book-add-to-cart,
+    .add-to-cart-button
+):not(:disabled):hover {
+    background: #405345;
+    border-color: #405345;
+}
+
+.sue-cinematic-books button:disabled {
+    cursor: not-allowed;
+}
+
+/* BOOK DETAILS */
+
+.sue-cinematic-books--details h1 {
+    font-size: clamp(38px, 5.2vw, 76px);
+}
+
+.sue-cinematic-books--details :is(
+    .book-details-layout,
+    .book-details-main,
+    .book-detail-layout,
+    .book-detail-main,
+    .book-details-grid
+) {
+    gap: clamp(30px, 6vw, 100px);
+}
+
+.sue-cinematic-books--details :is(
+    .book-details-image,
+    .book-details-cover,
+    .book-details-image-wrapper,
+    .book-detail-image,
+    .book-detail-cover,
+    .book-details-gallery
+) {
+    background:
+        radial-gradient(
+            ellipse at center,
+            #f1ede4,
+            #e4ddce
+        );
+
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.sue-cinematic-books--details :is(
+    .book-details-image,
+    .book-details-cover,
+    .book-detail-image,
+    .book-detail-cover,
+    .book-details-gallery
+) img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.sue-cinematic-books--details :is(
+    .book-details-description,
+    .book-detail-description,
+    .book-details-summary
+) {
+    font-size: clamp(14px, 1.3vw, 17px);
+    line-height: 1.9;
+    color: var(--books-muted);
+}
+
+.sue-cinematic-books--details :is(
+    .book-details-price,
+    .book-detail-price
+) {
+    font-size: clamp(22px, 3vw, 32px);
+    font-weight: 500;
+    color: var(--books-ink);
+}
+
+.sue-cinematic-books--details :is(
+    .book-details-author,
+    .book-detail-author
+) {
+    color: var(--books-muted);
+    font-size: 15px;
+}
+
+.sue-cinematic-books--details :is(
+    .book-details-meta,
+    .book-details-metadata,
+    .book-detail-meta,
+    .book-details-specifications
+) {
+    border-color: var(--books-line);
+    background-color: transparent;
+}
+
+/* RELATED COLLECTIONS */
+
+.sue-cinematic-books :is(
+    .related-books,
+    .book-details-related,
+    .book-related-section
+) {
+    margin-top: clamp(48px, 8vw, 110px);
+    padding-block: clamp(36px, 5vw, 72px);
+    border-top: 1px solid var(--books-line);
+}
+
+.sue-cinematic-books :is(
+    .related-books,
+    .book-details-related,
+    .book-related-section
+) h2 {
+    font-size: clamp(32px, 4vw, 56px);
+}
+
+/* PAGINATION */
+
+.sue-cinematic-books :is(
+    .books-pagination,
+    .book-pagination,
+    .pagination
+) button {
+    min-width: 42px;
+    min-height: 42px;
+    border-radius: 2px;
+    border-color: var(--books-line);
+}
+
+/* ACCESSIBILITY */
+
+.sue-cinematic-books :is(
+    a,
+    button,
+    input,
+    select,
+    textarea
+):focus-visible {
+    outline: 2px solid var(--books-bronze);
+    outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 640px) {
+    .sue-cinematic-books h1 {
+        font-size: clamp(36px, 10vw, 48px);
+    }
+
+    .sue-cinematic-books--catalogue :is(
+        .books-page-header,
+        .books-page-hero,
+        .books-hero,
+        .books-page-intro,
+        .books-intro
+    ) {
+        padding-block: 44px;
+
+        background-image:
+            linear-gradient(
+                rgba(247, 244, 237, .91),
+                rgba(247, 244, 237, .91)
+            ),
+            url("../../assets/images/editorial/books-collection.jpg");
+    }
+
+    .sue-cinematic-books :is(
+        .book-grid,
+        .books-grid
+    ) {
+        gap: 18px;
+    }
+
+    .sue-cinematic-books .book-card :is(
+        .book-card-title,
+        .book-title
+    ) {
+        font-size: 22px;
+    }
+
+    .sue-cinematic-books .book-card :is(
+        .book-card-content,
+        .book-card-body
+    ) {
+        padding-block: 14px;
+    }
+
+    .sue-cinematic-books--details :is(
+        .book-details-layout,
+        .book-details-main,
+        .book-detail-layout,
+        .book-detail-main
+    ) {
+        gap: 30px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-cinematic-books .book-card,
+    .sue-cinematic-books .book-card img {
+        transition: none !important;
+        animation: none !important;
+        scale: none !important;
+    }
+}
+
+/* =========================================================
+   STEP 42.5 - VERIFIED BOOKS SELECTOR REFINEMENT
+   ========================================================= */
+
+.sue-cinematic-books .sue-v2-books-hero {
+    padding-block: clamp(48px, 7vw, 100px);
+    background: #f7f4ed;
+    border-bottom: 1px solid var(--books-line);
+}
+
+.sue-cinematic-books .sue-v2-books-hero-copy {
+    max-width: 720px;
+}
+
+.sue-cinematic-books .sue-v2-books-hero-photo {
+    min-height: 280px;
+    border-radius: 2px;
+    background-color: #e9e2d5;
+}
+
+.sue-cinematic-books .sue-v2-books-hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sue-cinematic-books .sue-books-eyebrow,
+.sue-cinematic-books .sue-book-details-eyebrow,
+.sue-cinematic-books .sue-v2-book-kicker {
+    color: var(--books-bronze);
+    font-family: var(--books-sans);
+    font-size: 11px;
+    letter-spacing: .17em;
+    text-transform: uppercase;
+}
+
+.sue-cinematic-books .sue-v2-collection-nav {
+    border-color: var(--books-line);
+    background: var(--books-light);
+}
+
+.sue-cinematic-books .sue-books-catalogue {
+    gap: clamp(24px, 4vw, 64px);
+}
+
+.sue-cinematic-books .sue-book-filter-panel {
+    background: var(--books-light);
+    border-color: var(--books-line);
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+.sue-cinematic-books .sue-book-filter-group {
+    border-color: var(--books-line);
+}
+
+.sue-cinematic-books .sue-book-filter-group-toggle {
+    color: var(--books-ink);
+    font-weight: 600;
+}
+
+.sue-cinematic-books .sue-book-grid-item {
+    min-width: 0;
+}
+
+.sue-cinematic-books .sue-book-media {
+    overflow: hidden;
+    border-radius: 2px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            #f3efe6,
+            #e5ddcf
+        );
+}
+
+.sue-cinematic-books .sue-book-cover-image {
+    max-width: 100%;
+    object-fit: contain;
+
+    transition:
+        scale 500ms var(--books-ease),
+        translate 180ms ease-out;
+}
+
+.sue-cinematic-books .sue-book-information {
+    padding-block: 20px;
+}
+
+.sue-cinematic-books .sue-book-title {
+    color: var(--books-ink);
+    font-family: var(--books-serif);
+    font-size: clamp(22px, 2vw, 30px);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.sue-cinematic-books .sue-book-author,
+.sue-cinematic-books .sue-book-category {
+    color: var(--books-muted);
+    font-family: var(--books-sans);
+    font-size: 12px;
+}
+
+.sue-cinematic-books .sue-book-pricing {
+    color: var(--books-ink);
+}
+
+.sue-cinematic-books .sue-book-cart-button,
+.sue-cinematic-books .sue-book-details-add-button,
+.sue-cinematic-books .sue-books-primary-button,
+.sue-cinematic-books .sue-book-filter-apply {
+    min-height: 44px;
+    border-radius: 2px;
+}
+
+.sue-cinematic-books .sue-book-cart-button:not(:disabled),
+.sue-cinematic-books .sue-book-details-add-button:not(:disabled),
+.sue-cinematic-books .sue-books-primary-button:not(:disabled) {
+    background-color: var(--books-ink);
+    border-color: var(--books-ink);
+    color: var(--books-light);
+}
+
+.sue-cinematic-books .sue-book-details-main {
+    gap: clamp(30px, 5vw, 80px);
+}
+
+.sue-cinematic-books .sue-book-details-gallery,
+.sue-cinematic-books .sue-book-details-main-image {
+    background: #eee8dc;
+    border-radius: 2px;
+}
+
+.sue-cinematic-books .sue-book-details-cover {
+    object-fit: contain;
+}
+
+.sue-cinematic-books .sue-v2-purchase-panel {
+    background: transparent;
+    border-color: var(--books-line);
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+.sue-cinematic-books .sue-book-details-current-price {
+    color: var(--books-ink);
+    font-size: clamp(24px, 3vw, 34px);
+}
+
+.sue-cinematic-books .sue-book-details-introduction {
+    color: var(--books-muted);
+    line-height: 1.9;
+}
+
+.sue-cinematic-books .sue-v2-book-story {
+    padding-block: clamp(30px, 5vw, 70px);
+}
+
+.sue-cinematic-books .sue-v2-book-specs {
+    border-color: var(--books-line);
+}
+
+.sue-cinematic-books .sue-book-details-related {
+    padding-block: clamp(40px, 6vw, 80px);
+    border-top: 1px solid var(--books-line);
+}
+
+.sue-cinematic-books .sue-book-grid-page-button {
+    min-width: 42px;
+    min-height: 42px;
+    border-radius: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-cinematic-books .sue-book-media:hover .sue-book-cover-image {
+        scale: 1.035;
+    }
+}
+
+@media (max-width: 640px) {
+    .sue-cinematic-books .sue-v2-books-hero {
+        padding-block: 38px;
+    }
+
+    .sue-cinematic-books .sue-v2-books-hero-photo {
+        min-height: 180px;
+    }
+
+    .sue-cinematic-books .sue-book-title {
+        font-size: 22px;
+    }
+
+    .sue-cinematic-books .sue-book-details-main {
+        gap: 28px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-cinematic-books .sue-book-cover-image {
+        scale: none !important;
+        translate: none !important;
+        transition: none !important;
+    }
+}

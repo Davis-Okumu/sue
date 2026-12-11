@@ -1,0 +1,15 @@
+.audiences-page {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.audiences-page__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.audiences-page__filters label {
+    min-width: 180px;
+}

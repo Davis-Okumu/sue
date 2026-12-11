@@ -1,0 +1,68 @@
+.sue-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 15px 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.sue-pagination-controls,
+.sue-pagination-buttons,
+.sue-page-size {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.sue-pagination-controls {
+    gap: 16px;
+}
+
+.sue-page-size select {
+    min-height: 34px;
+    padding: 5px 9px;
+    color: #334155;
+    background: #fff;
+    border: 1px solid #d5dce4;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.sue-pagination-buttons button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    color: #475569;
+    background: #fff;
+    border: 1px solid #d5dce4;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sue-pagination-buttons button:hover:not(:disabled) {
+    background: #e8f0eb;
+    border-color: #527d69;
+}
+
+.sue-pagination-buttons button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sue-pagination-buttons span {
+    padding: 0 5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .sue-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

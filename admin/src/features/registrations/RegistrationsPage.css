@@ -1,0 +1,107 @@
+.registrations-page {
+    display: grid;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+.registrations-page h2 {
+    color: var(--color-text);
+    font-size: var(--font-lg);
+    font-weight: 650;
+}
+
+.reg-directory {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+    padding: 20px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.reg-directory-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.reg-directory-header p,
+.reg-directory-header > span {
+    color: var(--color-text-muted);
+    font-size: var(--font-sm);
+}
+
+.reg-directory-header p {
+    margin-top: 5px;
+}
+
+.reg-inline-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.reg-table-primary {
+    display: grid;
+    gap: 4px;
+    min-width: 130px;
+}
+
+.reg-table-primary small {
+    color: var(--color-text-muted);
+    overflow-wrap: anywhere;
+}
+
+.reg-text-button {
+    display: inline;
+    width: fit-content;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--color-primary);
+    font: inherit;
+    font-weight: 650;
+    text-align: left;
+    cursor: pointer;
+}
+
+.reg-text-button:hover {
+    text-decoration: underline;
+}
+
+.reg-notice {
+    padding: 12px 15px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-muted);
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.reg-error {
+    color: var(--color-danger);
+    background: var(--color-danger-bg);
+    padding: 12px;
+    border-radius: var(--radius-md);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .registrations-page {
+        gap: 18px;
+    }
+
+    .reg-directory {
+        padding: 12px;
+    }
+
+    .reg-inline-actions {
+        align-items: stretch;
+    }
+}

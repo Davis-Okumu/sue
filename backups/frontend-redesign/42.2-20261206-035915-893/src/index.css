@@ -1,0 +1,678 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Global Stylesheet
+   File: src/index.css
+   ========================================================= */
+
+/* =========================================================
+   GLOBAL STYLE IMPORTS
+
+   Import order is important:
+   1. Design variables
+   2. Browser reset
+   3. Typography
+   4. Layout utilities
+   ========================================================= */
+
+@import './styles/variables.css';
+@import './styles/reset.css';
+@import './styles/typography.css';
+@import './styles/utilities.css';
+
+/* =========================================================
+   APPLICATION FOUNDATION
+   ========================================================= */
+
+:root {
+  color-scheme: light;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+
+  background-color: var(--color-background);
+}
+
+body {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  margin: 0;
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* =========================================================
+   APPLICATION LAYOUT
+   ========================================================= */
+
+.app {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+main {
+  display: block;
+  min-width: 0;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+.app-content {
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================================
+   PAGE FOUNDATION
+   ========================================================= */
+
+.page {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+
+  background-color: var(--color-background);
+}
+
+.page-content {
+  width: 100%;
+  max-width: var(--container-max-width);
+
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+  padding-block: var(--section-padding);
+}
+
+.page-header {
+  padding-block: var(--section-padding-md);
+  background-color: var(--color-background-sage);
+}
+
+.page-header-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+
+  width: 100%;
+  max-width: var(--container-max-width);
+
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.page-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-page-title);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+
+  color: var(--color-text-heading);
+}
+
+.page-description {
+  max-width: 680px;
+
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+
+  color: var(--color-text-secondary);
+}
+
+/* =========================================================
+   SECTION BACKGROUNDS
+   ========================================================= */
+
+.section-cream {
+  background-color: var(--color-background);
+}
+
+.section-light {
+  background-color: var(--color-background-light);
+}
+
+.section-sage {
+  background-color: var(--color-background-sage);
+}
+
+.section-beige {
+  background-color: var(--color-background-beige);
+}
+
+.section-white {
+  background-color: var(--color-surface);
+}
+
+.section-dark {
+  color: var(--color-text-inverse);
+  background-color: var(--color-primary-dark);
+}
+
+.section-dark h1,
+.section-dark h2,
+.section-dark h3,
+.section-dark h4,
+.section-dark h5,
+.section-dark h6 {
+  color: var(--color-text-inverse);
+}
+
+.section-dark :focus-visible {
+  outline-color: var(--color-accent-light);
+}
+
+/* =========================================================
+   GLOBAL TEXT LINKS
+   ========================================================= */
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
+  color: var(--color-primary);
+
+  transition: color var(--transition-fast);
+}
+
+.text-link:hover {
+  color: var(--color-primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.text-link svg {
+  flex-shrink: 0;
+
+  transition: transform var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .text-link:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* =========================================================
+   GLOBAL FORM CONTROLS
+   ========================================================= */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+
+  width: 100%;
+  min-width: 0;
+}
+
+.form-label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
+  color: var(--color-text);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: var(--input-height);
+
+  padding: var(--space-3) var(--input-padding-x);
+
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text);
+  background-color: var(--input-background);
+
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-input);
+
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--input-placeholder);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-ring);
+}
+
+.form-textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-input:disabled,
+.form-select:disabled,
+.form-textarea:disabled {
+  color: var(--color-text-muted);
+  background-color: var(--color-disabled-background);
+
+  cursor: not-allowed;
+}
+
+.form-input[aria-invalid='true'],
+.form-select[aria-invalid='true'],
+.form-textarea[aria-invalid='true'],
+.form-input-error {
+  border-color: var(--color-error);
+}
+
+.form-input[aria-invalid='true']:focus,
+.form-select[aria-invalid='true']:focus,
+.form-textarea[aria-invalid='true']:focus,
+.form-input-error:focus {
+  border-color: var(--color-error);
+  box-shadow: 0 0 0 3px rgba(180, 66, 66, 0.12);
+}
+
+.form-helper {
+  font-size: var(--font-size-xs);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+
+  color: var(--color-error);
+}
+
+.form-required {
+  color: var(--color-error);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* =========================================================
+   GLOBAL FEEDBACK MESSAGES
+   ========================================================= */
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  width: 100%;
+
+  padding: var(--space-4);
+
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+}
+
+.alert>svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.alert-success {
+  color: var(--color-success);
+  background-color: var(--color-success-light);
+  border-color: rgba(57, 115, 75, 0.2);
+}
+
+.alert-error {
+  color: var(--color-error);
+  background-color: var(--color-error-light);
+  border-color: rgba(180, 66, 66, 0.2);
+}
+
+.alert-warning {
+  color: var(--color-warning);
+  background-color: var(--color-warning-light);
+  border-color: rgba(169, 119, 39, 0.2);
+}
+
+.alert-info {
+  color: var(--color-info);
+  background-color: var(--color-info-light);
+  border-color: rgba(70, 117, 139, 0.2);
+}
+
+/* =========================================================
+   IMAGE PLACEHOLDERS
+   ========================================================= */
+
+.image-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+  min-height: 100px;
+
+  overflow: hidden;
+
+  color: var(--color-secondary-dark);
+  background-color: var(--color-background-sage);
+}
+
+.image-placeholder svg {
+  width: 32px;
+  height: 32px;
+
+  opacity: 0.65;
+}
+
+/* =========================================================
+   MODAL AND DRAWER FOUNDATION
+   ========================================================= */
+
+body.scroll-locked {
+  overflow: hidden;
+}
+
+.overlay-backdrop {
+  position: fixed;
+  inset: 0;
+
+  z-index: var(--z-overlay);
+
+  background-color: var(--overlay-medium);
+
+  animation: sue-fade-in var(--duration-normal) var(--ease-out) both;
+}
+
+/* =========================================================
+   EMPTY AND LOADING STATES
+   ========================================================= */
+
+.page-loading,
+.page-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+
+  width: 100%;
+  min-height: 360px;
+
+  padding: var(--space-8);
+
+  text-align: center;
+}
+
+.page-loading {
+  color: var(--color-primary);
+}
+
+.page-empty {
+  color: var(--color-text-secondary);
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .page-header {
+    padding-block: var(--section-padding-sm);
+  }
+
+  .page-content {
+    padding-block: var(--section-padding-md);
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .page-header {
+    padding-block: var(--space-6);
+  }
+
+  .page-content {
+    padding-block: var(--space-6);
+  }
+
+  .page-description {
+    font-size: var(--font-size-sm);
+  }
+
+  .form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .form-input,
+  .form-select,
+  .form-textarea {
+    font-size: 1rem;
+  }
+
+  .page-loading,
+  .page-empty {
+    min-height: 280px;
+    padding: var(--space-5);
+  }
+
+  .alert {
+    padding: var(--space-3);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .text-link svg {
+    transition: none;
+  }
+
+  .text-link:hover svg {
+    transform: none;
+  }
+
+  .overlay-backdrop {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   PRINT STYLES
+   ========================================================= */
+
+@media print {
+
+  html,
+  body,
+  #root,
+  .app,
+  .page {
+    min-height: auto;
+
+    color: #000000;
+    background-color: #ffffff;
+  }
+
+  .page-content {
+    max-width: none;
+    padding: 0;
+  }
+
+  .overlay-backdrop {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   SUE LUXURY FOUNDATION 40.1.2
+   Global website presentation
+   ========================================================= */
+
+body {
+    background-color: var(--sue-ivory);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    line-height: var(--line-height-relaxed);
+}
+
+.page-header {
+    background: var(--sue-gradient-blue);
+    border-bottom: 1px solid var(--color-border-light);
+}
+
+.page-title {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+}
+
+.page-description {
+    line-height: var(--line-height-relaxed);
+}
+
+.section-sage {
+    background-color: var(--sue-ice-blue);
+}
+
+.section-beige {
+    background-color: var(--sue-champagne);
+}
+
+.section-dark {
+    background-color: var(--sue-midnight);
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+    background-color: var(--input-background);
+    border-color: var(--input-border);
+    border-radius: var(--radius-input);
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: var(--focus-ring);
+}
+
+.text-link {
+    text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+}
+
+@media (max-width: 767px) {
+    .form-input,
+    .form-select,
+    .form-textarea {
+        font-size: 1rem;
+    }
+}
+
+
+/* SUE FINAL LUXURY REFINEMENT 40.5 */
+
+/* Final luxury frontend refinement */
+
+.sue-app {
+    font-family: var(--font-body);
+}
+
+.sue-app :where(h1,h2) {
+    text-wrap: balance;
+}
+
+.sue-app :where(p,li,dd) {
+    overflow-wrap: break-word;
+}
+
+.sue-app :where(button,input,select,textarea) {
+    font-family: var(--font-body);
+}
+
+.sue-app :where(img,video) {
+    max-inline-size: 100%;
+}
+
+@media (max-width: 600px) {
+    .sue-app :where(
+        input:not([type="checkbox"]):not([type="radio"]),
+        select,
+        textarea
+    ) {
+        font-size: max(1rem,16px);
+    }
+
+    .sue-app :where(h1,h2,h3) {
+        overflow-wrap: break-word;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-hero-image,
+    .sue-about-preview-image {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+

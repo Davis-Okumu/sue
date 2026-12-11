@@ -1,0 +1,741 @@
+/* =========================================================
+   SUE — Dynamic Homepage
+   ========================================================= */
+
+.sue-home-page {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    background: var(--color-background,
+            #f6f2e9);
+
+    color: var(--color-text,
+            #18201a);
+}
+
+.sue-home-page>* {
+    min-width: 0;
+}
+
+/* =========================================================
+   COMMUNITY SECTION
+   ========================================================= */
+
+.sue-home-community {
+    width: 100%;
+
+    padding-block: var(--section-padding,
+            3rem);
+
+    background: var(--color-background,
+            #f6f2e9);
+}
+
+.sue-home-community-container {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.15fr) minmax(0, 0.85fr);
+
+    align-items: stretch;
+
+    gap: clamp(20px, 3vw, 48px);
+
+    width: 100%;
+
+    max-width: var(--container-max-width,
+            1440px);
+
+    margin-inline: auto;
+
+    padding-inline: var(--container-padding,
+            3rem);
+}
+
+.sue-home-community-item {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.sue-home-community-item>* {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.sue-home-community-about>section,
+.sue-home-community-newsletter>section {
+    padding-block: 0;
+}
+
+.sue-home-community-about {
+    container-type: inline-size;
+}
+
+.sue-home-community-newsletter {
+    container-type: inline-size;
+}
+
+/* =========================================================
+   REFRESH NOTICE
+   ========================================================= */
+
+.sue-home-refresh-notice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 10px 20px;
+
+    border-bottom: 1px solid var(--color-border, #dcdcd1);
+
+    background: var(--color-secondary-light,
+            #e8e9db);
+
+    color: var(--color-primary-dark,
+            #1d3523);
+
+    font-size: 0.8rem;
+
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.sue-home-refresh-notice--error {
+    background: var(--color-warning-light,
+            #fbf1dd);
+
+    color: #79561f;
+}
+
+.sue-home-refresh-notice svg {
+    flex-shrink: 0;
+}
+
+.sue-home-refresh-notice button {
+    padding: 2px 6px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: 600;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   EMPTY AND ERROR STATES
+   ========================================================= */
+
+.sue-home-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    width: 100%;
+
+    min-height: 440px;
+
+    padding: 64px 24px;
+
+    text-align: center;
+}
+
+.sue-home-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 80px;
+    height: 80px;
+
+    margin-bottom: 8px;
+
+    border-radius: 50%;
+
+    background: var(--color-secondary-light,
+            #e8e9db);
+
+    color: var(--color-primary,
+            #3b592d);
+}
+
+.sue-home-state-icon--error {
+    background: var(--color-error-light,
+            #fbe9e9);
+
+    color: var(--color-error,
+            #b44242);
+}
+
+.sue-home-state h1 {
+    max-width: 680px;
+
+    margin: 0;
+
+    color: var(--color-heading,
+            #1d3523);
+
+    font-family: var(--font-heading,
+            Georgia,
+            serif);
+
+    font-size: clamp(1.5rem,
+            3vw,
+            2.25rem);
+
+    line-height: 1.4;
+}
+
+.sue-home-state p {
+    max-width: 480px;
+
+    margin: 0;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-size: 0.95rem;
+
+    line-height: 1.75;
+}
+
+/* =========================================================
+   RETRY BUTTON
+   ========================================================= */
+
+.sue-home-retry-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    min-height: 46px;
+
+    margin-top: 8px;
+
+    padding: 12px 24px;
+
+    border: 1px solid var(--color-primary, #3b592d);
+
+    border-radius: var(--radius-button,
+            8px);
+
+    background: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.sue-home-retry-button:hover:not(:disabled) {
+    border-color: var(--color-primary-hover,
+            #304b25);
+
+    background: var(--color-primary-hover,
+            #304b25);
+}
+
+.sue-home-retry-button:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+.sue-home-retry-button:focus-visible {
+    outline: 2px solid var(--color-primary, #3b592d);
+
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   COLLECTION ERROR
+   ========================================================= */
+
+.sue-home-collection-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    min-height: 180px;
+
+    padding: 32px 20px;
+
+    background: var(--color-background-light,
+            #faf8f3);
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    text-align: center;
+}
+
+.sue-home-collection-error>svg {
+    color: var(--color-warning,
+            #a97727);
+}
+
+.sue-home-collection-error p {
+    margin: 0;
+
+    font-size: 0.9rem;
+}
+
+.sue-home-collection-error button {
+    padding: 9px 18px;
+
+    border: 1px solid var(--color-primary, #3b592d);
+
+    border-radius: var(--radius-button,
+            8px);
+
+    background: transparent;
+
+    color: var(--color-primary,
+            #3b592d);
+
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.sue-home-collection-error button:hover {
+    background: var(--color-secondary-light,
+            #e8e9db);
+}
+
+.sue-home-collection-error button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   HOMEPAGE SKELETON
+   ========================================================= */
+
+.sue-home-skeleton {
+    width: 100%;
+
+    overflow: hidden;
+}
+
+.sue-home-skeleton-block {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 6px;
+
+    background: #e5e3d9;
+}
+
+.sue-home-skeleton-block::after {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.45),
+            transparent);
+
+    content: '';
+
+    transform: translateX(-100%);
+
+    animation:
+        sue-home-skeleton-shimmer 1.6s infinite;
+}
+
+/* =========================================================
+   HERO SKELETON
+   ========================================================= */
+
+.sue-home-skeleton-hero {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.95fr) minmax(0, 1.05fr);
+
+    align-items: center;
+
+    gap: clamp(24px, 5vw, 72px);
+
+    width: 100%;
+
+    max-width: var(--container-wide-width,
+            1600px);
+
+    min-height: 460px;
+
+    margin-inline: auto;
+
+    padding: 40px var(--container-padding,
+            3rem);
+}
+
+.sue-home-skeleton-copy {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+}
+
+.sue-home-skeleton-eyebrow {
+    width: 120px;
+    height: 12px;
+
+    margin-bottom: 8px;
+}
+
+.sue-home-skeleton-heading {
+    width: 100%;
+    height: clamp(32px, 4vw, 58px);
+}
+
+.sue-home-skeleton-heading--short {
+    width: 80%;
+}
+
+.sue-home-skeleton-line {
+    width: 100%;
+    height: 13px;
+}
+
+.sue-home-skeleton-line--short {
+    width: 65%;
+}
+
+.sue-home-skeleton-actions {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 16px;
+}
+
+.sue-home-skeleton-button {
+    width: 150px;
+    height: 46px;
+
+    border-radius: var(--radius-button,
+            8px);
+}
+
+.sue-home-skeleton-image {
+    width: 100%;
+
+    min-height: 360px;
+
+    aspect-ratio: 4 / 3;
+
+    border-radius: var(--radius-lg,
+            12px);
+
+    background: #dedacf;
+}
+
+/* =========================================================
+   BENEFITS SKELETON
+   ========================================================= */
+
+.sue-home-skeleton-benefits {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 24px;
+
+    width: 100%;
+
+    padding: 24px var(--container-padding,
+            3rem);
+
+    border-block: 1px solid var(--color-border-light, #e8e5dc);
+
+    background: var(--color-background-light,
+            #faf8f3);
+}
+
+.sue-home-skeleton-benefit {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.sue-home-skeleton-icon {
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+}
+
+.sue-home-skeleton-benefit-copy {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    gap: 10px;
+}
+
+/* =========================================================
+   BOOK COLLECTION SKELETON
+   ========================================================= */
+
+.sue-home-skeleton-books {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: clamp(16px, 3vw, 32px);
+
+    width: 100%;
+
+    max-width: var(--container-max-width,
+            1440px);
+
+    margin-inline: auto;
+
+    padding: 48px var(--container-padding,
+            3rem);
+}
+
+.sue-home-skeleton-book {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.sue-home-skeleton-book-cover {
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    border-radius: var(--radius-card,
+            10px);
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+.sue-home-spinning {
+    animation:
+        sue-home-spin 0.8s linear infinite;
+}
+
+@keyframes sue-home-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sue-home-skeleton-shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-home-skeleton-hero {
+        min-height: 400px;
+    }
+
+    .sue-home-skeleton-image {
+        min-height: 300px;
+    }
+
+    .sue-home-skeleton-benefits {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   COMMUNITY RESPONSIVENESS
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .sue-home-community-container {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 24px;
+    }
+
+    .sue-home-community-item {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-home-community {
+        padding-block: 24px;
+    }
+
+    .sue-home-community-container {
+        padding-inline: 16px;
+    }
+
+    .sue-home-state {
+        min-height: 360px;
+
+        padding: 48px 20px;
+    }
+
+    .sue-home-state-icon {
+        width: 68px;
+        height: 68px;
+    }
+
+    .sue-home-skeleton-hero {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        gap: 28px;
+
+        min-height: auto;
+
+        padding: 32px 20px;
+    }
+
+    .sue-home-skeleton-image {
+        min-height: 220px;
+
+        aspect-ratio: 4 / 3;
+    }
+
+    .sue-home-skeleton-benefits {
+        gap: 20px 16px;
+
+        padding: 24px 16px;
+    }
+
+    .sue-home-skeleton-books {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 24px 16px;
+
+        padding: 32px 16px;
+    }
+
+    .sue-home-skeleton-button {
+        width: 130px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .sue-home-skeleton-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .sue-home-skeleton-benefit {
+        gap: 8px;
+    }
+
+    .sue-home-refresh-notice {
+        font-size: 0.75rem;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-home-skeleton-block::after,
+    .sue-home-spinning {
+        animation: none;
+    }
+
+    .sue-home-retry-button {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+
+    .sue-home-refresh-notice,
+    .sue-home-skeleton,
+    .sue-home-retry-button {
+        display: none;
+    }
+
+    .sue-home-community-container {
+        display: block;
+    }
+
+    .sue-home-community-item {
+        break-inside: avoid;
+    }
+}

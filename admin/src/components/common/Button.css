@@ -1,0 +1,101 @@
+.sue-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font: inherit;
+    font-weight: 550;
+    cursor: pointer;
+    transition: background 150ms, border-color 150ms;
+}
+
+.sue-button-sm {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
+
+.sue-button-md {
+    min-height: 40px;
+    padding: 9px 15px;
+    font-size: 13px;
+}
+
+.sue-button-lg {
+    min-height: 46px;
+    padding: 12px 19px;
+    font-size: 14px;
+}
+
+.sue-button-primary {
+    color: #fff;
+    background: var(--color-primary, #37564c);
+}
+
+.sue-button-primary:hover:not(:disabled) {
+    background: var(--color-primary-hover, #29483d);
+}
+
+.sue-button-secondary {
+    color: #334155;
+    background: #eef2f5;
+}
+
+.sue-button-secondary:hover:not(:disabled) {
+    background: #e2e8f0;
+}
+
+.sue-button-outline {
+    color: #334155;
+    background: #fff;
+    border-color: #d5dce4;
+}
+
+.sue-button-outline:hover:not(:disabled),
+.sue-button-ghost:hover:not(:disabled) {
+    background: #f1f5f9;
+}
+
+.sue-button-danger {
+    color: #fff;
+    background: #b91c1c;
+}
+
+.sue-button-danger:hover:not(:disabled) {
+    background: #991b1b;
+}
+
+.sue-button-ghost {
+    color: #475569;
+    background: transparent;
+}
+
+.sue-button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.sue-button:focus-visible {
+    outline: 2px solid #527d69;
+    outline-offset: 3px;
+}
+
+.sue-button-spinner {
+    animation: sue-button-spin 800ms linear infinite;
+}
+
+@keyframes sue-button-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-button {
+        transition: none;
+    }
+
+    .sue-button-spinner {
+        animation: none;
+    }
+}

@@ -1,0 +1,18 @@
+.segment-rule-builder {
+    display: grid;
+    gap: 1rem;
+}
+
+.segment-rule-builder article {
+    display: grid;
+    gap: .8rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 8px;
+}
+
+.segment-rule-builder p {
+    font-size: .85rem;
+    color: var(--color-text-secondary, #66736b);
+    line-height: 1.6;
+}

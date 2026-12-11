@@ -1,0 +1,809 @@
+/* =========================================================
+   SUE — M-PESA CHECKOUT
+   ========================================================= */
+
+.sue-mpesa {
+    --mpesa-primary: var(--color-primary, #3b592d);
+    --mpesa-heading: #1d3523;
+    --mpesa-text: #18201a;
+    --mpesa-muted: #72776d;
+    --mpesa-border: #e0e2d8;
+    --mpesa-cream: #f6f2e9;
+    --mpesa-sage: #e8e9db;
+    --mpesa-surface: #ffffff;
+
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--mpesa-border);
+    border-radius: 14px;
+    background: var(--mpesa-surface);
+    color: var(--mpesa-text);
+    box-shadow: 0 5px 24px rgb(29 53 35 / 4%);
+}
+
+.sue-mpesa *,
+.sue-mpesa *::before,
+.sue-mpesa *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.sue-mpesa-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px;
+    border-bottom: 1px solid var(--mpesa-border);
+}
+
+.sue-mpesa-header-copy {
+    flex: 1;
+    min-width: 0;
+}
+
+.sue-mpesa-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    color: var(--mpesa-primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.sue-mpesa-header h2 {
+    margin: 0;
+    color: var(--mpesa-heading);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.sue-mpesa-header p {
+    max-width: 440px;
+    margin: 10px 0 0;
+    color: var(--mpesa-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   BRAND
+   ========================================================= */
+
+.sue-mpesa-brand {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 115px;
+    min-height: 62px;
+    padding: 12px;
+    border: 1px solid var(--mpesa-border);
+    border-radius: 9px;
+    background: #ffffff;
+}
+
+.sue-mpesa-brand img {
+    display: block;
+    width: 100%;
+    max-height: 42px;
+    object-fit: contain;
+}
+
+.sue-mpesa-brand-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #24883e;
+}
+
+.sue-mpesa-brand-fallback strong {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+}
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+.sue-mpesa-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 30px;
+}
+
+/* =========================================================
+   ENVIRONMENT NOTICE
+   ========================================================= */
+
+.sue-mpesa-environment {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 14px 16px;
+    border: 1px solid #dce3d4;
+    border-radius: 8px;
+    background: #f5f7f1;
+    color: #53664b;
+}
+
+.sue-mpesa-environment>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.sue-mpesa-environment strong {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sue-mpesa-environment p {
+    margin: 4px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   PAYMENT AMOUNT
+   ========================================================= */
+
+.sue-mpesa-amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 22px;
+    border: 1px solid #dce3d4;
+    border-radius: 10px;
+    background: #f3f6ef;
+}
+
+.sue-mpesa-amount-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.sue-mpesa-amount-copy span {
+    color: var(--mpesa-heading);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sue-mpesa-amount-copy small {
+    color: var(--mpesa-muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.sue-mpesa-amount>strong {
+    color: var(--mpesa-heading);
+    font-size: clamp(20px, 3vw, 27px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   NOTICES
+   ========================================================= */
+
+.sue-mpesa-notice,
+.sue-mpesa-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 8px;
+}
+
+.sue-mpesa-notice {
+    border: 1px solid #e9dfc8;
+    background: #fcf8ee;
+    color: #84652e;
+}
+
+.sue-mpesa-error {
+    border: 1px solid #ebcfcb;
+    background: #fdf3f2;
+    color: #a13e35;
+}
+
+.sue-mpesa-notice>svg,
+.sue-mpesa-error>svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.sue-mpesa-notice p,
+.sue-mpesa-error p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.sue-mpesa-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 0;
+}
+
+.sue-mpesa-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sue-mpesa-field label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--mpesa-heading);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-mpesa-field label>span {
+    color: #a64c42;
+}
+
+.sue-mpesa-phone-input {
+    display: flex;
+    align-items: stretch;
+    min-height: 53px;
+    overflow: hidden;
+    border: 1px solid #d8dcd1;
+    border-radius: 8px;
+    background: #ffffff;
+    transition:
+        border-color 160ms ease,
+        box-shadow 160ms ease;
+}
+
+.sue-mpesa-phone-input:focus-within {
+    border-color: var(--mpesa-primary);
+    box-shadow: 0 0 0 3px rgb(59 89 45 / 10%);
+}
+
+.sue-mpesa-phone-prefix {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 79px;
+    padding: 12px;
+    border-right: 1px solid var(--mpesa-border);
+    background: #f6f7f2;
+    color: var(--mpesa-primary);
+}
+
+.sue-mpesa-phone-prefix span {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sue-mpesa-phone-input input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--mpesa-text);
+    font-family: inherit;
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.4px;
+}
+
+.sue-mpesa-phone-input input::placeholder {
+    color: #92968c;
+    font-size: 13px;
+}
+
+.sue-mpesa-phone-input input:disabled {
+    background: #f6f6f2;
+    cursor: not-allowed;
+}
+
+.sue-mpesa-field-description {
+    margin: 0;
+    color: var(--mpesa-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   INSTRUCTIONS
+   ========================================================= */
+
+.sue-mpesa-instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 21px;
+    border: 1px solid var(--mpesa-border);
+    border-radius: 9px;
+    background: #faf9f5;
+}
+
+.sue-mpesa-instructions h3 {
+    margin: 0 0 3px;
+    color: var(--mpesa-heading);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sue-mpesa-instruction {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.sue-mpesa-instruction>span {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--mpesa-sage);
+    color: var(--mpesa-primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sue-mpesa-instruction p {
+    margin: 2px 0 0;
+    color: #596253;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.sue-mpesa-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 47px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        opacity 160ms ease;
+}
+
+.sue-mpesa-button--primary {
+    border-color: var(--mpesa-primary);
+    background: var(--mpesa-primary);
+    color: #ffffff;
+}
+
+.sue-mpesa-button--primary:hover:not(:disabled) {
+    border-color: #304b25;
+    background: #304b25;
+}
+
+.sue-mpesa-button--secondary {
+    border-color: #d2dacf;
+    background: #ffffff;
+    color: var(--mpesa-primary);
+}
+
+.sue-mpesa-button--secondary:hover:not(:disabled) {
+    background: #f1f5ed;
+    border-color: var(--mpesa-primary);
+}
+
+.sue-mpesa-button:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+.sue-mpesa-button>svg {
+    flex-shrink: 0;
+}
+
+.sue-mpesa-form-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sue-mpesa-submit {
+    position: relative;
+    width: 100%;
+    min-height: 54px;
+    padding-inline: 40px;
+}
+
+.sue-mpesa-submit-arrow {
+    position: absolute;
+    right: 18px;
+}
+
+/* =========================================================
+   PAYMENT STATUS
+   ========================================================= */
+
+.sue-mpesa-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    padding: 30px 22px;
+    border: 1px solid var(--mpesa-border);
+    border-radius: 11px;
+    background: #fafbf7;
+    color: var(--mpesa-primary);
+    text-align: center;
+}
+
+.sue-mpesa-status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 66px;
+    height: 66px;
+    margin-bottom: 3px;
+    border-radius: 50%;
+    background: #e8eddf;
+    color: inherit;
+}
+
+.sue-mpesa-status h3 {
+    margin: 0;
+    color: inherit;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.sue-mpesa-status>p {
+    max-width: 390px;
+    margin: 0;
+    color: #677160;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.sue-mpesa-status--pending {
+    border-color: #e5dcc3;
+    background: #fdfaf2;
+    color: #927132;
+}
+
+.sue-mpesa-status--pending .sue-mpesa-status-icon {
+    background: #f3e9cf;
+}
+
+.sue-mpesa-status--warning {
+    border-color: #e5dcc3;
+    background: #fdfaf2;
+    color: #927132;
+}
+
+.sue-mpesa-status--warning .sue-mpesa-status-icon {
+    background: #f3e9cf;
+}
+
+.sue-mpesa-status--success {
+    border-color: #d1e0cb;
+    background: #f2f7ee;
+    color: #397044;
+}
+
+.sue-mpesa-status--success .sue-mpesa-status-icon {
+    background: #dcebd6;
+}
+
+.sue-mpesa-status--error {
+    border-color: #ebd3cf;
+    background: #fdf6f5;
+    color: #a44c42;
+}
+
+.sue-mpesa-status--error .sue-mpesa-status-icon {
+    background: #f3dfdc;
+}
+
+/* =========================================================
+   TRANSACTION REFERENCE
+   ========================================================= */
+
+.sue-mpesa-reference {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    max-width: 360px;
+    margin-top: 5px;
+    padding: 15px;
+    border: 1px solid var(--mpesa-border);
+    border-radius: 8px;
+    background: rgb(255 255 255 / 75%);
+}
+
+.sue-mpesa-reference span {
+    color: var(--mpesa-muted);
+    font-size: 11px;
+}
+
+.sue-mpesa-reference strong {
+    color: var(--mpesa-heading);
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.sue-mpesa-status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 7px;
+}
+
+/* =========================================================
+   SECURITY NOTICE
+   ========================================================= */
+
+.sue-mpesa-security {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px;
+    border: 1px solid #dce3d4;
+    border-radius: 8px;
+    background: #f5f7f1;
+    color: var(--mpesa-primary);
+}
+
+.sue-mpesa-security>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.sue-mpesa-security strong {
+    color: var(--mpesa-heading);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sue-mpesa-security p {
+    margin: 5px 0 0;
+    color: #65705d;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.sue-mpesa-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 20px;
+    border-top: 1px solid var(--mpesa-border);
+}
+
+.sue-mpesa-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: var(--mpesa-primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sue-mpesa-back:hover:not(:disabled) {
+    color: var(--mpesa-heading);
+}
+
+.sue-mpesa-back:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-mpesa button:focus-visible {
+    outline: 2px solid var(--mpesa-primary);
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   ANIMATION
+   ========================================================= */
+
+.sue-mpesa-spinner {
+    animation: sue-mpesa-spin 800ms linear infinite;
+}
+
+@keyframes sue-mpesa-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-mpesa-header {
+        padding: 24px;
+    }
+
+    .sue-mpesa-body {
+        padding: 24px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+    .sue-mpesa {
+        border-radius: 11px;
+    }
+
+    .sue-mpesa-header {
+        gap: 15px;
+        padding: 20px 17px;
+    }
+
+    .sue-mpesa-header h2 {
+        font-size: 20px;
+    }
+
+    .sue-mpesa-header p {
+        font-size: 12px;
+    }
+
+    .sue-mpesa-brand {
+        width: 84px;
+        min-height: 56px;
+        padding: 9px;
+    }
+
+    .sue-mpesa-brand-fallback strong {
+        font-size: 10px;
+    }
+
+    .sue-mpesa-body {
+        gap: 20px;
+        padding: 20px 17px;
+    }
+
+    .sue-mpesa-amount {
+        gap: 12px;
+        padding: 17px;
+    }
+
+    .sue-mpesa-amount>strong {
+        font-size: 21px;
+    }
+
+    .sue-mpesa-phone-input input {
+        font-size: 16px;
+    }
+
+    .sue-mpesa-instructions {
+        padding: 17px;
+    }
+
+    .sue-mpesa-status {
+        padding: 25px 16px;
+    }
+
+    .sue-mpesa-status-actions {
+        flex-direction: column;
+    }
+
+    .sue-mpesa-status-actions>button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .sue-mpesa-header {
+        flex-direction: column-reverse;
+        padding: 17px 13px;
+    }
+
+    .sue-mpesa-body {
+        padding: 17px 13px;
+    }
+
+    .sue-mpesa-amount {
+        flex-wrap: wrap;
+    }
+
+    .sue-mpesa-phone-prefix {
+        min-width: 60px;
+        padding: 10px;
+    }
+
+    .sue-mpesa-submit {
+        padding-inline: 30px;
+        font-size: 12px;
+    }
+
+    .sue-mpesa-submit-arrow {
+        right: 10px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-mpesa *,
+    .sue-mpesa *::before,
+    .sue-mpesa *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,20 @@
+.account-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.account-section-header p {
+    margin: 6px 0;
+}
+
+.account-sessions .account-table {
+    min-width: 650px;
+}
+
+.account-sessions .account-status {
+    margin: 6px 0 0 8px;
+}

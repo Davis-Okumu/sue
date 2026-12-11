@@ -1,0 +1,6 @@
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/pages/newsletter/NewsletterActionPage.jsx is dynamically imported by src/routes/AppRoutes.jsx but also statically imported by src/pages/newsletter/NewsletterConfirmPage.jsx, src/pages/newsletter/NewsletterUnsubscribePage.jsx, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/pages/newsletter/NewsletterConfirmPage.jsx is dynamically imported by src/routes/AppRoutes.jsx but also statically imported by src/routes/AppRoutes.jsx, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/pages/newsletter/NewsletterUnsubscribePage.jsx is dynamically imported by src/routes/AppRoutes.jsx but also statically imported by src/routes/AppRoutes.jsx, dynamic import will not move module into another chunk.
+[39m

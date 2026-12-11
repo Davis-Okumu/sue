@@ -1,0 +1,283 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206035752
+Username: DESKTOP-DIE4PRU\USER
+RunAs User: DESKTOP-DIE4PRU\USER
+Configuration Name: 
+Machine: DESKTOP-DIE4PRU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Program Files\Microsoft VS Code\645f29cc31\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 20952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\ved\sue\reports\frontend-redesign\20261206-035752-673\42.2-cinematic-homepage.txt
+============================================================================
+SUE - STEP 42.2
+CINEMATIC FOUNDATION AND HOMEPAGE
+============================================================================
+
+1. VERIFY RECOVERED BASELINE
+[PASS] Recovered baseline exists.
+[PASS] Recovered manifest SHA256 verified.
+[PASS] Original source inventory verified.
+[PASS] All 213 source hashes verified.
+
+2. VERIFY LOCAL PHOTOGRAPHY
+[PASS] Local image exists: home-reading.jpg
+[PASS] Local image exists: books-collection.jpg
+[PASS] Local image exists: wellness-interior.jpg
+[PASS] Local image exists: journal-editorial.jpg
+[PASS] Local image exists: about-story.jpg
+[PASS] Local image exists: contact-interior.jpg
+[PASS] Local Vite compiler exists.
+
+3. PREPARE PROTECTED BACKUP
+[PASS] Backup verified: App.css
+[PASS] Backup verified: App.jsx
+[PASS] Backup verified: assets\fonts\CormorantGaramond.ttf
+[PASS] Backup verified: assets\fonts\licenses\CormorantGaramond-OFL.txt
+[PASS] Backup verified: assets\fonts\licenses\Manrope-OFL.txt
+[PASS] Backup verified: assets\fonts\Manrope.ttf
+[PASS] Backup verified: assets\hero.png
+[PASS] Backup verified: assets\images\editorial\about-story.jpg
+[PASS] Backup verified: assets\images\editorial\books-collection.jpg
+[PASS] Backup verified: assets\images\editorial\contact-interior.jpg
+[PASS] Backup verified: assets\images\editorial\home-reading.jpg
+[PASS] Backup verified: assets\images\editorial\journal-editorial.jpg
+[PASS] Backup verified: assets\images\editorial\photography-sources.json
+[PASS] Backup verified: assets\images\editorial\wellness-interior.jpg
+[PASS] Backup verified: assets\react.svg
+[PASS] Backup verified: assets\vite.svg
+[PASS] Backup verified: components\blog\BlogCard.css
+[PASS] Backup verified: components\blog\BlogCard.jsx
+[PASS] Backup verified: components\blog\BlogFilters.css
+[PASS] Backup verified: components\blog\BlogFilters.jsx
+[PASS] Backup verified: components\blog\BlogGrid.css
+[PASS] Backup verified: components\blog\BlogGrid.jsx
+[PASS] Backup verified: components\blog\EditorialJournal.css
+[PASS] Backup verified: components\books\BookCard.css
+[PASS] Backup verified: components\books\BookCard.jsx
+[PASS] Backup verified: components\books\BookFilters.css
+[PASS] Backup verified: components\books\BookFilters.jsx
+[PASS] Backup verified: components\books\BookGrid.css
+[PASS] Backup verified: components\books\BookGrid.jsx
+[PASS] Backup verified: components\books\EditorialBooks.css
+[PASS] Backup verified: components\cart\CartDrawer.css
+[PASS] Backup verified: components\cart\CartDrawer.jsx
+[PASS] Backup verified: components\cart\CartItem.css
+[PASS] Backup verified: components\cart\CartItem.jsx
+[PASS] Backup verified: components\checkout\CheckoutCard.css
+[PASS] Backup verified: components\checkout\CheckoutCard.jsx
+[PASS] Backup verified: components\checkout\CheckoutDelivery.css
+[PASS] Backup verified: components\checkout\CheckoutDelivery.jsx
+[PASS] Backup verified: components\checkout\CheckoutInformation.css
+[PASS] Backup verified: components\checkout\CheckoutInformation.jsx
+[PASS] Backup verified: components\checkout\CheckoutMpesa.css
+[PASS] Backup verified: components\checkout\CheckoutMpesa.jsx
+[PASS] Backup verified: components\checkout\CheckoutPayment.css
+[PASS] Backup verified: components\checkout\CheckoutPayment.jsx
+[PASS] Backup verified: components\checkout\CheckoutPaymentStatus.css
+[PASS] Backup verified: components\checkout\CheckoutPaymentStatus.jsx
+[PASS] Backup verified: components\checkout\CheckoutReview.css
+[PASS] Backup verified: components\checkout\CheckoutReview.jsx
+[PASS] Backup verified: components\checkout\CheckoutSummary.css
+[PASS] Backup verified: components\checkout\CheckoutSummary.jsx
+[PASS] Backup verified: components\checkout\EditorialCommerce.css
+[PASS] Backup verified: components\checkout\SandboxOrderPayment.css
+[PASS] Backup verified: components\checkout\SandboxOrderPayment.jsx
+[PASS] Backup verified: components\common\Button.css
+[PASS] Backup verified: components\common\Button.jsx
+[PASS] Backup verified: components\common\EmptyState.css
+[PASS] Backup verified: components\common\EmptyState.jsx
+[PASS] Backup verified: components\common\LoadingSpinner.css
+[PASS] Backup verified: components\common\LoadingSpinner.jsx
+[PASS] Backup verified: components\common\Logo.css
+[PASS] Backup verified: components\common\Logo.jsx
+[PASS] Backup verified: components\common\ScrollToTop.jsx
+[PASS] Backup verified: components\common\SearchOverlay.css
+[PASS] Backup verified: components\common\SearchOverlay.jsx
+[PASS] Backup verified: components\common\SectionHeading.css
+[PASS] Backup verified: components\common\SectionHeading.jsx
+[PASS] Backup verified: components\home\AboutPreview.css
+[PASS] Backup verified: components\home\AboutPreview.jsx
+[PASS] Backup verified: components\home\BenefitsSection.css
+[PASS] Backup verified: components\home\BenefitsSection.jsx
+[PASS] Backup verified: components\home\EditorialHome.css
+[PASS] Backup verified: components\home\EditorialHome.jsx
+[PASS] Backup verified: components\home\FeaturedBooks.css
+[PASS] Backup verified: components\home\FeaturedBooks.jsx
+[PASS] Backup verified: components\home\HeroSection.css
+[PASS] Backup verified: components\home\HeroSection.jsx
+[PASS] Backup verified: components\home\HeroV2.css
+[PASS] Backup verified: components\home\LatestBlog.css
+[PASS] Backup verified: components\home\LatestBlog.jsx
+[PASS] Backup verified: components\home\Newsletter.css
+[PASS] Backup verified: components\home\Newsletter.jsx
+[PASS] Backup verified: components\home\WellnessPrograms.css
+[PASS] Backup verified: components\home\WellnessPrograms.jsx
+[PASS] Backup verified: components\layout\EditorialLayout.css
+[PASS] Backup verified: components\layout\EditorialMotion.css
+[PASS] Backup verified: components\layout\EditorialMotion.jsx
+[PASS] Backup verified: components\layout\Footer.css
+[PASS] Backup verified: components\layout\Footer.jsx
+[PASS] Backup verified: components\layout\Header.css
+[PASS] Backup verified: components\layout\Header.jsx
+[PASS] Backup verified: components\layout\MainLayout.css
+[PASS] Backup verified: components\layout\MainLayout.jsx
+[PASS] Backup verified: components\orders\OrderTracking.css
+[PASS] Backup verified: components\orders\OrderTracking.jsx
+[PASS] Backup verified: components\orders\RecentOrders.css
+[PASS] Backup verified: components\orders\RecentOrders.jsx
+[PASS] Backup verified: components\programs\EditorialPrograms.css
+[PASS] Backup verified: components\programs\ProgramCard.css
+[PASS] Backup verified: components\programs\ProgramCard.jsx
+[PASS] Backup verified: components\programs\ProgramFilters.css
+[PASS] Backup verified: components\programs\ProgramFilters.jsx
+[PASS] Backup verified: components\programs\ProgramGrid.css
+[PASS] Backup verified: components\programs\ProgramGrid.jsx
+[PASS] Backup verified: config\env.js
+[PASS] Backup verified: context\AuthContext.jsx
+[PASS] Backup verified: context\CartContext.jsx
+[PASS] Backup verified: context\WebsiteSettingsContext.js
+[PASS] Backup verified: context\WebsiteSettingsProvider.jsx
+[PASS] Backup verified: data\articles.js
+[PASS] Backup verified: data\books.js
+[PASS] Backup verified: data\content.js
+[PASS] Backup verified: data\informationalContent.js
+[PASS] Backup verified: data\navigation.js
+[PASS] Backup verified: data\programs.js
+[PASS] Backup verified: hooks\useAuth.js
+[PASS] Backup verified: hooks\useCart.js
+[PASS] Backup verified: hooks\useCartSynchronization.js
+[PASS] Backup verified: hooks\useCheckoutQuote.js
+[PASS] Backup verified: hooks\useDebounce.js
+[PASS] Backup verified: hooks\useDeliveryMethods.js
+[PASS] Backup verified: hooks\useHomePage.js
+[PASS] Backup verified: hooks\useOrders.js
+[PASS] Backup verified: hooks\usePageContent.js
+[PASS] Backup verified: hooks\usePaymentStatus.js
+[PASS] Backup verified: hooks\useSupport.js
+[PASS] Backup verified: hooks\useWebsiteSettings.js
+[PASS] Backup verified: index.css
+[PASS] Backup verified: main.jsx
+[PASS] Backup verified: pages\about\AboutPage.css
+[PASS] Backup verified: pages\about\AboutPage.jsx
+[PASS] Backup verified: pages\account\AccountPage.css
+[PASS] Backup verified: pages\account\AccountPage.jsx
+[PASS] Backup verified: pages\account\EditorialCustomer.css
+[PASS] Backup verified: pages\account\MyProgramsPage.css
+[PASS] Backup verified: pages\account\MyProgramsPage.jsx
+[PASS] Backup verified: pages\account\OrderDetailsPage.css
+[PASS] Backup verified: pages\account\OrderDetailsPage.jsx
+[PASS] Backup verified: pages\account\OrdersPage.css
+[PASS] Backup verified: pages\account\OrdersPage.jsx
+[PASS] Backup verified: pages\auth\ForgotPasswordPage.css
+[PASS] Backup verified: pages\auth\ForgotPasswordPage.jsx
+[PASS] Backup verified: pages\auth\LoginPage.css
+[PASS] Backup verified: pages\auth\LoginPage.jsx
+[PASS] Backup verified: pages\auth\RegisterPage.css
+[PASS] Backup verified: pages\auth\RegisterPage.jsx
+[PASS] Backup verified: pages\auth\ResetPasswordPage.css
+[PASS] Backup verified: pages\auth\ResetPasswordPage.jsx
+[PASS] Backup verified: pages\blog\ArticlePage.css
+[PASS] Backup verified: pages\blog\ArticlePage.jsx
+[PASS] Backup verified: pages\blog\BlogPage.css
+[PASS] Backup verified: pages\blog\BlogPage.jsx
+[PASS] Backup verified: pages\books\BookDetailsPage.css
+[PASS] Backup verified: pages\books\BookDetailsPage.jsx
+[PASS] Backup verified: pages\books\BooksPage.css
+[PASS] Backup verified: pages\books\BooksPage.jsx
+[PASS] Backup verified: pages\cart\CartPage.css
+[PASS] Backup verified: pages\cart\CartPage.jsx
+[PASS] Backup verified: pages\checkout\CheckoutPage.css
+[PASS] Backup verified: pages\checkout\CheckoutPage.jsx
+[PASS] Backup verified: pages\checkout\OrderSuccessPage.css
+[PASS] Backup verified: pages\checkout\OrderSuccessPage.jsx
+[PASS] Backup verified: pages\contact\ContactPage.css
+[PASS] Backup verified: pages\contact\ContactPage.jsx
+[PASS] Backup verified: pages\errors\NotFoundPage.css
+[PASS] Backup verified: pages\errors\NotFoundPage.jsx
+[PASS] Backup verified: pages\home\HomePage.css
+[PASS] Backup verified: pages\home\HomePage.jsx
+[PASS] Backup verified: pages\information\DeliveryReturnsPage.css
+[PASS] Backup verified: pages\information\DeliveryReturnsPage.jsx
+[PASS] Backup verified: pages\information\EditorialFinish.css
+[PASS] Backup verified: pages\information\EditorialInformation.css
+[PASS] Backup verified: pages\information\FAQPage.css
+[PASS] Backup verified: pages\information\FAQPage.jsx
+[PASS] Backup verified: pages\information\PrivacyPolicyPage.css
+[PASS] Backup verified: pages\information\PrivacyPolicyPage.jsx
+[PASS] Backup verified: pages\information\TermsPage.css
+[PASS] Backup verified: pages\information\TermsPage.jsx
+[PASS] Backup verified: pages\newsletter\NewsletterActionPage.css
+[PASS] Backup verified: pages\newsletter\NewsletterActionPage.jsx
+[PASS] Backup verified: pages\newsletter\NewsletterConfirmPage.jsx
+[PASS] Backup verified: pages\newsletter\NewsletterUnsubscribePage.jsx
+[PASS] Backup verified: pages\programs\ProgramDetailsPage.css
+[PASS] Backup verified: pages\programs\ProgramDetailsPage.jsx
+[PASS] Backup verified: pages\programs\ProgramRegistrationPage.css
+[PASS] Backup verified: pages\programs\ProgramRegistrationPage.jsx
+[PASS] Backup verified: pages\programs\ProgramsPage.css
+[PASS] Backup verified: pages\programs\ProgramsPage.jsx
+[PASS] Backup verified: pages\support\SupportPage.css
+[PASS] Backup verified: pages\support\SupportPage.jsx
+[PASS] Backup verified: routes\AppRoutes.jsx
+[PASS] Backup verified: routes\ProtectedRoute.jsx
+[PASS] Backup verified: services\api.js
+[PASS] Backup verified: services\auth.service.js
+[PASS] Backup verified: services\blog.service.js
+[PASS] Backup verified: services\books.service.js
+[PASS] Backup verified: services\cart.service.js
+[PASS] Backup verified: services\contact.service.js
+[PASS] Backup verified: services\content.service.js
+[PASS] Backup verified: services\csrf.service.js
+[PASS] Backup verified: services\home.service.js
+[PASS] Backup verified: services\newsletter.service.js
+[PASS] Backup verified: services\orders.service.js
+[PASS] Backup verified: services\payments.service.js
+[PASS] Backup verified: services\programs.service.js
+[PASS] Backup verified: services\settings.service.js
+[PASS] Backup verified: services\support.service.js
+[PASS] Backup verified: styles\reset.css
+[PASS] Backup verified: styles\typography.css
+[PASS] Backup verified: styles\utilities.css
+[PASS] Backup verified: styles\variables.css
+[PASS] Backup verified: utils\formatCurrency.js
+[PASS] Backup verified: utils\formatDate.js
+[PASS] Backup verified: utils\validators.js
+
+4. PREPARE CINEMATIC COMPONENT
+
+5. PREPARE HOMEPAGE INTEGRATION
+[PASS] Existing editorial wrapper import located.
+[PASS] Existing editorial wrapper located.
+
+6. PREPARE HERO PHOTOGRAPHY
+[PASS] Existing hero image contract located.
+[PASS] HeroImage component boundaries located.
+PS>TerminatingError(): "Original image source attribute located."
+
+[FAIL] Original image source attribute located.
+
+ROLLBACK
+
+============================================================================
+Committed: False
+Build passed: False
+Rollback failures: 0
+Browser visual approval: Pending
+Backend, admin and database: untouched.
+Backup: C:\ved\sue\backups\frontend-redesign\42.2-20261206-035752-673
+Report: C:\ved\sue\reports\frontend-redesign\20261206-035752-673\42.2-cinematic-homepage.txt
+STEP 42.2: FAILED
+============================================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261206035802
+**********************

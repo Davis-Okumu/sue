@@ -1,0 +1,129 @@
+.program-form {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.program-form-header h2 {
+    margin: 0 0 var(--space-2);
+    font-size: var(--font-xl);
+}
+
+.program-form-header p,
+.program-form-help {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.program-form fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.program-form legend {
+    padding: 0 var(--space-2);
+    font-weight: 600;
+}
+
+.program-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+}
+
+.program-form-field {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    min-width: 0;
+}
+
+.program-form-field.wide {
+    grid-column: 1 / -1;
+}
+
+.program-form-field label {
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+.program-form-field input,
+.program-form-field select,
+.program-form-field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    font: inherit;
+}
+
+.program-form-field textarea {
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.program-form-field :disabled {
+    background: var(--color-surface-muted);
+    opacity: .75;
+}
+
+.program-form-field [aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+.program-form-field small {
+    color: var(--color-text-muted);
+    font-size: var(--font-xs);
+}
+
+.program-form-error {
+    color: var(--color-danger);
+    font-size: var(--font-sm);
+    overflow-wrap: anywhere;
+}
+
+.program-form-notice {
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+    line-height: 1.6;
+}
+
+.program-form-help {
+    margin-bottom: var(--space-4);
+}
+
+.program-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 650px) {
+    .program-form {
+        padding: var(--space-4);
+    }
+
+    .program-form fieldset {
+        padding: var(--space-3);
+    }
+
+    .program-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

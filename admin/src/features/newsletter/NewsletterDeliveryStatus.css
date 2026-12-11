@@ -1,0 +1,814 @@
+/* =========================================================
+   SUE ADMIN - NEWSLETTER EMAIL DELIVERY STATUS
+========================================================= */
+
+.newsletter-delivery {
+    --ndl-surface: var(--color-surface, #ffffff);
+    --ndl-background: var(--color-background, #f6f8f7);
+    --ndl-text: var(--color-text, #18251f);
+    --ndl-muted: var(--color-text-muted, #68766e);
+    --ndl-border: var(--color-border, #e0e7e3);
+    --ndl-primary: var(--color-primary, #245b43);
+    --ndl-radius: var(--radius-lg, 12px);
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    background: var(--ndl-surface);
+    color: var(--ndl-text);
+
+    border: 1px solid var(--ndl-border);
+    border-radius: var(--ndl-radius);
+
+    box-sizing: border-box;
+}
+
+.newsletter-delivery *,
+.newsletter-delivery *::before,
+.newsletter-delivery *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   1. HEADER
+========================================================= */
+
+.newsletter-delivery__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 22px;
+
+    border-bottom: 1px solid var(--ndl-border);
+}
+
+.newsletter-delivery__heading {
+    display: flex;
+    align-items: flex-start;
+
+    min-width: 0;
+    gap: 13px;
+}
+
+.newsletter-delivery__heading-icon {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: #e5efe8;
+    color: #245b43;
+}
+
+.newsletter-delivery__eyebrow {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: var(--ndl-primary);
+
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.newsletter-delivery__heading h3 {
+    margin: 0;
+
+    color: var(--ndl-text);
+
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.newsletter-delivery__heading p {
+    margin: 6px 0 0;
+
+    color: var(--ndl-muted);
+
+    font-size: 0.81rem;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   2. BUTTONS
+========================================================= */
+
+.newsletter-delivery__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 13px;
+
+    border: 1px solid var(--ndl-border);
+    border-radius: 8px;
+
+    background: var(--ndl-surface);
+    color: var(--ndl-text);
+
+    font: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.newsletter-delivery__button:hover:not(:disabled) {
+    background: var(--ndl-background);
+}
+
+.newsletter-delivery__button:focus-visible {
+    outline: 3px solid var(--ndl-primary);
+    outline-offset: 3px;
+}
+
+.newsletter-delivery__button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.newsletter-delivery__button--primary {
+    background: var(--ndl-primary);
+    border-color: var(--ndl-primary);
+    color: #ffffff;
+}
+
+.newsletter-delivery__button--primary:hover:not(:disabled) {
+    background: #194b35;
+}
+
+.newsletter-delivery__refresh-icon,
+.newsletter-delivery__refreshing {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.newsletter-delivery__refreshing {
+    animation: newsletter-delivery-spin 900ms linear infinite;
+}
+
+@keyframes newsletter-delivery-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   3. BODY
+========================================================= */
+
+.newsletter-delivery__body {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: 18px;
+    padding: 22px;
+}
+
+/* =========================================================
+   4. DELIVERY SUMMARY
+========================================================= */
+
+.newsletter-delivery__summary {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 17px;
+
+    background: var(--ndl-background);
+
+    border: 1px solid var(--ndl-border);
+    border-radius: 10px;
+}
+
+.newsletter-delivery__summary-main {
+    display: flex;
+    align-items: flex-start;
+
+    min-width: 0;
+    gap: 12px;
+}
+
+.newsletter-delivery__summary-icon {
+    display: grid;
+    place-items: center;
+
+    width: 45px;
+    height: 45px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: var(--ndl-surface);
+    color: var(--ndl-primary);
+}
+
+.newsletter-delivery__summary h4 {
+    margin: 0;
+
+    font-size: 0.92rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.newsletter-delivery__summary p {
+    margin: 7px 0 0;
+
+    color: var(--ndl-muted);
+
+    font-size: 0.8rem;
+    line-height: 1.65;
+}
+
+/* =========================================================
+   5. STATUS BADGES
+========================================================= */
+
+.newsletter-delivery__badge {
+    display: inline-flex;
+    align-items: center;
+
+    width: fit-content;
+    max-width: 100%;
+
+    gap: 6px;
+    padding: 5px 9px;
+
+    border-radius: 999px;
+
+    font-size: 0.71rem;
+    font-weight: 600;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.newsletter-delivery__badge-dot {
+    width: 6px;
+    height: 6px;
+
+    flex-shrink: 0;
+
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.newsletter-delivery__badge--neutral {
+    background: #eef1f0;
+    color: #56635c;
+}
+
+.newsletter-delivery__badge--success {
+    background: #e5f4eb;
+    color: #17663c;
+}
+
+.newsletter-delivery__badge--warning {
+    background: #fff3d8;
+    color: #895800;
+}
+
+.newsletter-delivery__badge--danger {
+    background: #fde9e7;
+    color: #b42318;
+}
+
+.newsletter-delivery__badge--info {
+    background: #e7effb;
+    color: #2458a0;
+}
+
+/* =========================================================
+   6. DELIVERY METADATA
+========================================================= */
+
+.newsletter-delivery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 12px;
+    margin: 0;
+}
+
+.newsletter-delivery__field {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    gap: 8px;
+    padding: 13px;
+
+    border: 1px solid var(--ndl-border);
+    border-radius: 9px;
+}
+
+.newsletter-delivery__field dt {
+    color: var(--ndl-muted);
+
+    font-size: 0.74rem;
+    font-weight: 500;
+}
+
+.newsletter-delivery__field dd {
+    min-width: 0;
+    margin: 0;
+
+    color: var(--ndl-text);
+
+    font-size: 0.83rem;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   7. DELIVERY METRICS
+========================================================= */
+
+.newsletter-delivery__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.newsletter-delivery__metric {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    min-height: 155px;
+
+    gap: 9px;
+    padding: 15px;
+
+    border: 1px solid var(--ndl-border);
+    border-radius: 10px;
+
+    background: var(--ndl-surface);
+}
+
+.newsletter-delivery__metric-icon {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 9px;
+
+    background: #e5efe8;
+    color: #245b43;
+}
+
+.newsletter-delivery__metric-label {
+    color: var(--ndl-muted);
+
+    font-size: 0.74rem;
+    font-weight: 500;
+}
+
+.newsletter-delivery__metric-value {
+    color: var(--ndl-text);
+
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.5;
+
+    font-variant-numeric: tabular-nums;
+
+    overflow-wrap: anywhere;
+}
+
+.newsletter-delivery__metric-description {
+    color: var(--ndl-muted);
+
+    font-size: 0.71rem;
+    line-height: 1.55;
+}
+
+/* =========================================================
+   8. DELIVERY TIMELINE
+========================================================= */
+
+.newsletter-delivery__timeline-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: 15px;
+    padding: 17px;
+
+    border: 1px solid var(--ndl-border);
+    border-radius: 10px;
+}
+
+.newsletter-delivery__timeline-section h4 {
+    margin: 0;
+
+    color: var(--ndl-text);
+
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.newsletter-delivery__timeline {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0;
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.newsletter-delivery__timeline-item {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+
+    gap: 13px;
+    padding-bottom: 22px;
+}
+
+.newsletter-delivery__timeline-item:not(:last-child)::before {
+    position: absolute;
+
+    top: 13px;
+    bottom: 0;
+    left: 6px;
+
+    width: 1px;
+
+    background: var(--ndl-border);
+
+    content: '';
+}
+
+.newsletter-delivery__timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+.newsletter-delivery__timeline-dot {
+    position: relative;
+
+    width: 13px;
+    height: 13px;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+
+    border: 2px solid #aab7af;
+    border-radius: 50%;
+
+    background: var(--ndl-surface);
+}
+
+.newsletter-delivery__timeline-dot--recorded {
+    border-color: var(--ndl-primary);
+    background: var(--ndl-primary);
+}
+
+.newsletter-delivery__timeline-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+    gap: 5px;
+}
+
+.newsletter-delivery__timeline-content strong {
+    color: var(--ndl-text);
+
+    font-size: 0.81rem;
+    font-weight: 600;
+}
+
+.newsletter-delivery__timeline-content span {
+    color: var(--ndl-text);
+
+    font-size: 0.78rem;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.newsletter-delivery__timeline-content p,
+.newsletter-delivery__muted {
+    margin: 0;
+
+    color: var(--ndl-muted);
+
+    font-size: 0.75rem;
+    line-height: 1.65;
+}
+
+/* =========================================================
+   9. VERIFICATION NOTICE
+========================================================= */
+
+.newsletter-delivery__notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+    padding: 16px;
+
+    border: 1px solid #d8e5f5;
+    border-radius: 10px;
+
+    background: #f1f6fc;
+    color: #315477;
+}
+
+.newsletter-delivery__notice-icon {
+    display: inline-flex;
+
+    flex-shrink: 0;
+}
+
+.newsletter-delivery__notice h4 {
+    margin: 0 0 7px;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.newsletter-delivery__notice p {
+    margin: 0;
+
+    font-size: 0.76rem;
+    line-height: 1.7;
+}
+
+.newsletter-delivery__notice p + p {
+    margin-top: 8px;
+}
+
+/* =========================================================
+   10. UNAVAILABLE DELIVERY RECORD
+========================================================= */
+
+.newsletter-delivery__empty {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 15px;
+    padding: 20px;
+
+    border: 1px dashed var(--ndl-border);
+    border-radius: 10px;
+
+    background: var(--ndl-background);
+}
+
+.newsletter-delivery__empty-icon {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    background: var(--ndl-surface);
+    color: var(--ndl-muted);
+}
+
+.newsletter-delivery__empty h4 {
+    margin: 0 0 8px;
+
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.newsletter-delivery__empty p {
+    margin: 0;
+
+    color: var(--ndl-muted);
+
+    font-size: 0.79rem;
+    line-height: 1.65;
+}
+
+.newsletter-delivery__empty p + p {
+    margin-top: 8px;
+}
+
+/* =========================================================
+   11. ERROR FEEDBACK
+========================================================= */
+
+.newsletter-delivery__feedback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+    padding: 30px 20px;
+
+    border: 1px solid var(--ndl-border);
+    border-radius: 10px;
+
+    text-align: center;
+}
+
+.newsletter-delivery__feedback-icon {
+    display: grid;
+    place-items: center;
+
+    width: 52px;
+    height: 52px;
+
+    border-radius: 14px;
+
+    background: #fde9e7;
+    color: #b42318;
+}
+
+.newsletter-delivery__feedback h4 {
+    margin: 0;
+
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.newsletter-delivery__feedback p {
+    max-width: 420px;
+    margin: 0;
+
+    color: var(--ndl-muted);
+
+    font-size: 0.81rem;
+    line-height: 1.65;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   12. LOADING STATES
+========================================================= */
+
+.newsletter-delivery__loading {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.newsletter-delivery__skeleton {
+    min-height: 145px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        100deg,
+        #edf1ee 20%,
+        #f8faf8 50%,
+        #edf1ee 80%
+    );
+
+    background-size: 220% 100%;
+
+    animation:
+        newsletter-delivery-skeleton
+        1.5s ease-in-out infinite;
+}
+
+@keyframes newsletter-delivery-skeleton {
+    from {
+        background-position: 100% 0;
+    }
+
+    to {
+        background-position: -100% 0;
+    }
+}
+
+/* =========================================================
+   13. ACCESSIBILITY
+========================================================= */
+
+.newsletter-delivery__sr-only {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    padding: 0;
+    margin: -1px;
+
+    overflow: hidden;
+
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+
+    border: 0;
+}
+
+/* =========================================================
+   14. RESPONSIVE LAYOUT
+========================================================= */
+
+@media (max-width: 760px) {
+    .newsletter-delivery__header,
+    .newsletter-delivery__body {
+        padding: 17px;
+    }
+
+    .newsletter-delivery__summary {
+        flex-direction: column;
+    }
+
+    .newsletter-delivery__metrics,
+    .newsletter-delivery__loading {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .newsletter-delivery__metric {
+        min-height: auto;
+    }
+
+    .newsletter-delivery__skeleton {
+        min-height: 100px;
+    }
+}
+
+@media (max-width: 480px) {
+    .newsletter-delivery__header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .newsletter-delivery__header
+    .newsletter-delivery__button {
+        align-self: flex-start;
+    }
+
+    .newsletter-delivery__grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .newsletter-delivery__heading-icon {
+        width: 38px;
+        height: 38px;
+    }
+
+    .newsletter-delivery__heading h3 {
+        font-size: 1rem;
+    }
+
+    .newsletter-delivery__empty {
+        flex-direction: column;
+    }
+
+    .newsletter-delivery__notice {
+        padding: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .newsletter-delivery *,
+    .newsletter-delivery *::before,
+    .newsletter-delivery *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

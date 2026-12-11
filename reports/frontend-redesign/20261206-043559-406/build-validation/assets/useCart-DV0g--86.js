@@ -1,0 +1,1 @@
+import{B as e,U as t}from"./createLucideIcon-DrQxlNGq.js";import{_ as n}from"./index-DXipwowa.js";var r=t(e(),1);function i(){let e=(0,r.useContext)(n);if(e==null)throw Error(`useCart must be used within a CartProvider.`);return e}function a(){return(0,r.useContext)(n)??null}export{a as n,i as t};

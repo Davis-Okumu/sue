@@ -1,0 +1,27 @@
+.reg-overview {
+    display: grid;
+    gap: 16px;
+}
+
+.reg-overview header p {
+    color: var(--color-text-muted);
+    margin-top: 5px;
+}
+
+.reg-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 14px;
+}
+
+.reg-overview-payment,
+.reg-capacity-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 24px;
+    padding: 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    font-size: var(--font-sm);
+}

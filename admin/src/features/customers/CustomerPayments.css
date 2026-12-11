@@ -1,0 +1,23 @@
+.customer-payments {
+    min-width: 0;
+    width: 100%;
+}
+
+.customer-payment-target {
+    display: grid;
+    gap: var(--space-1);
+}
+
+.customer-payment-target small {
+    color: var(--color-text-muted);
+}
+
+.customer-payment-environment {
+    display: inline-flex;
+    padding: 4px 8px;
+    background: var(--color-neutral-bg);
+    color: var(--color-neutral);
+    border-radius: var(--radius-md);
+    font-size: var(--font-xs);
+    white-space: nowrap;
+}

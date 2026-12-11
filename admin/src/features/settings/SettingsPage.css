@@ -1,0 +1,149 @@
+.website-settings-page {
+    width: 100%;
+    min-width: 0;
+}
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 225px minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.settings-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    background: var(--color-surface, #fff);
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.settings-navigation button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 43px;
+    padding: 12px;
+    color: #475569;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    text-align: left;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.settings-navigation button:hover {
+    background: #f1f5f9;
+}
+
+.settings-navigation button.settings-nav-active {
+    color: #37564c;
+    background: #e8f0eb;
+    font-weight: 650;
+}
+
+.settings-navigation button:focus-visible {
+    outline: 2px solid #527d69;
+    outline-offset: 2px;
+}
+
+.settings-navigation button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.settings-navigation small {
+    font-size: 10px;
+    color: #92400e;
+}
+
+.settings-content {
+    min-width: 0;
+}
+
+.settings-panel {
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+    padding: 24px;
+    color: var(--color-text, #172b29);
+    background: var(--color-surface, #fff);
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+}
+
+.settings-panel h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 650;
+}
+
+.settings-panel h3 {
+    font-size: 14px;
+}
+
+.settings-muted {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.settings-notice,
+.settings-error,
+.settings-success {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.settings-notice {
+    color: #475569;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.settings-error {
+    color: #991b1b;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+}
+
+.settings-success {
+    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+}
+
+.settings-notice p {
+    margin: 5px 0 0;
+}
+
+@media (max-width: 1000px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-navigation {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 600px) {
+    .settings-panel {
+        padding: 16px;
+    }
+
+    .settings-navigation button {
+        flex: 1 1 140px;
+    }
+}

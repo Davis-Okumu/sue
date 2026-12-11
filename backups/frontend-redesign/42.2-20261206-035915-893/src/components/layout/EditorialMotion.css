@@ -1,0 +1,74 @@
+/* SUE 41.9 — restrained, progressive editorial motion. No hidden content. */
+.sue-motion-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 3px;
+    z-index: 101;
+    background: #344b60;
+    pointer-events: none;
+    transform: scaleX(var(--sue-scroll-progress, 0));
+    transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    #main-content .sue-motion-arrived:not(:focus-within) {
+        animation: sue-editorial-arrival 540ms cubic-bezier(.2,.75,.2,1);
+    }
+    @keyframes sue-editorial-arrival {
+        from { opacity: .86; translate: 0 10px; }
+        to { opacity: 1; translate: 0 0; }
+    }
+
+    /* Only decorative badge content is remounted when the actual count changes. */
+    .sue-v2-header .sue-header-cart-count {
+        animation: sue-editorial-bag-count 360ms cubic-bezier(.2,.8,.35,1);
+    }
+    @keyframes sue-editorial-bag-count {
+        0%, 100% { scale: 1; }
+        45% { scale: 1.18; }
+    }
+
+    /* Fast feedback on browsing controls; no submit or payment buttons targeted. */
+    .sue-v2-header .sue-header-icon-button,
+    #main-content :is(.sue-v2-collection-options,.sue-v2-program-category-options,.sue-v2-journal-topics) button,
+    #main-content :is(.sue-book-grid-view-toggle,.sue-program-grid-view-toggle,.sue-blog-grid-view-toggle) button,
+    #main-content .sue-v2-chapter-links button {
+        transition: background-color 180ms ease, color 180ms ease,
+            border-color 180ms ease, scale 140ms ease;
+    }
+    .sue-v2-header .sue-header-icon-button:not(:disabled):active,
+    #main-content :is(.sue-v2-collection-options,.sue-v2-program-category-options,.sue-v2-journal-topics) button:not(:disabled):active,
+    #main-content :is(.sue-book-grid-view-toggle,.sue-program-grid-view-toggle,.sue-blog-grid-view-toggle) button:not(:disabled):active,
+    #main-content .sue-v2-chapter-links button:not(:disabled):active {
+        scale: .96;
+    }
+
+    /* Underlined titles respond to keyboard focus as well as a precise pointer. */
+    #main-content :is(.sue-v2-book-card,.sue-v2-program-card,.sue-v2-journal-card)
+        :is(.sue-book-title,.sue-program-title,.sue-blog-card-title) a {
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+    }
+    #main-content :is(.sue-v2-book-card,.sue-v2-program-card,.sue-v2-journal-card)
+        :is(.sue-book-title,.sue-program-title,.sue-blog-card-title) a:focus-visible {
+        text-decoration: underline;
+    }
+}
+@media (hover: hover) and (pointer: fine) {
+    #main-content :is(.sue-v2-book-card,.sue-v2-program-card,.sue-v2-journal-card)
+        :is(.sue-book-title,.sue-program-title,.sue-blog-card-title) a:hover {
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 5px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    #main-content .sue-motion-arrived,
+    .sue-v2-header .sue-header-cart-count {
+        animation: none;
+    }
+}
+@media print {
+    .sue-motion-progress { display: none; }
+    #main-content .sue-motion-arrived { animation: none; }
+}

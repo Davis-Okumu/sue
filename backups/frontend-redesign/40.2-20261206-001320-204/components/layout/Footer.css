@@ -1,0 +1,841 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Website Footer Stylesheet
+   File: src/components/layout/Footer.css
+   ========================================================= */
+
+/* =========================================================
+   FOOTER FOUNDATION
+   ========================================================= */
+
+.sue-footer {
+    --footer-background: var(--color-footer-background);
+    --footer-text: var(--color-text-footer);
+    --footer-muted: var(--color-text-footer-muted);
+    --footer-border: rgba(246, 242, 233, 0.16);
+    --footer-hover: #ffffff;
+    --footer-accent: #b4c3a7;
+
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: auto;
+
+    color: var(--footer-text);
+    background-color: var(--footer-background);
+}
+
+/* =========================================================
+   FOOTER CONTAINER
+   ========================================================= */
+
+.sue-footer-container {
+    width: 100%;
+    max-width: var(--container-max-width);
+
+    margin-inline: auto;
+
+    padding:
+        var(--space-12) var(--container-padding) var(--space-5);
+}
+
+/* =========================================================
+   MAIN FOOTER GRID
+   ========================================================= */
+
+.sue-footer-main {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.45fr) minmax(0, 0.85fr) minmax(0, 1fr) minmax(0, 1.15fr);
+
+    align-items: start;
+
+    gap: clamp(1.5rem, 3.5vw, 4rem);
+
+    padding-bottom: var(--space-10);
+}
+
+.sue-footer-main>* {
+    min-width: 0;
+}
+
+/* =========================================================
+   BRAND SECTION
+   ========================================================= */
+
+.sue-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--space-5);
+}
+
+.sue-footer-brand-description {
+    max-width: 310px;
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+
+    line-height: var(--line-height-loose);
+
+    color: var(--footer-muted);
+}
+
+/* =========================================================
+   FOOTER SECTION HEADINGS
+   ========================================================= */
+
+.sue-footer-heading {
+    margin: 0 0 var(--space-5);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+
+    line-height: var(--line-height-heading);
+
+    color: var(--footer-text);
+}
+
+/* =========================================================
+   LINK GROUPS
+   ========================================================= */
+
+.sue-footer-link-group {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    padding-top: var(--space-2);
+}
+
+.sue-footer-link-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3);
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+.sue-footer-link-list>li {
+    min-width: 0;
+}
+
+/* =========================================================
+   FOOTER LINKS
+   ========================================================= */
+
+.sue-footer-link {
+    display: inline-block;
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-normal);
+
+    line-height: var(--line-height-relaxed);
+
+    color: var(--footer-muted);
+
+    text-decoration: none;
+
+    transition:
+        color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.sue-footer-link:hover {
+    color: var(--footer-hover);
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-footer-link:hover {
+        transform: translateX(3px);
+    }
+}
+
+/* =========================================================
+   SOCIAL MEDIA LINKS
+   ========================================================= */
+
+.sue-footer-socials {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-3);
+}
+
+.sue-footer-social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--footer-border);
+    border-radius: var(--radius-full);
+
+    color: var(--footer-text);
+    background-color: transparent;
+
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.sue-footer-social-link>svg {
+    width: 18px;
+    height: 18px;
+
+    stroke-width: var(--icon-stroke-width);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-footer-social-link:hover {
+        transform: translateY(-3px);
+
+        color: var(--footer-background);
+        background-color: var(--footer-text);
+
+        border-color: var(--footer-text);
+    }
+}
+
+/* =========================================================
+   CONTACT SECTION
+   ========================================================= */
+
+.sue-footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    padding-top: var(--space-2);
+}
+
+.sue-footer-address {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-4);
+
+    width: 100%;
+
+    margin: 0;
+
+    font-style: normal;
+}
+
+/* =========================================================
+   CONTACT ITEMS
+   ========================================================= */
+
+.sue-footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--space-3);
+
+    min-width: 0;
+
+    font-size: var(--font-size-sm);
+
+    line-height: var(--line-height-relaxed);
+
+    color: var(--footer-muted);
+}
+
+.sue-footer-contact-item>svg {
+    width: 17px;
+    height: 17px;
+
+    margin-top: 3px;
+
+    flex-shrink: 0;
+
+    color: var(--footer-accent);
+
+    stroke-width: var(--icon-stroke-width);
+}
+
+.sue-footer-contact-item>a,
+.sue-footer-contact-item>span {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-footer-contact-item>a {
+    color: var(--footer-muted);
+
+    transition: color var(--transition-fast);
+}
+
+.sue-footer-contact-item>a:hover {
+    color: var(--footer-hover);
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================================================
+   CONTACT ACTION
+   ========================================================= */
+
+.sue-footer-contact-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    margin-top: var(--space-4);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+
+    color: var(--footer-text);
+
+    transition: color var(--transition-fast);
+}
+
+.sue-footer-contact-link>svg {
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    transition: transform var(--transition-fast);
+}
+
+.sue-footer-contact-link:hover {
+    color: var(--footer-hover);
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-footer-contact-link:hover>svg {
+        transform: translate(2px, -2px);
+    }
+}
+
+/* =========================================================
+   PAYMENT METHODS
+   ========================================================= */
+
+.sue-footer-payments {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3);
+
+    width: 100%;
+
+    margin-top: var(--space-6);
+}
+
+.sue-footer-payment-heading {
+    margin: 0;
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+
+    color: var(--footer-text);
+}
+
+.sue-footer-payment-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-2);
+}
+
+/* =========================================================
+   PAYMENT BADGES
+   ========================================================= */
+
+.sue-footer-payment-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+
+    min-width: 54px;
+    min-height: 30px;
+
+    padding: 5px 8px;
+
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 4px;
+
+    font-family: var(--font-body);
+    font-size: 0.625rem;
+    font-weight: var(--font-weight-bold);
+
+    line-height: 1;
+
+    color: #18201a;
+    background-color: #ffffff;
+
+    white-space: nowrap;
+}
+
+/* M-PESA */
+
+.sue-footer-payment-badge--mpesa {
+    font-size: 0.6875rem;
+    font-weight: 700;
+
+    color: #258b37;
+}
+
+/* VISA */
+
+.sue-footer-payment-badge--visa {
+    font-size: 0.875rem;
+    font-weight: 700;
+    font-style: italic;
+
+    letter-spacing: -0.04em;
+
+    color: #17357a;
+}
+
+/* Mastercard */
+
+.sue-footer-payment-badge--mastercard {
+    font-size: 0.5625rem;
+
+    color: #222222;
+}
+
+.sue-footer-mastercard-symbol {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    width: 23px;
+    height: 16px;
+
+    flex-shrink: 0;
+}
+
+.sue-footer-mastercard-symbol>span {
+    position: absolute;
+
+    width: 14px;
+    height: 14px;
+
+    border-radius: 50%;
+}
+
+.sue-footer-mastercard-symbol>span:first-child {
+    left: 0;
+
+    background-color: #eb001b;
+}
+
+.sue-footer-mastercard-symbol>span:last-child {
+    right: 0;
+
+    background-color: #f79e1b;
+
+    opacity: 0.9;
+}
+
+/* =========================================================
+   FOOTER DIVIDER
+   ========================================================= */
+
+.sue-footer-divider {
+    width: 100%;
+    height: 1px;
+
+    background-color: var(--footer-border);
+}
+
+/* =========================================================
+   FOOTER BOTTOM
+   ========================================================= */
+
+.sue-footer-bottom {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: var(--space-5);
+
+    padding-top: var(--space-5);
+}
+
+/* =========================================================
+   COPYRIGHT
+   ========================================================= */
+
+.sue-footer-copyright {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-1);
+}
+
+.sue-footer-copyright>p {
+    font-size: var(--font-size-xs);
+
+    line-height: var(--line-height-relaxed);
+
+    color: var(--footer-muted);
+}
+
+.sue-footer-made-with {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 4px;
+}
+
+.sue-footer-made-with>svg {
+    width: 12px;
+    height: 12px;
+
+    color: var(--footer-accent);
+
+    fill: var(--footer-accent);
+}
+
+/* =========================================================
+   LEGAL NAVIGATION
+   ========================================================= */
+
+.sue-footer-legal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-4);
+}
+
+.sue-footer-legal>a {
+    font-size: var(--font-size-xs);
+
+    line-height: var(--line-height-relaxed);
+
+    color: var(--footer-muted);
+
+    transition: color var(--transition-fast);
+}
+
+.sue-footer-legal>a:hover {
+    color: var(--footer-hover);
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* =========================================================
+   BACK TO TOP
+   ========================================================= */
+
+.sue-footer-back-to-top {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    justify-self: end;
+
+    gap: var(--space-3);
+
+    padding: 0;
+
+    border: 0;
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+
+    color: var(--footer-text);
+    background-color: transparent;
+
+    cursor: pointer;
+}
+
+.sue-footer-back-to-top-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    flex-shrink: 0;
+
+    border: 1px solid var(--footer-border);
+    border-radius: var(--radius-full);
+
+    color: var(--footer-text);
+
+    transition:
+        color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.sue-footer-back-to-top-icon>svg {
+    width: 18px;
+    height: 18px;
+
+    stroke-width: var(--icon-stroke-width);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-footer-back-to-top:hover .sue-footer-back-to-top-icon {
+        transform: translateY(-3px);
+
+        color: var(--footer-background);
+        background-color: var(--footer-text);
+
+        border-color: var(--footer-text);
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-footer a:focus-visible,
+.sue-footer button:focus-visible {
+    outline: 2px solid var(--footer-accent);
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   SMALL DESKTOPS
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .sue-footer-main {
+        grid-template-columns:
+            minmax(0, 1.25fr) minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr);
+
+        gap: var(--space-6);
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-footer-container {
+        padding-top: var(--space-10);
+    }
+
+    .sue-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        column-gap: var(--space-10);
+        row-gap: var(--space-8);
+
+        padding-bottom: var(--space-8);
+    }
+
+    .sue-footer-brand-description {
+        max-width: 380px;
+    }
+
+    .sue-footer-bottom {
+        grid-template-columns:
+            minmax(0, 1fr) auto;
+    }
+
+    .sue-footer-legal {
+        grid-column: 1 / -1;
+        grid-row: 2;
+
+        justify-content: flex-start;
+    }
+
+    .sue-footer-back-to-top {
+        grid-column: 2;
+        grid-row: 1;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-footer-container {
+        padding:
+            var(--space-8) var(--container-padding) var(--space-5);
+    }
+
+    .sue-footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        column-gap: var(--space-4);
+        row-gap: var(--space-8);
+
+        padding-bottom: var(--space-8);
+    }
+
+    .sue-footer-brand {
+        grid-column: 1 / -1;
+
+        gap: var(--space-4);
+
+        padding-bottom: var(--space-6);
+
+        border-bottom: 1px solid var(--footer-border);
+    }
+
+    .sue-footer-brand-description {
+        max-width: 100%;
+
+        font-size: var(--font-size-sm);
+    }
+
+    .sue-footer-link-group,
+    .sue-footer-contact {
+        padding-top: 0;
+    }
+
+    .sue-footer-heading {
+        margin-bottom: var(--space-4);
+
+        font-size: var(--font-size-sm);
+    }
+
+    .sue-footer-link-list {
+        gap: var(--space-3);
+    }
+
+    .sue-footer-link {
+        font-size: var(--font-size-sm);
+    }
+
+    .sue-footer-contact {
+        grid-column: 1 / -1;
+
+        padding-top: var(--space-6);
+
+        border-top: 1px solid var(--footer-border);
+    }
+
+    .sue-footer-social-link {
+        width: 44px;
+        height: 44px;
+    }
+
+    .sue-footer-payments {
+        margin-top: var(--space-5);
+    }
+
+    .sue-footer-bottom {
+        gap: var(--space-4);
+    }
+
+    .sue-footer-legal {
+        gap: var(--space-4);
+    }
+
+    .sue-footer-back-to-top {
+        gap: 0;
+    }
+
+    .sue-footer-back-to-top>span:first-child {
+        display: none;
+    }
+
+    .sue-footer-back-to-top-icon {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE DEVICES
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .sue-footer-main {
+        column-gap: var(--space-3);
+    }
+
+    .sue-footer-link {
+        font-size: 0.8125rem;
+    }
+
+    .sue-footer-legal {
+        gap: var(--space-3);
+    }
+
+    .sue-footer-legal>a {
+        font-size: 0.6875rem;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-footer-link,
+    .sue-footer-social-link,
+    .sue-footer-contact-item>a,
+    .sue-footer-contact-link,
+    .sue-footer-contact-link>svg,
+    .sue-footer-legal>a,
+    .sue-footer-back-to-top-icon {
+        transition: none;
+    }
+
+    .sue-footer-link:hover,
+    .sue-footer-social-link:hover,
+    .sue-footer-contact-link:hover>svg,
+    .sue-footer-back-to-top:hover .sue-footer-back-to-top-icon {
+        transform: none;
+    }
+}
+
+/* =========================================================
+   PRINT STYLES
+   ========================================================= */
+
+@media print {
+    .sue-footer {
+        display: none !important;
+    }
+}

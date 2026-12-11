@@ -1,0 +1,239 @@
+/* SUE 41.7 — customer experience. Scope all presentation to reconstructed pages. */
+.sue-v2-auth, .sue-v2-customer {
+    --customer-ink: #292e35;
+    --customer-blue: #344b60;
+    --customer-ice: #dce7ef;
+    --customer-paper: #fdfbf7;
+    --customer-champagne: #eee7dd;
+    --customer-line: #d8d2c8;
+    --customer-heading: var(--font-heading, "Cormorant Garamond", Georgia, serif);
+    color: var(--customer-ink);
+}
+:is(.sue-v2-auth,.sue-v2-customer) :is(a,button,summary,input,select,textarea):focus-visible {
+    outline: 2px solid #344b60; outline-offset: 3px;
+}
+.sue-v2-auth {
+    background: var(--customer-paper);
+    padding-block: clamp(24px, 5vw, 78px);
+}
+.sue-v2-auth :is(.sue-login-container,.sue-register-container,.sue-forgot-container,.sue-reset-container) {
+    width: min(100% - 40px, 1200px); max-width: 1200px; margin-inline: auto;
+}
+.sue-v2-auth .sue-v2-auth-layout {
+    display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: stretch;
+    min-height: 0; background: var(--customer-paper); border: 1px solid var(--customer-line);
+    border-radius: 0; box-shadow: none; overflow: visible; gap: 0;
+}
+.sue-v2-auth .sue-v2-auth-layout.sue-v2-auth-single {
+    grid-template-columns: minmax(0, 1fr); max-width: 720px; margin-inline: auto;
+}
+.sue-v2-auth .sue-v2-auth-main {
+    min-width: 0; display: flex; align-items: center; justify-content: center;
+    padding: clamp(28px, 5vw, 78px); background: var(--customer-paper);
+}
+.sue-v2-auth .sue-v2-auth-card { max-width: 480px; width: 100%; min-width: 0; }
+.sue-v2-auth-register .sue-v2-auth-card { max-width: 560px; }
+.sue-v2-auth .sue-v2-auth-brand {
+    display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+    position: relative; isolation: isolate; min-height: 0; min-width: 0;
+    background: var(--customer-champagne); color: var(--customer-ink);
+    border-radius: 0; overflow: hidden;
+}
+.sue-v2-auth .sue-v2-auth-brand::before, .sue-v2-auth .sue-v2-auth-brand::after { content: none; }
+.sue-v2-auth .sue-v2-auth-photo {
+    position: relative; isolation: isolate; width: 100%; min-height: clamp(240px, 30vw, 420px);
+    flex: 1 0 auto; overflow: hidden;
+    background: #9b958a url('../../assets/images/editorial/home-reading.jpg') center / cover no-repeat;
+}
+.sue-v2-auth-register .sue-v2-auth-photo {
+    background-image: url('../../assets/images/editorial/books-collection.jpg');
+    background-position: center 37%;
+}
+.sue-v2-auth-forgot .sue-v2-auth-photo, .sue-v2-auth-reset .sue-v2-auth-photo {
+    background-image: url('../../assets/images/editorial/contact-interior.jpg');
+}
+.sue-v2-auth .sue-v2-auth-photo > img {
+    position: absolute; inset: 0; z-index: 0; display: block; height: 100%; width: 100%;
+    object-fit: cover; object-position: center; opacity: 1; filter: none;
+}
+.sue-v2-auth .sue-v2-auth-brand-copy {
+    position: relative; flex: none; padding: clamp(24px, 4vw, 49px); color: var(--customer-ink);
+    background: var(--customer-champagne); max-width: none; width: 100%;
+}
+.sue-v2-auth .sue-v2-auth-brand-copy h2 {
+    font-family: var(--customer-heading); color: var(--customer-ink); font-weight: 500;
+    font-size: clamp(34px, 3.6vw, 55px); line-height: 1.02; letter-spacing: -.025em; margin: 0 0 15px;
+}
+.sue-v2-auth .sue-v2-auth-brand-copy > p { color: #434b54; line-height: 1.7; }
+.sue-v2-auth .sue-v2-auth-brand-copy :is(.sue-login-brand-eyebrow,.sue-register-brand-eyebrow,.sue-forgot-brand-eyebrow,.sue-reset-brand-eyebrow) {
+    color: var(--customer-blue); font-size: 11px; letter-spacing: .18em;
+}
+.sue-v2-auth .sue-v2-auth-brand-copy :is(.sue-login-brand-icon,.sue-register-brand-icon,.sue-forgot-brand-icon,.sue-reset-brand-icon) {
+    background: transparent; border: 1px solid #aab6bf; color: var(--customer-blue); width: 48px; height: 48px; margin-bottom: 16px;
+}
+.sue-v2-auth .sue-v2-auth-brand-copy ul { border-color: #c8bfb2; margin-top: 20px; padding-top: 20px; }
+.sue-v2-auth .sue-v2-auth-brand-copy li { color: #434b54; }
+.sue-v2-auth .sue-v2-auth-brand-copy li svg { color: var(--customer-blue); }
+.sue-v2-auth .sue-v2-auth-card h1 {
+    color: var(--customer-ink); font-family: var(--customer-heading); font-size: clamp(35px, 4.4vw, 64px);
+    font-weight: 500; line-height: 1.03; letter-spacing: -.035em; overflow-wrap: anywhere;
+}
+.sue-v2-auth .sue-v2-auth-card :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) {
+    border-radius: 0; min-width: 0;
+}
+.sue-v2-auth .sue-v2-auth-card :is(.sue-login-form,.sue-register-form,.sue-forgot-form,.sue-reset-form) { gap: 20px; }
+.sue-v2-auth .sue-register-form-section { border-color: var(--customer-line); }
+.sue-v2-auth .sue-register-name-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.sue-v2-auth :is(.sue-login-footer-note,.sue-register-footer-note,.sue-forgot-footer-note,.sue-reset-footer-note) {
+    color: var(--customer-blue); font-family: var(--customer-heading); font-size: 22px; letter-spacing: .06em;
+}
+/* Account — editorial welcome and purposeful, keyboard-accessible shortcut cards. */
+.sue-v2-account .sue-account-page-header { border-bottom: 1px solid var(--customer-line); padding-bottom: 24px; }
+.sue-v2-account .sue-account-page-header h1,
+.sue-v2-customer :is(.sue-orders-heading,.sue-my-programs-hero-content,.sue-order-details-header) h1 {
+    font-family: var(--customer-heading); font-size: clamp(38px, 5vw, 67px); line-height: 1.04;
+    color: var(--customer-ink); font-weight: 500; letter-spacing: -.025em; overflow-wrap: anywhere;
+}
+.sue-v2-account .sue-account-sidebar {
+    border-radius: 0; box-shadow: none; border: 1px solid var(--customer-line); background: var(--customer-paper); min-width: 0;
+}
+.sue-v2-account .sue-account-identity { background: var(--customer-champagne); }
+.sue-v2-account .sue-account-identity p { overflow-wrap: anywhere; }
+.sue-v2-account .sue-v2-account-navigation > summary {
+    display: flex; gap: 12px; align-items: center; list-style: none; cursor: pointer;
+    min-height: 48px; padding: 12px 16px; color: var(--customer-ink); font-family: var(--customer-heading);
+    font-size: 24px; font-weight: 600; border-bottom: 1px solid var(--customer-line);
+}
+.sue-v2-account .sue-v2-account-navigation > summary::-webkit-details-marker { display: none; }
+.sue-v2-account .sue-v2-account-navigation > summary::after {
+    content: "+"; margin-left: auto; font: 400 20px/1 var(--font-body,Manrope,sans-serif);
+}
+.sue-v2-account .sue-v2-account-navigation[open] > summary::after { content: "−"; }
+.sue-v2-account .sue-v2-account-navigation:not([open]) > nav { display: none; }
+.sue-v2-account .sue-account-nav-item { min-height: 44px; border-radius: 0; }
+.sue-v2-account .sue-account-nav-item.is-active { background: var(--customer-ice); color: var(--customer-blue); }
+.sue-v2-account .sue-account-welcome {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr);
+    gap: 0; padding: 0; align-items: stretch; min-height: 280px; overflow: hidden;
+    border-radius: 0; background: var(--customer-champagne); border: 1px solid var(--customer-line);
+}
+.sue-v2-account .sue-account-welcome-content { padding: clamp(22px, 4vw, 48px); max-width: none; min-width: 0; }
+.sue-v2-account .sue-account-welcome-content > span, .sue-v2-account .sue-account-welcome p { color: #434b54; }
+.sue-v2-account .sue-account-welcome h2 { font-family: var(--customer-heading); color: var(--customer-ink); font-size: clamp(34px, 3.7vw, 56px); line-height: 1.05; font-weight: 500; }
+.sue-v2-account .sue-account-welcome-link { color: var(--customer-blue); border: 1px solid var(--customer-blue); border-radius: 0; }
+.sue-v2-account .sue-account-welcome-link:hover { background: var(--customer-blue); color: white; }
+.sue-v2-account .sue-v2-account-welcome-photo {
+    min-width: 0; min-height: 230px;
+    background: #c9bcaa url('../../assets/images/editorial/home-reading.jpg') center / cover no-repeat;
+}
+.sue-v2-account .sue-v2-account-destinations { min-width: 0; }
+.sue-v2-customer .sue-v2-customer-section-heading { display: flex; flex-direction: column; gap: 5px; padding: 8px 0 20px; }
+.sue-v2-customer .sue-v2-customer-section-heading > span { font-size: 10px; font-weight: 700; letter-spacing: .17em; color: var(--customer-blue); }
+.sue-v2-customer .sue-v2-customer-section-heading h2 { font-family: var(--customer-heading); font-weight: 500; font-size: clamp(30px, 3.5vw, 45px); margin: 0; line-height: 1.1; }
+.sue-v2-account .sue-account-quick-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1px; background: var(--customer-line); border: 1px solid var(--customer-line); }
+.sue-v2-account .sue-account-quick-card { border: 0; border-radius: 0; background: var(--customer-paper); padding: clamp(18px, 3vw, 32px); min-height: 190px; box-shadow: none; }
+.sue-v2-account .sue-account-quick-card:hover { transform: none; background: #f3f0ea; box-shadow: none; }
+.sue-v2-account .sue-account-quick-card h3 { font-family: var(--customer-heading); font-weight: 600; font-size: 26px; line-height: 1.1; color: var(--customer-ink); }
+.sue-v2-account .sue-account-quick-icon { border-radius: 50%; background: var(--customer-ice); color: var(--customer-blue); }
+.sue-v2-account .sue-account-quick-link { margin-top: auto; }
+.sue-v2-account .sue-account-panel { border-radius: 0; border-color: var(--customer-line); box-shadow: none; }
+.sue-v2-account .sue-account-panel-header h2 { font-family: var(--customer-heading); font-size: 32px; font-weight: 500; line-height: 1.15; }
+.sue-v2-account .sue-account-form :is(input:not([type="checkbox"]):not([type="radio"]),select,textarea) { border-radius: 0; }
+
+/* Orders and program registrations: distinct real view modes; original controls stay visible. */
+.sue-v2-orders .sue-orders-heading,
+.sue-v2-my-programs .sue-my-programs-hero-content {
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0; align-items: stretch;
+    padding: 0; border: 1px solid var(--customer-line); background: var(--customer-champagne); border-radius: 0;
+}
+.sue-v2-orders .sue-orders-heading > div:first-child,
+.sue-v2-my-programs .sue-my-programs-hero-content > div:first-child {
+    display: flex; flex-direction: column; justify-content: center; min-width: 0; padding: clamp(24px, 4.5vw, 62px);
+}
+.sue-v2-orders .sue-v2-orders-photo {
+    min-height: 240px; background: #b8a991 url('../../assets/images/editorial/books-collection.jpg') center 45% / cover no-repeat;
+}
+.sue-v2-my-programs .sue-v2-programs-hero-aside {
+    min-width: 0; display: flex; flex-direction: column; position: relative; align-items: stretch; gap: 0;
+}
+.sue-v2-my-programs .sue-v2-programs-photo {
+    flex: 1 0 auto; min-height: 220px; background: #aca89b url('../../assets/images/editorial/wellness-interior.jpg') center / cover no-repeat;
+}
+.sue-v2-my-programs .sue-v2-programs-hero-aside > a { align-self: stretch; justify-content: center; border-radius: 0; }
+.sue-v2-customer .sue-v2-customer-view {
+    display: flex; justify-content: flex-end; align-items: center; gap: 6px; margin: 12px 0;
+}
+.sue-v2-customer .sue-v2-customer-view button {
+    color: var(--customer-blue); background: var(--customer-paper); border: 1px solid var(--customer-line);
+    font-size: 12px; font-weight: 700; padding: 10px 17px; min-height: 44px; border-radius: 0; cursor: pointer;
+}
+.sue-v2-customer .sue-v2-customer-view button[aria-pressed="true"] {
+    background: var(--customer-blue); color: white; border-color: var(--customer-blue);
+}
+.sue-v2-customer :is(.sue-orders-toolbar,.sue-orders-card,.sue-my-programs-toolbar,.sue-my-programs-card,
+.sue-my-programs-summary-card,.sue-order-details-panel) {
+    border-radius: 0; box-shadow: none; border-color: var(--customer-line); background: var(--customer-paper);
+}
+.sue-v2-orders .sue-orders-card-header { background: var(--customer-champagne); }
+.sue-v2-orders .sue-v2-order-list { display: grid; grid-template-columns: minmax(0,1fr); gap: 20px; }
+.sue-v2-orders .sue-orders-card-reference h2 { font-family: var(--customer-heading); font-size: 25px; font-weight: 600; line-height: 1.15; }
+.sue-v2-my-programs .sue-my-programs-summary { gap: 1px; background: var(--customer-line); border: 1px solid var(--customer-line); }
+.sue-v2-my-programs .sue-my-programs-summary-card { border: 0; padding: clamp(15px, 2.4vw, 28px); }
+.sue-v2-my-programs .sue-my-programs-summary-value { font-family: var(--customer-heading); font-size: clamp(30px, 4vw, 47px); line-height: 1; font-weight: 600; }
+.sue-v2-my-programs .sue-my-programs-card-body h2 { font-family: var(--customer-heading); font-size: 28px; font-weight: 600; line-height: 1.1; }
+.sue-v2-my-programs .sue-v2-registration-list[data-view="list"] { display: grid; grid-template-columns: minmax(0,1fr); }
+@media (min-width: 980px) {
+    .sue-v2-orders .sue-v2-order-list[data-view="grid"] { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+    .sue-v2-orders .sue-v2-order-list[data-view="grid"] .sue-orders-card-header { flex-wrap: wrap; }
+    .sue-v2-orders .sue-v2-order-list[data-view="grid"] .sue-orders-card-body { grid-template-columns: minmax(0,1fr); }
+    .sue-v2-orders .sue-v2-order-list[data-view="grid"] .sue-orders-card-footer { flex-wrap: wrap; gap: 16px; }
+}
+@media (min-width: 680px) {
+    .sue-v2-my-programs .sue-v2-registration-list[data-view="list"] .sue-my-programs-card {
+        display: grid; grid-template-columns: minmax(0,.68fr) minmax(0,1.32fr); align-items: stretch;
+    }
+    .sue-v2-my-programs .sue-v2-registration-list[data-view="list"] .sue-my-programs-card-image { height: 100%; min-height: 230px; aspect-ratio: auto; }
+}
+/* Order details — quick section jumps; payment and tracking untouched. */
+.sue-v2-order-details .sue-v2-order-chapters {
+    display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 20px 0 26px; padding: 13px 0;
+    border-block: 1px solid var(--customer-line); background: var(--customer-paper);
+}
+.sue-v2-order-details .sue-v2-order-chapters a {
+    display: inline-flex; align-items: center; min-height: 44px; color: var(--customer-blue); text-decoration: none;
+    font-weight: 600; font-size: 13px; border-bottom: 1px solid transparent; padding-inline: 6px;
+}
+.sue-v2-order-details .sue-v2-order-chapters a:hover { border-bottom-color: var(--customer-blue); }
+.sue-v2-order-details :is(#sue-order-books,#sue-order-delivery,#sue-order-tracking,#sue-order-summary,#sue-order-payment) {
+    scroll-margin-top: 9rem; min-width: 0;
+}
+.sue-v2-order-details .sue-order-details-panel-header { background: var(--customer-champagne); border-color: var(--customer-line); }
+.sue-v2-order-details .sue-order-details-panel-header h2 { font-family: var(--customer-heading); font-size: 29px; font-weight: 500; line-height: 1.1; }
+.sue-v2-order-details .sue-order-details-header { border-bottom: 1px solid var(--customer-line); border-radius: 0; }
+@media (max-width: 979px) {
+    .sue-v2-orders .sue-v2-customer-view { display: none; }
+}
+@media (max-width: 800px) {
+    .sue-v2-auth .sue-v2-auth-layout { grid-template-columns: minmax(0,1fr); }
+    .sue-v2-auth .sue-v2-auth-main { padding: clamp(22px,5vw,42px); }
+    .sue-v2-auth .sue-v2-auth-photo { min-height: 210px; aspect-ratio: 16/9; flex: none; }
+    .sue-v2-auth .sue-v2-auth-brand { min-height: 0; }
+    .sue-v2-account .sue-account-welcome,
+    .sue-v2-orders .sue-orders-heading,
+    .sue-v2-my-programs .sue-my-programs-hero-content { grid-template-columns: minmax(0,1fr); }
+    .sue-v2-account .sue-v2-account-welcome-photo, .sue-v2-orders .sue-v2-orders-photo,
+    .sue-v2-my-programs .sue-v2-programs-photo { min-height: 190px; aspect-ratio: 16/8; }
+    .sue-v2-account .sue-account-quick-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 679px) {
+    .sue-v2-my-programs .sue-v2-customer-view { display: none; }
+}
+@media (max-width: 480px) {
+    .sue-v2-auth :is(.sue-login-container,.sue-register-container,.sue-forgot-container,.sue-reset-container) { width: calc(100% - 24px); }
+    .sue-v2-auth .sue-register-name-grid { grid-template-columns: minmax(0,1fr); }
+    .sue-v2-account .sue-account-quick-grid { grid-template-columns: minmax(0,1fr); }
+    .sue-v2-order-details .sue-v2-order-chapters { column-gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .sue-v2-customer :is(.sue-account-quick-card,.sue-my-programs-card,.sue-my-programs-card-image img) { transition: none; transform: none; }
+}

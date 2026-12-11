@@ -1,0 +1,1 @@
+var e=`/assets/books-collection-BHnT1BfS.jpg`,t=`/assets/wellness-interior-CSxsyf9G.jpg`,n=`/assets/journal-editorial-D2hnJ0_R.jpg`,r=`/assets/about-story-Bfwe3_3q.jpg`,i=`/assets/home-reading-Dc-QMI-y.jpg`;export{e as a,t as i,r as n,n as r,i as t};

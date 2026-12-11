@@ -1,0 +1,1516 @@
+/* =========================================================
+   SUE — CHECKOUT REVIEW
+   ========================================================= */
+
+.sue-review {
+    --review-primary: var(--color-primary, #1d3523);
+    --review-olive: #3b592d;
+    --review-sage: #e8e9db;
+    --review-cream: #f6f2e9;
+    --review-beige: #e9dfd0;
+    --review-surface: #faf8f3;
+    --review-white: #ffffff;
+    --review-text: #18201a;
+    --review-muted: #697269;
+    --review-border: #dedfd5;
+    --review-error: #a33d35;
+    --review-error-bg: #fff4f2;
+    --review-warning: #806024;
+    --review-warning-bg: #fbf5e7;
+
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    color: var(--review-text);
+
+    font-family: var(--font-body,
+            'DM Sans',
+            sans-serif);
+}
+
+.sue-review *,
+.sue-review *::before,
+.sue-review *::after {
+    box-sizing: border-box;
+}
+
+.sue-review button,
+.sue-review input {
+    font: inherit;
+}
+
+.sue-review button {
+    cursor: pointer;
+}
+
+.sue-review button:disabled {
+    cursor: not-allowed;
+}
+
+.sue-review a {
+    color: var(--review-olive);
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.sue-review-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    margin-bottom: 3px;
+}
+
+.sue-review-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 51px;
+    height: 51px;
+
+    border: 1px solid #d9dfd0;
+    border-radius: 12px;
+
+    background: var(--review-sage);
+    color: var(--review-primary);
+}
+
+.sue-review-header h2 {
+    margin: 0 0 7px;
+
+    color: var(--review-primary);
+
+    font-family: var(--font-heading,
+            'Libre Baskerville',
+            Georgia,
+            serif);
+
+    font-size: clamp(20px, 2.5vw, 25px);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.sue-review-header p {
+    margin: 0;
+
+    color: var(--review-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   PREVIEW NOTICE
+   ========================================================= */
+
+.sue-review-preview-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 16px 18px;
+
+    border: 1px solid var(--review-border);
+    border-radius: 8px;
+
+    background: var(--review-cream);
+    color: var(--review-primary);
+}
+
+.sue-review-preview-notice>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-review-preview-notice strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-review-preview-notice p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   REVIEW SECTIONS
+   ========================================================= */
+
+.sue-review-section {
+    min-width: 0;
+
+    border: 1px solid var(--review-border);
+    border-radius: 10px;
+
+    background: var(--review-white);
+
+    overflow: hidden;
+}
+
+.sue-review-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 15px 19px;
+
+    border-bottom: 1px solid var(--review-border);
+
+    background: var(--review-surface);
+}
+
+.sue-review-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-width: 0;
+}
+
+.sue-review-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    border-radius: 7px;
+
+    background: var(--review-sage);
+    color: var(--review-primary);
+}
+
+.sue-review-section-heading h3 {
+    margin: 0;
+
+    color: var(--review-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.sue-review-section-body {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    min-width: 0;
+
+    padding: 20px;
+}
+
+/* =========================================================
+   EDIT ACTIONS
+   ========================================================= */
+
+.sue-review-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    min-height: 32px;
+
+    padding: 6px 10px;
+
+    border: 1px solid transparent;
+    border-radius: 5px;
+
+    background: transparent;
+    color: var(--review-olive);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.sue-review-edit:hover:not(:disabled) {
+    border-color: var(--review-border);
+
+    background: var(--review-sage);
+}
+
+.sue-review-edit:disabled {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   CUSTOMER INFORMATION
+   ========================================================= */
+
+.sue-review-customer {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.sue-review-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.sue-review-detail-row>svg {
+    flex-shrink: 0;
+
+    margin-top: 3px;
+
+    color: var(--review-olive);
+}
+
+.sue-review-detail-row>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.sue-review-detail-row span {
+    color: var(--review-muted);
+
+    font-size: 11px;
+}
+
+.sue-review-detail-row strong {
+    color: var(--review-text);
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ADDRESS DETAILS
+   ========================================================= */
+
+.sue-review-address {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sue-review-address address {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    color: var(--review-text);
+
+    font-size: 13px;
+    font-style: normal;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-review-address-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sue-review-address-extra span {
+    color: var(--review-muted);
+
+    font-size: 11px;
+}
+
+.sue-review-address-extra strong {
+    color: var(--review-text);
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   INLINE NOTICE
+   ========================================================= */
+
+.sue-review-inline-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    color: var(--review-muted);
+}
+
+.sue-review-inline-notice>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    color: var(--review-olive);
+}
+
+.sue-review-inline-notice p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   DELIVERY METHOD
+   ========================================================= */
+
+.sue-review-delivery {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sue-review-method-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.sue-review-method-main>div:first-child {
+    min-width: 0;
+}
+
+.sue-review-method-main strong {
+    display: block;
+
+    color: var(--review-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-review-method-main p {
+    margin: 5px 0 0;
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sue-review-method-price {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    flex-shrink: 0;
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-review-method-price span {
+    color: var(--review-muted);
+
+    font-size: 10px;
+}
+
+.sue-review-method-description {
+    margin: 0;
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   PICKUP POINT
+   ========================================================= */
+
+.sue-review-pickup-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 15px;
+
+    border: 1px solid var(--review-border);
+    border-radius: 7px;
+
+    background: var(--review-surface);
+}
+
+.sue-review-pickup-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--review-olive);
+
+    font-size: 12px;
+}
+
+.sue-review-pickup {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sue-review-pickup strong {
+    color: var(--review-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-review-pickup p {
+    margin: 0;
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PAYMENT METHOD
+   ========================================================= */
+
+.sue-review-payment {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sue-review-payment-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sue-review-payment-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid var(--review-border);
+    border-radius: 8px;
+
+    background: var(--review-sage);
+    color: var(--review-primary);
+}
+
+.sue-review-payment-main strong {
+    color: var(--review-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sue-review-payment-main p {
+    margin: 5px 0 0;
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   ORDER ITEMS
+   ========================================================= */
+
+.sue-review-items-count {
+    color: var(--review-muted);
+
+    font-size: 12px;
+}
+
+.sue-review-books {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.sue-review-book {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.sue-review-book+.sue-review-book {
+    padding-top: 17px;
+
+    border-top: 1px solid var(--review-border);
+}
+
+/* =========================================================
+   BOOK IMAGE
+   ========================================================= */
+
+.sue-review-book-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 65px;
+    height: 85px;
+
+    border: 1px solid var(--review-border);
+    border-radius: 6px;
+
+    background: var(--review-cream);
+    color: var(--review-olive);
+
+    overflow: hidden;
+}
+
+.sue-review-book-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* =========================================================
+   BOOK INFORMATION
+   ========================================================= */
+
+.sue-review-book-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.sue-review-book-content h4 {
+    margin: 0;
+
+    color: var(--review-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-review-book-content p {
+    margin: 0;
+
+    color: var(--review-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sue-review-book-format {
+    display: inline-flex;
+
+    padding: 3px 7px;
+
+    border-radius: 4px;
+
+    background: var(--review-sage);
+    color: var(--review-olive);
+
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.sue-review-book-quantity {
+    color: var(--review-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.sue-review-book-error {
+    color: var(--review-error);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   BOOK PRICING
+   ========================================================= */
+
+.sue-review-book-price {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    flex-shrink: 0;
+
+    padding-top: 2px;
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-review-book-price strong {
+    color: var(--review-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-review-book-price span {
+    color: var(--review-muted);
+
+    font-size: 10px;
+}
+
+/* =========================================================
+   EDIT SHOPPING CART
+   ========================================================= */
+
+.sue-review-cart-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 7px;
+
+    margin-top: 4px;
+
+    color: var(--review-olive);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sue-review-cart-link:hover {
+    color: var(--review-primary);
+}
+
+/* =========================================================
+   ORDER NOTES
+   ========================================================= */
+
+.sue-review-order-notes {
+    margin: 0;
+
+    color: var(--review-muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PRICING BREAKDOWN
+   ========================================================= */
+
+.sue-review-pricing {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.sue-review-pricing-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    margin: 0;
+    padding: 0;
+}
+
+.sue-review-pricing-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.sue-review-pricing-row dt {
+    min-width: 0;
+
+    color: var(--review-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-review-pricing-row dd {
+    flex-shrink: 0;
+
+    margin: 0;
+
+    color: var(--review-text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-review-pricing-row--discount dd {
+    color: var(--review-olive);
+}
+
+/* =========================================================
+   TOTAL
+   ========================================================= */
+
+.sue-review-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding-top: 19px;
+
+    border-top: 1px solid var(--review-border);
+}
+
+.sue-review-total>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sue-review-total>div>strong {
+    color: var(--review-primary);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.sue-review-total>div>span {
+    color: var(--review-muted);
+
+    font-size: 11px;
+}
+
+.sue-review-total>strong {
+    color: var(--review-primary);
+
+    font-size: clamp(19px, 2.5vw, 25px);
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-align: right;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   PRICING LOADING
+   ========================================================= */
+
+.sue-review-pricing-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 24px 10px;
+
+    color: var(--review-muted);
+
+    font-size: 13px;
+}
+
+.sue-review-pricing-loading svg {
+    color: var(--review-olive);
+}
+
+/* =========================================================
+   PRICING UNAVAILABLE
+   ========================================================= */
+
+.sue-review-pricing-unavailable {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 15px;
+
+    border: 1px solid #e8dcbf;
+    border-radius: 7px;
+
+    background: var(--review-warning-bg);
+    color: var(--review-warning);
+}
+
+.sue-review-pricing-unavailable>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-review-pricing-unavailable strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-review-pricing-unavailable p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sue-review-refresh {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-top: 10px;
+    padding: 3px 0;
+
+    border: 0;
+
+    background: transparent;
+    color: inherit;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sue-review-refresh:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sue-review-refresh:disabled {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   TERMS AND PRIVACY
+   ========================================================= */
+
+.sue-review-terms {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.sue-review-checkbox-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.sue-review-checkbox-row+.sue-review-checkbox-row {
+    padding-top: 19px;
+
+    border-top: 1px solid var(--review-border);
+}
+
+.sue-review-checkbox-row input {
+    flex-shrink: 0;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 2px 0 0;
+
+    accent-color: var(--review-olive);
+
+    cursor: pointer;
+}
+
+.sue-review-checkbox-row input:disabled {
+    cursor: not-allowed;
+}
+
+.sue-review-checkbox-row>div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.sue-review-checkbox-row label {
+    color: var(--review-text);
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+
+    cursor: pointer;
+}
+
+.sue-review-checkbox-row a {
+    color: var(--review-olive);
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================================================
+   VALIDATION ISSUES
+   ========================================================= */
+
+.sue-review-issues {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 17px;
+
+    border: 1px solid #e8dcbf;
+    border-radius: 8px;
+
+    background: var(--review-warning-bg);
+    color: var(--review-warning);
+}
+
+.sue-review-issues>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-review-issues>div {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.sue-review-issues strong {
+    display: block;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+.sue-review-issues ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    margin: 10px 0 0;
+    padding-left: 17px;
+}
+
+.sue-review-issues li {
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sue-review-issues li button,
+.sue-review-issues li a {
+    display: inline-block;
+
+    margin-left: 8px;
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+    color: inherit;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sue-review-issues li button:disabled {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   SUBMISSION ERROR
+   ========================================================= */
+
+.sue-review-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 16px 17px;
+
+    border: 1px solid #eed2ce;
+    border-radius: 8px;
+
+    background: var(--review-error-bg);
+    color: var(--review-error);
+}
+
+.sue-review-error svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-review-error p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   COMPLETED PREVIEW
+   ========================================================= */
+
+.sue-review-completed {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 18px;
+
+    border: 1px solid #d2dcc8;
+    border-radius: 8px;
+
+    background: #f2f5eb;
+    color: var(--review-primary);
+}
+
+.sue-review-completed>svg {
+    flex-shrink: 0;
+
+    color: var(--review-olive);
+}
+
+.sue-review-completed strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sue-review-completed p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   EMPTY STATES
+   ========================================================= */
+
+.sue-review-empty-text {
+    margin: 0;
+
+    color: var(--review-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.sue-review-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    padding: 25px 15px;
+
+    color: var(--review-muted);
+
+    text-align: center;
+}
+
+.sue-review-empty>svg {
+    color: var(--review-olive);
+}
+
+.sue-review-empty p {
+    margin: 0;
+
+    font-size: 13px;
+}
+
+.sue-review-empty a {
+    color: var(--review-olive);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    text-decoration: underline;
+}
+
+/* =========================================================
+   CHECKOUT ACTIONS
+   ========================================================= */
+
+.sue-review-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--review-border);
+}
+
+.sue-review-back,
+.sue-review-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 48px;
+
+    padding: 12px 20px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.sue-review-back {
+    border: 1px solid var(--review-border);
+
+    background: var(--review-white);
+    color: var(--review-primary);
+}
+
+.sue-review-back:hover:not(:disabled) {
+    border-color: var(--review-olive);
+
+    background: var(--review-surface);
+}
+
+.sue-review-back:disabled {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   COMPLETE PREVIEW BUTTON
+   ========================================================= */
+
+.sue-review-submit {
+    min-width: 220px;
+
+    margin-left: auto;
+
+    border: 1px solid var(--review-primary);
+
+    background: var(--review-primary);
+    color: var(--review-white);
+}
+
+.sue-review-submit:hover:not(:disabled) {
+    border-color: var(--review-olive);
+
+    background: var(--review-olive);
+
+    box-shadow:
+        0 4px 12px rgba(29, 53, 35, 0.12);
+}
+
+.sue-review-submit:disabled {
+    border-color: #b7bfb2;
+
+    background: #b7bfb2;
+    color: #ffffff;
+
+    box-shadow: none;
+}
+
+/* =========================================================
+   LOADING SPINNER
+   ========================================================= */
+
+.sue-review-spinner {
+    flex-shrink: 0;
+
+    animation:
+        sue-review-spin 800ms linear infinite;
+}
+
+@keyframes sue-review-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-review button:focus-visible,
+.sue-review a:focus-visible,
+.sue-review input:focus-visible {
+    outline: 2px solid var(--review-olive);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-review {
+        gap: 20px;
+    }
+
+    .sue-review-section-header {
+        padding: 14px 17px;
+    }
+
+    .sue-review-section-body {
+        padding: 18px;
+    }
+
+    .sue-review-book-image {
+        width: 60px;
+        height: 79px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .sue-review {
+        gap: 17px;
+    }
+
+    .sue-review-header {
+        gap: 12px;
+    }
+
+    .sue-review-header-icon {
+        width: 43px;
+        height: 43px;
+
+        border-radius: 9px;
+    }
+
+    .sue-review-header-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .sue-review-header h2 {
+        font-size: 20px;
+    }
+
+    .sue-review-header p {
+        font-size: 12px;
+    }
+
+    .sue-review-section-header {
+        padding: 12px 14px;
+    }
+
+    .sue-review-section-body {
+        padding: 15px;
+    }
+
+    .sue-review-section-heading {
+        gap: 8px;
+    }
+
+    .sue-review-section-heading h3 {
+        font-size: 13px;
+    }
+
+    .sue-review-section-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .sue-review-edit {
+        padding: 5px 7px;
+
+        font-size: 11px;
+    }
+
+    .sue-review-book {
+        gap: 11px;
+    }
+
+    .sue-review-book-image {
+        width: 53px;
+        height: 70px;
+    }
+
+    .sue-review-book-content h4 {
+        font-size: 12px;
+    }
+
+    .sue-review-book-content p {
+        font-size: 11px;
+    }
+
+    .sue-review-book-price strong {
+        font-size: 12px;
+    }
+
+    .sue-review-book-price span {
+        font-size: 10px;
+    }
+
+    .sue-review-total>strong {
+        font-size: 20px;
+    }
+
+    .sue-review-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 11px;
+    }
+
+    .sue-review-back,
+    .sue-review-submit {
+        width: 100%;
+        min-width: 0;
+
+        margin-left: 0;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .sue-review-section-header {
+        padding: 11px 12px;
+    }
+
+    .sue-review-section-body {
+        padding: 13px;
+    }
+
+    .sue-review-book {
+        flex-wrap: wrap;
+    }
+
+    .sue-review-book-content {
+        flex-basis: calc(100% - 65px);
+    }
+
+    .sue-review-book-price {
+        width: 100%;
+
+        text-align: right;
+    }
+
+    .sue-review-method-main {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .sue-review-method-price {
+        text-align: left;
+    }
+
+    .sue-review-preview-notice,
+    .sue-review-issues,
+    .sue-review-error {
+        padding: 12px;
+    }
+
+    .sue-review-total>strong {
+        font-size: 17px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-review *,
+    .sue-review *::before,
+    .sue-review *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}

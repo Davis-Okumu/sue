@@ -1,0 +1,13 @@
+.segment-editor {
+    max-width: 1100px;
+}
+
+.segment-editor textarea {
+    resize: vertical;
+    min-height: 90px;
+}
+
+.segment-editor .marketing-workspace__panel > p {
+    color: var(--color-text-secondary, #66736b);
+    line-height: 1.6;
+}

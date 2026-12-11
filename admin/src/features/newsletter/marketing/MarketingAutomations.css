@@ -1,0 +1,41 @@
+.marketing-automations__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+}
+
+.marketing-automations__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .85rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 12px;
+    background: var(--color-surface, #fff);
+}
+
+.marketing-automations__card h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.marketing-automations p,
+.marketing-automations li {
+    font-size: .875rem;
+    line-height: 1.7;
+    color: var(--color-text-secondary, #66736b);
+}
+
+.marketing-automations__card p {
+    flex: 1;
+    margin: 0;
+}
+
+.marketing-automations__status {
+    padding: .3rem .6rem;
+    border-radius: 5px;
+    background: var(--color-background, #f4f6f4);
+    font-size: .75rem;
+    font-weight: 600;
+}

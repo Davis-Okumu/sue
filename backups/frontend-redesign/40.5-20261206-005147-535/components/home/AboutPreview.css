@@ -1,0 +1,948 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   About Preview Stylesheet
+   File: src/components/home/AboutPreview.css
+   ========================================================= */
+
+/* =========================================================
+   SECTION FOUNDATION
+   ========================================================= */
+
+.sue-about-preview {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-width: 0;
+    height: 100%;
+
+    background-color: var(--color-background-light,
+            #faf8f3);
+}
+
+/* =========================================================
+   SECTION CONTAINER
+   ========================================================= */
+
+.sue-about-preview-container {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.85fr) minmax(0, 1.35fr);
+
+    align-items: center;
+
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+
+    width: 100%;
+
+    max-width: var(--container-narrow-width,
+            960px);
+
+    margin-inline: auto;
+
+    padding:
+        clamp(2rem, 4vw, 3.5rem) var(--container-padding, 2rem);
+}
+
+/* =========================================================
+   PROFILE IMAGE
+   ========================================================= */
+
+.sue-about-preview-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.sue-about-preview-image-wrapper {
+    position: relative;
+
+    width: 100%;
+    max-width: 300px;
+
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-image,
+            8px);
+
+    background-color: var(--color-background-beige,
+            #e9dfd0);
+}
+
+.sue-about-preview-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 400ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-about-preview-image-wrapper:hover .sue-about-preview-image {
+        transform: scale(1.035);
+    }
+}
+
+/* =========================================================
+   IMAGE ALIGNMENT
+   ========================================================= */
+
+.sue-about-preview--image-right .sue-about-preview-container {
+    grid-template-columns:
+        minmax(0, 1.35fr) minmax(0, 0.85fr);
+}
+
+.sue-about-preview--image-right .sue-about-preview-visual {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.sue-about-preview--image-right .sue-about-preview-content {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.sue-about-preview--without-image .sue-about-preview-container {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.sue-about-preview--without-image .sue-about-preview-content {
+    grid-column: 1;
+    grid-row: auto;
+
+    max-width: 640px;
+}
+
+/* =========================================================
+   PROFILE IMAGE FALLBACK
+   ========================================================= */
+
+.sue-about-preview-image-fallback {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    background: linear-gradient(145deg,
+            #e9dfd0 0%,
+            #e8e9db 50%,
+            #cbd8c1 100%);
+}
+
+.sue-about-preview-decoration {
+    position: absolute;
+
+    border: 1px solid rgba(59,
+            89,
+            45,
+            0.12);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.sue-about-preview-decoration--first {
+    top: -65px;
+    right: -65px;
+
+    width: 180px;
+    height: 180px;
+}
+
+.sue-about-preview-decoration--second {
+    bottom: -85px;
+    left: -85px;
+
+    width: 220px;
+    height: 220px;
+}
+
+.sue-about-preview-fallback-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 1rem;
+
+    text-align: center;
+
+    color: var(--color-primary-dark,
+            #1d3523);
+}
+
+.sue-about-preview-fallback-icon {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 76px;
+    height: 76px;
+}
+
+.sue-about-preview-fallback-leaf {
+    width: 36px;
+    height: 36px;
+
+    stroke-width: 1.25;
+
+    color: var(--color-secondary-dark,
+            #526b46);
+}
+
+.sue-about-preview-fallback-book {
+    width: 58px;
+    height: 42px;
+
+    margin-top: -5px;
+
+    stroke-width: 1.25;
+}
+
+.sue-about-preview-fallback-brand {
+    font-family: var(--font-heading,
+            Georgia,
+            serif);
+
+    font-size: clamp(1.75rem,
+            3vw,
+            2.75rem);
+
+    font-weight: 700;
+
+    line-height: 1;
+
+    letter-spacing: -0.04em;
+}
+
+.sue-about-preview-fallback-tagline {
+    font-size: 0.625rem;
+    font-weight: 500;
+
+    letter-spacing: 0.1em;
+
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   ABOUT CONTENT
+   ========================================================= */
+
+.sue-about-preview-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================================
+   EYEBROW
+   ========================================================= */
+
+.sue-about-preview-eyebrow {
+    display: block;
+
+    margin-bottom: var(--space-3, 0.75rem);
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    letter-spacing: 0.12em;
+
+    text-transform: uppercase;
+
+    color: var(--color-secondary-dark,
+            #526b46);
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.sue-about-preview-heading {
+    margin: 0;
+
+    font-family: var(--font-heading,
+            Georgia,
+            serif);
+
+    font-size: clamp(1.65rem,
+            2.5vw,
+            2.5rem);
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    letter-spacing: -0.035em;
+
+    color: var(--color-primary-dark,
+            #1d3523);
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   SUBTITLE
+   ========================================================= */
+
+.sue-about-preview-subtitle {
+    margin:
+        var(--space-2, 0.5rem) 0 0;
+
+    font-size: 0.8125rem;
+    font-weight: 500;
+
+    line-height: 1.6;
+
+    color: var(--color-secondary-dark,
+            #526b46);
+}
+
+/* =========================================================
+   DESCRIPTION
+   ========================================================= */
+
+.sue-about-preview-description {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3, 0.75rem);
+
+    margin-top: var(--space-4, 1rem);
+}
+
+.sue-about-preview-description>p {
+    margin: 0;
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 0.875rem;
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ABOUT PAGE ACTION
+   ========================================================= */
+
+.sue-about-preview-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    max-width: 100%;
+    min-height: 44px;
+
+    margin-top: var(--space-6, 1.5rem);
+
+    padding: 10px 17px;
+
+    border: 1px solid var(--color-primary,
+            #3b592d);
+
+    border-radius: var(--radius-button,
+            8px);
+
+    background-color: transparent;
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: var(--color-primary-dark,
+            #1d3523);
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.sue-about-preview-action>svg {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    stroke-width: 1.75;
+
+    transition: transform 180ms ease;
+}
+
+.sue-about-preview-action:hover {
+    background-color: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+}
+
+.sue-about-preview-action:hover>svg {
+    transform: translateX(3px);
+}
+
+/* =========================================================
+   LOADING SKELETON
+   ========================================================= */
+
+.sue-about-preview-skeleton {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.85fr) minmax(0, 1.35fr);
+
+    align-items: center;
+
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+
+    width: 100%;
+    max-width: 960px;
+
+    margin-inline: auto;
+
+    padding:
+        clamp(2rem, 4vw, 3.5rem) var(--container-padding, 2rem);
+}
+
+.sue-about-preview-skeleton-image {
+    width: 100%;
+    max-width: 300px;
+
+    aspect-ratio: 4 / 5;
+
+    border-radius: var(--radius-image,
+            8px);
+}
+
+.sue-about-preview-skeleton-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.sue-about-preview-skeleton-line {
+    width: 100%;
+    height: 11px;
+
+    border-radius: 4px;
+}
+
+.sue-about-preview-skeleton-line--eyebrow {
+    width: 40%;
+    height: 9px;
+}
+
+.sue-about-preview-skeleton-line--heading {
+    width: 65%;
+    height: 28px;
+
+    margin-bottom: 8px;
+}
+
+.sue-about-preview-skeleton-line--short {
+    width: 75%;
+}
+
+.sue-about-preview-skeleton-line--button {
+    width: 50%;
+    height: 44px;
+
+    margin-top: 10px;
+
+    border-radius: 8px;
+}
+
+.sue-about-preview-skeleton-image,
+.sue-about-preview-skeleton-line {
+    background: linear-gradient(90deg,
+            #e8e5dc 25%,
+            #f1eee6 50%,
+            #e8e5dc 75%);
+
+    background-size: 200% 100%;
+
+    animation:
+        sue-about-preview-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes sue-about-preview-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* =========================================================
+   ERROR STATE
+   ========================================================= */
+
+.sue-about-preview-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+
+    width: 100%;
+    min-height: 280px;
+
+    padding: 2rem;
+
+    text-align: center;
+}
+
+.sue-about-preview-error>svg {
+    width: 36px;
+    height: 36px;
+
+    stroke-width: 1.5;
+
+    color: var(--color-secondary-dark,
+            #526b46);
+}
+
+.sue-about-preview-error>h3 {
+    margin: 0;
+
+    font-family: var(--font-heading,
+            Georgia,
+            serif);
+
+    font-size: 1.125rem;
+
+    color: var(--color-primary-dark,
+            #1d3523);
+}
+
+.sue-about-preview-error>p {
+    max-width: 320px;
+
+    margin: 0;
+
+    font-size: 0.875rem;
+
+    line-height: 1.7;
+
+    color: var(--color-text-secondary,
+            #465044);
+}
+
+/* =========================================================
+   RETRY BUTTON
+   ========================================================= */
+
+.sue-about-preview-retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 10px 18px;
+
+    border: 1px solid var(--color-primary,
+            #3b592d);
+
+    border-radius: var(--radius-button,
+            8px);
+
+    background-color: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background-color 180ms ease;
+}
+
+.sue-about-preview-retry>svg {
+    width: 16px;
+    height: 16px;
+
+    stroke-width: 1.75;
+}
+
+.sue-about-preview-retry:hover {
+    background-color: var(--color-primary-hover,
+            #304b25);
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-about-preview-action:focus-visible,
+.sue-about-preview-retry:focus-visible {
+    outline: 2px solid var(--color-primary,
+            #3b592d);
+
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   CONTAINER RESPONSIVENESS
+   ========================================================= */
+
+.sue-about-preview {
+    container-type: inline-size;
+}
+
+@container (max-width: 650px) {
+
+    .sue-about-preview-container,
+    .sue-about-preview-skeleton {
+        grid-template-columns:
+            minmax(0, 0.8fr) minmax(0, 1.2fr);
+
+        gap: 1.25rem;
+
+        padding: 1.5rem;
+    }
+
+    .sue-about-preview--image-right .sue-about-preview-container {
+        grid-template-columns:
+            minmax(0, 1.2fr) minmax(0, 0.8fr);
+    }
+
+    .sue-about-preview--without-image .sue-about-preview-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .sue-about-preview-heading {
+        font-size: 1.5rem;
+    }
+
+    .sue-about-preview-description>p {
+        font-size: 0.8125rem;
+
+        line-height: 1.75;
+    }
+
+    .sue-about-preview-action {
+        margin-top: 1rem;
+
+        padding-inline: 12px;
+    }
+}
+
+/* =========================================================
+   MOBILE CONTAINER
+   ========================================================= */
+
+@container (max-width: 440px) {
+
+    .sue-about-preview-container,
+    .sue-about-preview-skeleton,
+    .sue-about-preview--image-right .sue-about-preview-container {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 1.5rem;
+
+        padding: 1.75rem 1rem;
+    }
+
+    .sue-about-preview--image-right .sue-about-preview-visual,
+    .sue-about-preview--image-right .sue-about-preview-content {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .sue-about-preview-image-wrapper,
+    .sue-about-preview-skeleton-image {
+        max-width: 240px;
+
+        margin-inline: auto;
+    }
+
+    .sue-about-preview-content {
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .sue-about-preview-heading {
+        font-size: 1.75rem;
+    }
+
+    .sue-about-preview-description {
+        max-width: 380px;
+
+        margin-top: 0.75rem;
+    }
+
+    .sue-about-preview-action {
+        margin-top: 1.25rem;
+    }
+}
+
+/* =========================================================
+   MOBILE VIEWPORT FALLBACK
+   ========================================================= */
+
+@media (max-width: 440px) {
+
+    .sue-about-preview-container,
+    .sue-about-preview-skeleton,
+    .sue-about-preview--image-right .sue-about-preview-container {
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 1.75rem 1rem;
+    }
+
+    .sue-about-preview--image-right .sue-about-preview-visual,
+    .sue-about-preview--image-right .sue-about-preview-content {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .sue-about-preview-content {
+        align-items: center;
+
+        text-align: center;
+    }
+
+    .sue-about-preview-image-wrapper,
+    .sue-about-preview-skeleton-image {
+        max-width: 240px;
+
+        margin-inline: auto;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-about-preview-image,
+    .sue-about-preview-action,
+    .sue-about-preview-action>svg,
+    .sue-about-preview-retry {
+        transition: none;
+    }
+
+    .sue-about-preview-image-wrapper:hover .sue-about-preview-image,
+    .sue-about-preview-action:hover>svg {
+        transform: none;
+    }
+
+    .sue-about-preview-skeleton-image,
+    .sue-about-preview-skeleton-line {
+        animation: none;
+    }
+}
+
+/* =========================================================
+   PRINT STYLES
+   ========================================================= */
+
+@media print {
+    .sue-about-preview {
+        background-color: #ffffff;
+
+        break-inside: avoid;
+    }
+
+    .sue-about-preview-container {
+        padding: 1rem 0;
+    }
+
+    .sue-about-preview-action,
+    .sue-about-preview-retry,
+    .sue-about-preview-skeleton {
+        display: none;
+    }
+}
+
+/* SUE LUXURY HOMEPAGE 40.3A */
+.sue-about-preview {
+    background-color: #EEE7DD;
+    padding-block: clamp(3.5rem, 6vw, 6.5rem);
+}
+
+.sue-about-preview-container {
+    max-width: 1440px;
+}
+
+.sue-about-preview-visual {
+    min-width: 0;
+}
+
+.sue-about-preview-image-wrapper {
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #DCE7EF;
+    box-shadow: 0 18px 48px rgba(41, 46, 53, .10);
+}
+
+.sue-about-preview-image {
+    object-fit: cover;
+    transition: transform 850ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.sue-about-preview-eyebrow {
+    color: #53677B;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.sue-about-preview-heading {
+    color: #292E35;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 4rem);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+
+.sue-about-preview-subtitle {
+    color: #344B60;
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 2vw, 1.7rem);
+}
+
+.sue-about-preview-description {
+    color: #465563;
+    line-height: 1.85;
+}
+
+.sue-about-preview-action {
+    background-color: #344B60;
+    border-color: #344B60;
+    color: #FFFFFF;
+    border-radius: 5px;
+}
+
+.sue-about-preview-action:hover {
+    background-color: #292E35;
+    color: #FFFFFF;
+}
+
+.sue-about-preview-image-fallback {
+    background:
+        linear-gradient(
+            135deg,
+            #FDFBF7,
+            #DCE7EF
+        );
+}
+
+.sue-about-preview-fallback-brand,
+.sue-about-preview-fallback-tagline {
+    color: #344B60;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-about-preview-image-wrapper:hover
+    .sue-about-preview-image {
+        transform: scale(1.035);
+    }
+}
+
+@media (max-width: 767px) {
+    .sue-about-preview {
+        padding-block: 3rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-about-preview-image {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+
+/* SUE EDITORIAL PHOTOGRAPHY 40.3C.1 */
+
+.sue-about-preview-image-fallback {
+    background-color: var(--sue-ice-blue);
+
+    background-image:
+        linear-gradient(
+            145deg,
+            rgba(253, 251, 247, .88),
+            rgba(220, 231, 239, .75)
+        ),
+        url('../../assets/images/editorial/about-story.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+@media print {
+    .sue-about-preview-image-fallback {
+        background-image: none;
+    }
+}
+

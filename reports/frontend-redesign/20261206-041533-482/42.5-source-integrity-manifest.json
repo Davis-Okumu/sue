@@ -1,0 +1,907 @@
+{
+    "project":  "SUE",
+    "step":  "42.5",
+    "committed":  true,
+    "buildPassed":  true,
+    "browserApproved":  false,
+    "createdAt":  "2026-12-06T04:15:55.4777223+03:00",
+    "fileCount":  224,
+    "files":  [
+                  {
+                      "path":  "App.css",
+                      "sha256":  "C34D1E20700ED5F8B49AA63A76A5AD97EF43AE96D29BD68A08797B1B08207ACC"
+                  },
+                  {
+                      "path":  "App.jsx",
+                      "sha256":  "B892B7A429FBB4679F00E5271CD68E3145BE2E24C18AE0342F775619A2695964"
+                  },
+                  {
+                      "path":  "assets\\fonts\\CormorantGaramond.ttf",
+                      "sha256":  "B20B7D9626DD956B2C5E558692AD328B1F19E3275E2782DB4FA07670D83F35E0"
+                  },
+                  {
+                      "path":  "assets\\fonts\\licenses\\CormorantGaramond-OFL.txt",
+                      "sha256":  "60700D351CAC4650C51F3F9DB318D2A420F8B45052DBA2715EB5FEC41F0F6956"
+                  },
+                  {
+                      "path":  "assets\\fonts\\licenses\\Manrope-OFL.txt",
+                      "sha256":  "58172E0C0FAC2CDA8A37B348164BB55E44B0E69051E557E92B1D3F6910141F7B"
+                  },
+                  {
+                      "path":  "assets\\fonts\\Manrope.ttf",
+                      "sha256":  "3AE11C49DB0455A3CC33E37D380F20FDB8C7F8B41DC07625C177E3D87A9D6AE6"
+                  },
+                  {
+                      "path":  "assets\\hero.png",
+                      "sha256":  "881FFBCAAFC212E49ADDAD08846A5B82761355FA20624253AF3477BA33262C5C"
+                  },
+                  {
+                      "path":  "assets\\images\\editorial\\about-story.jpg",
+                      "sha256":  "469F62B714BC38709DEFB65EBC02F5712280F29628254E12A7D3F4F4CE83E6C8"
+                  },
+                  {
+                      "path":  "assets\\images\\editorial\\books-collection.jpg",
+                      "sha256":  "AAE4E2D445C22687D26412B7B9DFED61A99E5815589CECDEBDBB7D8F07583EFA"
+                  },
+                  {
+                      "path":  "assets\\images\\editorial\\contact-interior.jpg",
+                      "sha256":  "78FE8807643979868211D4063F2923EFEB076B1E6B537988B04E80FED0244B74"
+                  },
+                  {
+                      "path":  "assets\\images\\editorial\\home-reading.jpg",
+                      "sha256":  "65A85086701E2224E9A80C8B08C780B048F15146D50ED030ED1C3CC002CE41CD"
+                  },
+                  {
+                      "path":  "assets\\images\\editorial\\journal-editorial.jpg",
+                      "sha256":  "46689C52CB55B1C81C27CDC98F7EFA94D5CFE4382CEF2B5E24CD21AB360C8FEC"
+                  },
+                  {
+                      "path":  "assets\\images\\editorial\\photography-sources.json",
+                      "sha256":  "81F46BA8AA5DA3000BFDDE9BBBC5826A1110F4D264815D95D1ECFFBC6BBE25F3"
+                  },
+                  {
+                      "path":  "assets\\images\\editorial\\wellness-interior.jpg",
+                      "sha256":  "E323577E1ED74F97D7A99D35FB94FDBFDEE74DB95CF86B5399649390F2A663A7"
+                  },
+                  {
+                      "path":  "assets\\react.svg",
+                      "sha256":  "35EF61ED53B323AE94A16A8EC659B3D0AF3880698791133F23B084085AB1C2E5"
+                  },
+                  {
+                      "path":  "assets\\vite.svg",
+                      "sha256":  "5BE21ACD42EB7B896E517F4E0F0F11EB5C5D9E54FBBCEBE9453F033008FCCA6F"
+                  },
+                  {
+                      "path":  "components\\blog\\BlogCard.css",
+                      "sha256":  "4DF8B66A7C68DCEA94159D7889FB6D27E125FE393E70A2A3F61E6713EB64E6E9"
+                  },
+                  {
+                      "path":  "components\\blog\\BlogCard.jsx",
+                      "sha256":  "63F72720BDFA4F83F39D9ECAE5ACC47CBD3A8723D3A0A204D46837701D5394A6"
+                  },
+                  {
+                      "path":  "components\\blog\\BlogFilters.css",
+                      "sha256":  "4A92CC09C467C694F561D11535A2B4A166A554CF78FC3F00B430C55AA5E6895A"
+                  },
+                  {
+                      "path":  "components\\blog\\BlogFilters.jsx",
+                      "sha256":  "9CC2287BCE9F512F6EA1224595B59E112E7490E5C899BC6F7D2489F17789EA70"
+                  },
+                  {
+                      "path":  "components\\blog\\BlogGrid.css",
+                      "sha256":  "52C6FB055D1003CCABE5487BEFC76906D69F5061422D27FFFE4B075EF01121A1"
+                  },
+                  {
+                      "path":  "components\\blog\\BlogGrid.jsx",
+                      "sha256":  "CE2E4AEE8137EE5DCE30892A1458135DC7074A1FB723B839EBD37BA8EFCC34FF"
+                  },
+                  {
+                      "path":  "components\\blog\\EditorialJournal.css",
+                      "sha256":  "CA36E3A3A7EF21AABB14E625CD75C430A35FBD6E3D759464CA5583B79BC4EA60"
+                  },
+                  {
+                      "path":  "components\\books\\BookCard.css",
+                      "sha256":  "28CB835D790319D94F1BCBC7A5047FAB2C63F7634420A4A7D778E1B9B90F8D92"
+                  },
+                  {
+                      "path":  "components\\books\\BookCard.jsx",
+                      "sha256":  "5E1942ECF9ABF36BF7F97F72FA9D3E97634B5A6D3A3944F831ABCA34CBC6E2E9"
+                  },
+                  {
+                      "path":  "components\\books\\BookFilters.css",
+                      "sha256":  "FF9D8AB119FA938B2C1B6CA241B22DD0E704C13E36709AA7823648625E765921"
+                  },
+                  {
+                      "path":  "components\\books\\BookFilters.jsx",
+                      "sha256":  "48D893067AC4A2A2D6E7C8B213AA22CE68695682082D8EB3E801BAB6AC1783B0"
+                  },
+                  {
+                      "path":  "components\\books\\BookGrid.css",
+                      "sha256":  "8B4B49D0A97A85699E9CCB3079F5DA984B7EB9642171C77BB7A3997840261ABA"
+                  },
+                  {
+                      "path":  "components\\books\\BookGrid.jsx",
+                      "sha256":  "8EFA7D9D157CF9F55F55C3007A824B0BE211E9D1AE2B01127212623BC304517F"
+                  },
+                  {
+                      "path":  "components\\books\\CinematicBookMotion.css",
+                      "sha256":  "B29B39B2CB851B33D8547073CC6DC9B20B227D328B1B84C30FBA2A65F69D3297"
+                  },
+                  {
+                      "path":  "components\\books\\CinematicBookMotion.jsx",
+                      "sha256":  "8E3D39A976D917B71B9B240B6B2516C4DCD58831EBB365548FBE4B675CB62D7D"
+                  },
+                  {
+                      "path":  "components\\books\\CinematicBooks.css",
+                      "sha256":  "C397DE134FE26828F864171FAD57CE04E924CA0CB1948B9DBE066CFC9E6F5162"
+                  },
+                  {
+                      "path":  "components\\books\\EditorialBooks.css",
+                      "sha256":  "BC07B74B393D2655EE140A122F4DE70AC5C5719280521D2007F35C0BF1572778"
+                  },
+                  {
+                      "path":  "components\\cart\\CartDrawer.css",
+                      "sha256":  "F2B8D304A06E80E9BD62EE3857A44AE4918F2BA1955735BC5D106D2DC4FE8E6E"
+                  },
+                  {
+                      "path":  "components\\cart\\CartDrawer.jsx",
+                      "sha256":  "CA27C390C1A3855704271470342BA651BD280B4C3475F4B42D4C13320160CB5D"
+                  },
+                  {
+                      "path":  "components\\cart\\CartItem.css",
+                      "sha256":  "DE3C137054518C879C2433242A9E1DE44A0F4F08450E90B2C3B0806F176C12EF"
+                  },
+                  {
+                      "path":  "components\\cart\\CartItem.jsx",
+                      "sha256":  "BE62100F2D97A98BCEBED111C7E0729B7C4415BDC7920C86FE4B9E9AA1A76342"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutCard.css",
+                      "sha256":  "E906B62A3F7A5408E4E26EB1196AFB2A65548BCC185904F50997F50A0F95B350"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutCard.jsx",
+                      "sha256":  "D8D53295992533023D019C805E1F5859A2C18A94C2C1F8D0FDC9D3DE8DD7D33A"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutDelivery.css",
+                      "sha256":  "F26E179CDF1395C61814BE358834C42CA0F8142F4E248293EB70AA9164FEB32C"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutDelivery.jsx",
+                      "sha256":  "098645ECF17B09D3CCC13D1C432C5C896157640A0F4FA5D2FEE65ECFAD6CE34D"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutInformation.css",
+                      "sha256":  "6405105A738B62ABBE096F9945E385FEB8E22DAC95789CAD07580467DDE2EDE6"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutInformation.jsx",
+                      "sha256":  "0A116E295F9A4DB3EFD6B4255A380209078415060D3EA20D7F59AF784A9C5EFC"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutMpesa.css",
+                      "sha256":  "905C256722BF7AB7A691D23D5E8ED43D95BAEC0DA3A0F4187F9F9161B670307C"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutMpesa.jsx",
+                      "sha256":  "59997699580C860B52ED18677F211C3B849CFF07D997B8E8804E8652A65817AF"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutPayment.css",
+                      "sha256":  "9B8F736442304ED2F89216D428DC39AA0AC012A2B0E070EC795B20BAE2E6376D"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutPayment.jsx",
+                      "sha256":  "C0E23A153B58CDAA7CA33A678925DAB16BC1DE21FC2075B673B5AC803FAA83C0"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutPaymentStatus.css",
+                      "sha256":  "7A791C88557FD0E26C40EC5FA34CA6C822DFF61C76B9F2FE858885930F92E06E"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutPaymentStatus.jsx",
+                      "sha256":  "68C123216C3A4DB1A86390581FDFEE23DAF7E669CF76396B7B1B767E76DF907B"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutReview.css",
+                      "sha256":  "88467664EEB4C674D00F4D3DFC44A0B4DD982DD4F22CB086983B2974A43992FD"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutReview.jsx",
+                      "sha256":  "AF60A97ABA05E8DDE2EF33DC7F37722219D973E51414E49A8F0E1B606D4F71A0"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutSummary.css",
+                      "sha256":  "4E68602F86F0A8B713A827A83262267C238DD6A4CF7D5E53B983F282ED66E80D"
+                  },
+                  {
+                      "path":  "components\\checkout\\CheckoutSummary.jsx",
+                      "sha256":  "670483E88F64FC7E3EBE84F454BDAE5D7CC7314BA3F52051942DF9A960CF322C"
+                  },
+                  {
+                      "path":  "components\\checkout\\EditorialCommerce.css",
+                      "sha256":  "F3F463FFB3E29C51873864D70EC0D26595BF02972E2E46BC4D467E822A512163"
+                  },
+                  {
+                      "path":  "components\\checkout\\SandboxOrderPayment.css",
+                      "sha256":  "A64DFB887DB2DE06D744C18482C54D8ADDEE6BA4081A008394F80B61D150E458"
+                  },
+                  {
+                      "path":  "components\\checkout\\SandboxOrderPayment.jsx",
+                      "sha256":  "8094915B0DCCA7CFA152A314D47FD66C6AB2F95607782F1D8679F642E8060505"
+                  },
+                  {
+                      "path":  "components\\common\\Button.css",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\Button.jsx",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\EmptyState.css",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\EmptyState.jsx",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\LoadingSpinner.css",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\LoadingSpinner.jsx",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\Logo.css",
+                      "sha256":  "3028BD2B2DA511823ACED977F6AF2AAAA39D90AE5B597A7C81B3230031BD88DB"
+                  },
+                  {
+                      "path":  "components\\common\\Logo.jsx",
+                      "sha256":  "E1F2264CAC8DFD891097A787E19A8FDB2AEE5F25080702C05B6A30BD3900F237"
+                  },
+                  {
+                      "path":  "components\\common\\ScrollToTop.jsx",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\SearchOverlay.css",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\SearchOverlay.jsx",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\SectionHeading.css",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\common\\SectionHeading.jsx",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "components\\home\\AboutPreview.css",
+                      "sha256":  "D1EEE27779195D96D8FE68F8A091D7024C1278013BED38D11CDF0A429474D504"
+                  },
+                  {
+                      "path":  "components\\home\\AboutPreview.jsx",
+                      "sha256":  "002E0BD20E04BC6553B50CD0298A25DA2B12257420430381169E24AB71586626"
+                  },
+                  {
+                      "path":  "components\\home\\BenefitsSection.css",
+                      "sha256":  "7520E55811C14E20E12C9E878C281358C3E86FF584288EF530C9563E412034E1"
+                  },
+                  {
+                      "path":  "components\\home\\BenefitsSection.jsx",
+                      "sha256":  "8065C80B590CBDAFCF8FA0DD19C63B1DA55DFCDBD8CA2EF3494A6F0E5D646F18"
+                  },
+                  {
+                      "path":  "components\\home\\CinematicHero.css",
+                      "sha256":  "5E832123B5BF29DF49CD892DDA1A50CDE91B90CBE3B748848B2D8FBACCC9CACA"
+                  },
+                  {
+                      "path":  "components\\home\\CinematicHome.css",
+                      "sha256":  "F82C43177E6345843A7C9DA58FB950E9B409E9F7D31AFADC4230C355466053A7"
+                  },
+                  {
+                      "path":  "components\\home\\CinematicHome.jsx",
+                      "sha256":  "2FC83DD9CFA8F8C2FDB66E2F4944BFB44807960141FF2A52F91DEE4E70616546"
+                  },
+                  {
+                      "path":  "components\\home\\EditorialHome.css",
+                      "sha256":  "AA23694FC658E732BD8F794FF17D5A92F0A32A34DE0BF9A4367B7643450862D7"
+                  },
+                  {
+                      "path":  "components\\home\\EditorialHome.jsx",
+                      "sha256":  "548F3A9F6D1274E24D9BB97E73720CD8C4BB2CB981A161275F39667FAC219FDF"
+                  },
+                  {
+                      "path":  "components\\home\\FeaturedBooks.css",
+                      "sha256":  "C138DD5BE53EF2DA1087A07F3186E5B7E58D7534FEC56E21C3F4996E58F16893"
+                  },
+                  {
+                      "path":  "components\\home\\FeaturedBooks.jsx",
+                      "sha256":  "79321A662355554B6072406A257BFFFE955152C73B3D285C1DA04877D0B1E4C7"
+                  },
+                  {
+                      "path":  "components\\home\\HeroSection.css",
+                      "sha256":  "6A50ACA0FBC34E788A3346A0C06FE2B0B8873A2F7963F95FA6F4A25E4405B897"
+                  },
+                  {
+                      "path":  "components\\home\\HeroSection.jsx",
+                      "sha256":  "D968E6EB09264F55603F137A2E8D6521DF36BAFEF66833A5FBDDF6C7FB1E1B15"
+                  },
+                  {
+                      "path":  "components\\home\\HeroV2.css",
+                      "sha256":  "A9B30DCA5CCAE58A66BB740789BD8DBE97204B3BE5C84BE6CCCB75D0657336CF"
+                  },
+                  {
+                      "path":  "components\\home\\LatestBlog.css",
+                      "sha256":  "777B3284FE475E8D3C874FDB8BC20A86CD9F6DC35AA3E38A0C16245B4E62E78C"
+                  },
+                  {
+                      "path":  "components\\home\\LatestBlog.jsx",
+                      "sha256":  "D2A316EBBCCD2D0FFD04B2E7BF20FA743B0C617599C1C706B580BB66D23116A3"
+                  },
+                  {
+                      "path":  "components\\home\\Newsletter.css",
+                      "sha256":  "16DCEFFAB49E88A5D5DB6C75A0DFA82EB22D8649DA4D1904CEE65A2F35021C95"
+                  },
+                  {
+                      "path":  "components\\home\\Newsletter.jsx",
+                      "sha256":  "84A18670E9A9F78FE78BA62FB97CD30975D021677531D215BAC4FE4338691074"
+                  },
+                  {
+                      "path":  "components\\home\\WellnessPrograms.css",
+                      "sha256":  "872F408A99F23DF2B805F80EEB9C3F64AB678C91818808704D7CA4350C701818"
+                  },
+                  {
+                      "path":  "components\\home\\WellnessPrograms.jsx",
+                      "sha256":  "F6F657C0BD66A949CC8601787CF340942F8AE11761EC663495A3C4AF308CC5F0"
+                  },
+                  {
+                      "path":  "components\\layout\\CinematicLayout.css",
+                      "sha256":  "53079969699E16793FDF05831F29E07662CFFF9D90B8A395798F36054490FA36"
+                  },
+                  {
+                      "path":  "components\\layout\\CinematicMotion.css",
+                      "sha256":  "28C2FCE5180139C5311C6A410CDBA0A7BDE9254684E5E81EC8A00567E5D6D94A"
+                  },
+                  {
+                      "path":  "components\\layout\\CinematicMotion.jsx",
+                      "sha256":  "D7D9EADE524E2FA4831B995098BBC35BEE9E5AFDFD76A0ABA210F9C1AA229336"
+                  },
+                  {
+                      "path":  "components\\layout\\EditorialLayout.css",
+                      "sha256":  "B281469C8F808011FA8F815DCCE12D0876AF9576D08D35EB0C4DFEA5E16356E8"
+                  },
+                  {
+                      "path":  "components\\layout\\EditorialMotion.css",
+                      "sha256":  "7CCE0D036344DADD6CA3506B2F3B2EB9AB011E70EDE412CE57381F10268738F8"
+                  },
+                  {
+                      "path":  "components\\layout\\EditorialMotion.jsx",
+                      "sha256":  "BED30566EB820616A02B7C0CAE241299DE4E5A8B851EDAFC79BE509B42B0DA0C"
+                  },
+                  {
+                      "path":  "components\\layout\\Footer.css",
+                      "sha256":  "45CB0B06763FC1FA4DD603F5D4AC755D3C458AD4875586C28BB7AB486900C49A"
+                  },
+                  {
+                      "path":  "components\\layout\\Footer.jsx",
+                      "sha256":  "70E451173FCBCA0A7208048D56DCBE52B30F265AE68AAE7857484A349665FC96"
+                  },
+                  {
+                      "path":  "components\\layout\\Header.css",
+                      "sha256":  "1274861D6C4CBDC076BC318EB29D43F17AB6CD84CBDB7DF9AD7EBB9CAA4E892E"
+                  },
+                  {
+                      "path":  "components\\layout\\Header.jsx",
+                      "sha256":  "E6092D3D0B6371FAD486DB3C1E0D6D64680B89D587FD553D3A3D89A8C710A6AD"
+                  },
+                  {
+                      "path":  "components\\layout\\MainLayout.css",
+                      "sha256":  "875A79DF9A9AACA88DD31227CE6EC2C64A9EC48008951A1B269DC2F30B43AD4C"
+                  },
+                  {
+                      "path":  "components\\layout\\MainLayout.jsx",
+                      "sha256":  "D75821D31EC8FFEA58CF85032DFCC66F7C6B887D0AE4D7CFC571EDA89FE73794"
+                  },
+                  {
+                      "path":  "components\\orders\\OrderTracking.css",
+                      "sha256":  "2865636CDE3078055355D540F0C3B94BBA2BA69D3856837CFCE833E08B1B9D36"
+                  },
+                  {
+                      "path":  "components\\orders\\OrderTracking.jsx",
+                      "sha256":  "4111F8E342DB2713213083E150606361D86ECCE04238C32DCB70BEEC2C625A61"
+                  },
+                  {
+                      "path":  "components\\orders\\RecentOrders.css",
+                      "sha256":  "4229061EC2FD5A7514A11983686A2408552849C95B3582C4C74842AE0DF7F8F0"
+                  },
+                  {
+                      "path":  "components\\orders\\RecentOrders.jsx",
+                      "sha256":  "59DF76580BAC5CF32F62CA66EC753CDAC2CD19A9EE3E9C0E1F530231C0739AA7"
+                  },
+                  {
+                      "path":  "components\\programs\\CinematicWellness.css",
+                      "sha256":  "7E9C4530D389100FCDA62096B2DDBC4AFCE47539FE9099517ACFEFB33F161865"
+                  },
+                  {
+                      "path":  "components\\programs\\CinematicWellness.jsx",
+                      "sha256":  "B8EE0982A7ACF5CB2B314C031F08D7B797B76427A7D4658FFEFCEE3B59A134A0"
+                  },
+                  {
+                      "path":  "components\\programs\\EditorialPrograms.css",
+                      "sha256":  "D23FD55DD8B4D65860F0DE7B203908347D761828165E6022B231C8B4FB78CC37"
+                  },
+                  {
+                      "path":  "components\\programs\\ProgramCard.css",
+                      "sha256":  "BAFBA87EE4209F60B0D92DA51DBFAE7106AF685BE47910B8FE25228022BDAC7E"
+                  },
+                  {
+                      "path":  "components\\programs\\ProgramCard.jsx",
+                      "sha256":  "7EE6F1BD05EE332853266CBA0642E2188F0D9BEB3ED3B436B9610F239EC8F5D0"
+                  },
+                  {
+                      "path":  "components\\programs\\ProgramFilters.css",
+                      "sha256":  "E0DB93AE3ADF4E71F0C38DC6284D537E2D4C0D86D06E2532D15837CB35CEB26F"
+                  },
+                  {
+                      "path":  "components\\programs\\ProgramFilters.jsx",
+                      "sha256":  "CF5A2E2B067C86EB491F78AF27D3560BD86CFC120D0D1DE1A8A14244983A5066"
+                  },
+                  {
+                      "path":  "components\\programs\\ProgramGrid.css",
+                      "sha256":  "54DD67653B39B6C29F0F0B7F3B92E78D766EA21A27AB56C286750ED796DD367D"
+                  },
+                  {
+                      "path":  "components\\programs\\ProgramGrid.jsx",
+                      "sha256":  "C6D464729BC80D2423FEE0FEA26929D1C400067614DDCC278307E95E4C748F3C"
+                  },
+                  {
+                      "path":  "config\\env.js",
+                      "sha256":  "2F3993527500AD52710E4030CED3993C6751ADD6EE30EB1974C00B41684BA224"
+                  },
+                  {
+                      "path":  "context\\AuthContext.jsx",
+                      "sha256":  "97B39C86A4C5BC0CA1F550C1A0584F8E3587A67033A549B90FE10A630305B346"
+                  },
+                  {
+                      "path":  "context\\CartContext.jsx",
+                      "sha256":  "34A49F9B5074BD78968EC91E3557859FC68CD9962BFF6E71410876334A3593CB"
+                  },
+                  {
+                      "path":  "context\\WebsiteSettingsContext.js",
+                      "sha256":  "18471C919AC1E7F3787A09188E81BFCF24DD8E809199769C9BF4227FD407D78F"
+                  },
+                  {
+                      "path":  "context\\WebsiteSettingsProvider.jsx",
+                      "sha256":  "D35193B506EDC9BAD5EA0FED926799C69A7E26A4B24E8CA7C334F5F0A4FE131E"
+                  },
+                  {
+                      "path":  "data\\articles.js",
+                      "sha256":  "B3E236C545BC443C3353D705E4396CF7B8643708FD8788F158013CF314BBF6D1"
+                  },
+                  {
+                      "path":  "data\\books.js",
+                      "sha256":  "A49F1C07E2A4DF7785CD2F6F8A5D81D71C9D61901329F2E85A39FEB3F4D60DB8"
+                  },
+                  {
+                      "path":  "data\\content.js",
+                      "sha256":  "E0D1CC42C83ED90D9D68775F58DEC1BABC7F6FF92B31F5A55307047B04B3082C"
+                  },
+                  {
+                      "path":  "data\\informationalContent.js",
+                      "sha256":  "2EA3D209B9B69B5EA6743F2A74B07101B4103CD445DAF41C435EA2EC2898F864"
+                  },
+                  {
+                      "path":  "data\\navigation.js",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "data\\programs.js",
+                      "sha256":  "ED0C5AC8F88B2FB6779DB4E34B3A7453CE2A3842A68968ECE91BD0CB354C00ED"
+                  },
+                  {
+                      "path":  "hooks\\useAuth.js",
+                      "sha256":  "51B5D0CAE722EF0BB54386F687C94DD5EB88E5A647D55FA088F5509D1077DFD5"
+                  },
+                  {
+                      "path":  "hooks\\useCart.js",
+                      "sha256":  "5C55F0E0BF94616400592691D796711271FC5F81E65CF94D5936B89CB7CE17C0"
+                  },
+                  {
+                      "path":  "hooks\\useCartSynchronization.js",
+                      "sha256":  "835137A21A307C9AF5EBDEEE06F8FA27E9140E7615CCC74E84841CE433D9D1DB"
+                  },
+                  {
+                      "path":  "hooks\\useCheckoutQuote.js",
+                      "sha256":  "680EBA66924E376214A28735EA941FC151DA4328E56AD1AF11C70E742A4234A3"
+                  },
+                  {
+                      "path":  "hooks\\useDebounce.js",
+                      "sha256":  "2B18C3D5C9DB60DC33700D1D51BF5C80A6B4137C156A047AA6AA869B20C8997A"
+                  },
+                  {
+                      "path":  "hooks\\useDeliveryMethods.js",
+                      "sha256":  "C5F760DF4B72C1254758569B87D9AD9DA8B2265C5ABBC499CD26ECDCAFCCE4CC"
+                  },
+                  {
+                      "path":  "hooks\\useHomePage.js",
+                      "sha256":  "EA09C136760DB638F862C0E2F1979CD1F6B95439249A961B94C10FE9784D27E6"
+                  },
+                  {
+                      "path":  "hooks\\useOrders.js",
+                      "sha256":  "BED89C58DDBD227680C4C8C5C3E33E97BF77D9948B2C7663AD4CD3D08445F5F2"
+                  },
+                  {
+                      "path":  "hooks\\usePageContent.js",
+                      "sha256":  "E52CFAE1D84DB5EB338C7FF948975366638ECE71267040045B63EA09BDB01CEC"
+                  },
+                  {
+                      "path":  "hooks\\usePaymentStatus.js",
+                      "sha256":  "E0C7A831BCFD7E25107F1B9D195C7448817AD7EE24C6B4D706D6E79A0B856E68"
+                  },
+                  {
+                      "path":  "hooks\\useSupport.js",
+                      "sha256":  "A544302B23424993CA99215F6D95ABFD651F07347D6AEB8BE93A2FFE66FF4D4A"
+                  },
+                  {
+                      "path":  "hooks\\useWebsiteSettings.js",
+                      "sha256":  "E9467C35390F4F01E50CA57E2C3E4B6E40F23311D8BA65C61447072B43D3C0FA"
+                  },
+                  {
+                      "path":  "index.css",
+                      "sha256":  "7478FA2209197BC823602E8CC8D1F7E24D426BA6C305CBE874487272C0C4BC09"
+                  },
+                  {
+                      "path":  "main.jsx",
+                      "sha256":  "B6BFD1F297BDB39DC762E33291751605961716457C25E97371623B497C1546D0"
+                  },
+                  {
+                      "path":  "pages\\about\\AboutPage.css",
+                      "sha256":  "347A050B3BA2B6C83F4ABBB7124EFA8FE1479433C4FA7B9FD424F3E6C34C5824"
+                  },
+                  {
+                      "path":  "pages\\about\\AboutPage.jsx",
+                      "sha256":  "6CC3053FB4DC63F4619955C7F09CC6AEE6D97077C415DA60F029976885C24554"
+                  },
+                  {
+                      "path":  "pages\\account\\AccountPage.css",
+                      "sha256":  "25204DB7A0D937A54628690ADCEB2F6AF3952EDF36D654360B5FD411E408216A"
+                  },
+                  {
+                      "path":  "pages\\account\\AccountPage.jsx",
+                      "sha256":  "AFF72F9CF837659E740F5208BBB4AFB5A15F42C5D3E37D7D96399624233B7B05"
+                  },
+                  {
+                      "path":  "pages\\account\\EditorialCustomer.css",
+                      "sha256":  "34A34B8A2EF5DB805D5E89E50B8CD230264A47FFFD2CD99088FF2B5C29011758"
+                  },
+                  {
+                      "path":  "pages\\account\\MyProgramsPage.css",
+                      "sha256":  "76CDF1DDAD79741513E8D34F0F8668902C74A45352675D100E0ABB9499922CBD"
+                  },
+                  {
+                      "path":  "pages\\account\\MyProgramsPage.jsx",
+                      "sha256":  "EBDD2F0E3673F129F47463556C4632711B6639449DDC1D04EFA8BC0508CFB3C0"
+                  },
+                  {
+                      "path":  "pages\\account\\OrderDetailsPage.css",
+                      "sha256":  "F7B1E6AD5F22F694FCA4009B2ED719429FA0BFE4FB5BDBECFB3D5380C4DC30D9"
+                  },
+                  {
+                      "path":  "pages\\account\\OrderDetailsPage.jsx",
+                      "sha256":  "A5E5C81D5831E9AD6FCF0BAC10008FF7C7791C705FE7180FBE8EFD38199BA6CF"
+                  },
+                  {
+                      "path":  "pages\\account\\OrdersPage.css",
+                      "sha256":  "C82FF9DE9E751712522A78B429894EED4BF720B4109251AE0888382357C28B79"
+                  },
+                  {
+                      "path":  "pages\\account\\OrdersPage.jsx",
+                      "sha256":  "DEF9ACE82841FF59D23A43F87EC1A9E56D60C67B47E96A0B38CE19FB8082B903"
+                  },
+                  {
+                      "path":  "pages\\auth\\ForgotPasswordPage.css",
+                      "sha256":  "A8188B61ABE1FB9020D622BD6A7D77A50F931F9151CC00BC5360D25346CD877F"
+                  },
+                  {
+                      "path":  "pages\\auth\\ForgotPasswordPage.jsx",
+                      "sha256":  "A865224165532815E1380925016B54E6032008D38617A341BAA6671DD32B9180"
+                  },
+                  {
+                      "path":  "pages\\auth\\LoginPage.css",
+                      "sha256":  "B9B0BEE7737030625F0838577F9870546355D3FB443ABF702DFDAB6750D4DEA1"
+                  },
+                  {
+                      "path":  "pages\\auth\\LoginPage.jsx",
+                      "sha256":  "091B6D9C5EF7085F74D26DB6539ED76EB66B68A9F058B3FAACB80DDC1B72DB24"
+                  },
+                  {
+                      "path":  "pages\\auth\\RegisterPage.css",
+                      "sha256":  "301E74A22652BB6A719B86B429F4424D7788C31454309D106C2A84EE7B3E6AAA"
+                  },
+                  {
+                      "path":  "pages\\auth\\RegisterPage.jsx",
+                      "sha256":  "D273A93C471526017883606B04455F0EB5AB9CE054D4759D6FB92E0F9CEA5AE7"
+                  },
+                  {
+                      "path":  "pages\\auth\\ResetPasswordPage.css",
+                      "sha256":  "0F1F88607B1EF308B173C233661F18E6A81C91F86FED392D298F2A79B27D0435"
+                  },
+                  {
+                      "path":  "pages\\auth\\ResetPasswordPage.jsx",
+                      "sha256":  "CC4BF68B1CDFABE992654D1D4773B4098F064F2013B4B559B3DC223A0CAB6E70"
+                  },
+                  {
+                      "path":  "pages\\blog\\ArticlePage.css",
+                      "sha256":  "B8338E6872F88DFDE83D770B2F950EAC93D6B78262A18591EF1121BFFDF71C97"
+                  },
+                  {
+                      "path":  "pages\\blog\\ArticlePage.jsx",
+                      "sha256":  "0EDC7202FDD376A6A378204C2163B21E97E724BC8CFD16CB046924F284F5E4BA"
+                  },
+                  {
+                      "path":  "pages\\blog\\BlogPage.css",
+                      "sha256":  "42F6D2C117ABE5BE7F46C15D76DBEDD948EEDB837DD3E59400FF5A56BCC5BB7E"
+                  },
+                  {
+                      "path":  "pages\\blog\\BlogPage.jsx",
+                      "sha256":  "110D6D7D854466FE78361BA927492BB8F2AC0B9A33297288343CC48C486C118C"
+                  },
+                  {
+                      "path":  "pages\\books\\BookDetailsPage.css",
+                      "sha256":  "FAF948B2FF3A51D33152BCDB80BC6744CBC3E0735705324B6ADDC42748ACDC44"
+                  },
+                  {
+                      "path":  "pages\\books\\BookDetailsPage.jsx",
+                      "sha256":  "B94D8422CE626182CF22DD2DDDE51E71A634E5A4B00470BD119A30862ADC78CD"
+                  },
+                  {
+                      "path":  "pages\\books\\BooksPage.css",
+                      "sha256":  "859602D8B79DB352FF34D1556470EEE9DD8F0C43164B89DC4C71345BCB569394"
+                  },
+                  {
+                      "path":  "pages\\books\\BooksPage.jsx",
+                      "sha256":  "3BC5B82C1A39C659AF3A8D29521DCD0860CC66453C7A9CFE4389A72AC62FC160"
+                  },
+                  {
+                      "path":  "pages\\cart\\CartPage.css",
+                      "sha256":  "35000D062609F632916538E868A71255C844E8A8AD7A1A96F9F15E5CF84C547F"
+                  },
+                  {
+                      "path":  "pages\\cart\\CartPage.jsx",
+                      "sha256":  "DECFE1AF9F687306C82D2E70E7A245E76861580B3DF87206368E3203397ECD80"
+                  },
+                  {
+                      "path":  "pages\\checkout\\CheckoutPage.css",
+                      "sha256":  "AFC7269A366CC0860DED48A1475478F7F298273825D9A7017C5410752C6126FB"
+                  },
+                  {
+                      "path":  "pages\\checkout\\CheckoutPage.jsx",
+                      "sha256":  "07E44817EA07CAD52EDFCC6957CB98FD61E1687CD34971606A0DA41F3D054FC7"
+                  },
+                  {
+                      "path":  "pages\\checkout\\OrderSuccessPage.css",
+                      "sha256":  "74630621A9CA696F96922D6D78B1ABF30BBA01D5FCC8F653D06AF2189E841751"
+                  },
+                  {
+                      "path":  "pages\\checkout\\OrderSuccessPage.jsx",
+                      "sha256":  "23AE1EEA89B76FFF7DAFA3D79507597F1BE2C174972CA9843A9AA8BF221C72D4"
+                  },
+                  {
+                      "path":  "pages\\contact\\ContactPage.css",
+                      "sha256":  "243D5F6CF7C5FE6EBC4C1CDC534258A5BA20DCA2CA314EFE98944FB44B813A0E"
+                  },
+                  {
+                      "path":  "pages\\contact\\ContactPage.jsx",
+                      "sha256":  "4B5D0C50099072098B6A14BF4EA38C054E3734623E4A7D94F644C5FA373DD7EF"
+                  },
+                  {
+                      "path":  "pages\\errors\\NotFoundPage.css",
+                      "sha256":  "E6AF70EDD5826D4C15524D84C5394809AA4D393C587D0496A475CFB2655D7EFA"
+                  },
+                  {
+                      "path":  "pages\\errors\\NotFoundPage.jsx",
+                      "sha256":  "C665412EFE05B64F94CCAF3CAC11BB90E9C10BD7F6A6BAE62783EE8F00187DE9"
+                  },
+                  {
+                      "path":  "pages\\home\\HomePage.css",
+                      "sha256":  "2099FBCA765ACEAD593F14751C189E95151E68D04161D8A461744FE07D7C2B17"
+                  },
+                  {
+                      "path":  "pages\\home\\HomePage.jsx",
+                      "sha256":  "B160562AC0CE5054321ECFE9CB4815A972AE6B06D2C582237BCBCCE99F1D0462"
+                  },
+                  {
+                      "path":  "pages\\information\\DeliveryReturnsPage.css",
+                      "sha256":  "1DD0B137AF14A8E97A7664C3728423C507DF3D85DEDBCEB05E305C160E5B815B"
+                  },
+                  {
+                      "path":  "pages\\information\\DeliveryReturnsPage.jsx",
+                      "sha256":  "F50C1494ADF9E3E6D2AF308477D9857E410727576875C3B257EDE08B573B2410"
+                  },
+                  {
+                      "path":  "pages\\information\\EditorialFinish.css",
+                      "sha256":  "C20C91990E4D8F08B54F9F83A4A3CFBF4570A10EF9CFBBFA0A086C95D4130BCE"
+                  },
+                  {
+                      "path":  "pages\\information\\EditorialInformation.css",
+                      "sha256":  "0179082FBA1B1F83E655C8B0D9D7378AD91264A9D58D584053F7CEB1FA947E66"
+                  },
+                  {
+                      "path":  "pages\\information\\FAQPage.css",
+                      "sha256":  "008092BAA023D722DB4CE5C99C573D509151B2578A00CFC1E24B31B4948C0C49"
+                  },
+                  {
+                      "path":  "pages\\information\\FAQPage.jsx",
+                      "sha256":  "CDEC4A0A781A20FB1244AB5829DEEE7D4A2F66A1BD36B5B919BD2F8F954B6963"
+                  },
+                  {
+                      "path":  "pages\\information\\PrivacyPolicyPage.css",
+                      "sha256":  "06C626C253062C039D01082490D62F944A4903BDE5F03FFBD2897CF39E42AF6D"
+                  },
+                  {
+                      "path":  "pages\\information\\PrivacyPolicyPage.jsx",
+                      "sha256":  "8CE031138102972A91545E79529C1DF6F1FDE2CDE771AE9CE02D81ECBDABF6CF"
+                  },
+                  {
+                      "path":  "pages\\information\\TermsPage.css",
+                      "sha256":  "F74EEBEEC6344274AD85DCD9278FB24B1FDC319949496E75F18E83DFB0576084"
+                  },
+                  {
+                      "path":  "pages\\information\\TermsPage.jsx",
+                      "sha256":  "B7EFAA8BA2FCDD5A26BA7E6CEFB44FB09DBE1840281126FDD2792478282C7096"
+                  },
+                  {
+                      "path":  "pages\\newsletter\\NewsletterActionPage.css",
+                      "sha256":  "1AA257A260B199B08E09AF08EA41D4B0650FB5A01EDC294C37065FE342EC0E23"
+                  },
+                  {
+                      "path":  "pages\\newsletter\\NewsletterActionPage.jsx",
+                      "sha256":  "5E70426DCFD6239F314603EF71B1B05BDEF2E5FDF7DBCE1ADD5676AD163CCE34"
+                  },
+                  {
+                      "path":  "pages\\newsletter\\NewsletterConfirmPage.jsx",
+                      "sha256":  "47E615B89A829785052AB61DF6DA8AA0639C3EDB8F5357718AC67BFB9A9C22A2"
+                  },
+                  {
+                      "path":  "pages\\newsletter\\NewsletterUnsubscribePage.jsx",
+                      "sha256":  "116A2DD9368296882441F45D36E63993597AC6C5D8723673EC51CCB31BE43962"
+                  },
+                  {
+                      "path":  "pages\\programs\\ProgramDetailsPage.css",
+                      "sha256":  "2D50C9D15B29CB8E502755FF9F219A08DEAA3501A1B8E501B307D07E96E9B83C"
+                  },
+                  {
+                      "path":  "pages\\programs\\ProgramDetailsPage.jsx",
+                      "sha256":  "28043B491D12E714FDC0BC115462F295D3C4D7530E197C35F240F0B4AC441BC8"
+                  },
+                  {
+                      "path":  "pages\\programs\\ProgramRegistrationPage.css",
+                      "sha256":  "1B25D5EC0BD7F25D48C50218A51919EA1A0741A85399C1C1159CFDF01DB5B662"
+                  },
+                  {
+                      "path":  "pages\\programs\\ProgramRegistrationPage.jsx",
+                      "sha256":  "46F27A235929FF4B3FE1C3C427034AD7BCE3ABF6FEA58EAECF70BF840624C03B"
+                  },
+                  {
+                      "path":  "pages\\programs\\ProgramsPage.css",
+                      "sha256":  "1F1BF17817378163D87A2B4846B71B31DF80D3C6C8F0E94AAC9F9BD5D8EFBC90"
+                  },
+                  {
+                      "path":  "pages\\programs\\ProgramsPage.jsx",
+                      "sha256":  "EF9F833A232D545B640FBFFD19B4B3111398F9324676B7146645B3A760B1E155"
+                  },
+                  {
+                      "path":  "pages\\support\\SupportPage.css",
+                      "sha256":  "6B6622FBC13BA8992DAEFB1422878192F9ACC304EEBF397CB53F1262A1B72581"
+                  },
+                  {
+                      "path":  "pages\\support\\SupportPage.jsx",
+                      "sha256":  "2AE53DCAF0FC4C889356E25DFB7E9CDA16BC7E606822A93FD7B71453D452B59B"
+                  },
+                  {
+                      "path":  "routes\\AppRoutes.jsx",
+                      "sha256":  "157CCD46312F0EAA5502025D82CCBEB68834C85FC042AA17EA43DBAC7E5CE975"
+                  },
+                  {
+                      "path":  "routes\\ProtectedRoute.jsx",
+                      "sha256":  "62A27C9C4940AB090F3A23F4C020BDD31D1A9C6BB9D50D951BA96BB89377A1F8"
+                  },
+                  {
+                      "path":  "services\\api.js",
+                      "sha256":  "11BA84A22CC49CFE614F4431CF7F07C8B57126C0780EB1CFBD9763918560BBBF"
+                  },
+                  {
+                      "path":  "services\\auth.service.js",
+                      "sha256":  "361F909E3466F4ADE55E00A2901FEB6D5ADE599695EEA6FA21FB98A73F08E1AC"
+                  },
+                  {
+                      "path":  "services\\blog.service.js",
+                      "sha256":  "8967B44005466C33E05B3FA3835C0F76792704992A33EFF0191F975F6FB350BB"
+                  },
+                  {
+                      "path":  "services\\books.service.js",
+                      "sha256":  "FD4B3944AB910A9F77F632BC4E08070712FD326884E6EFD22AFEFA126EAF4D5F"
+                  },
+                  {
+                      "path":  "services\\cart.service.js",
+                      "sha256":  "7804C8B721296282A7AC89678EF20FED7693858D18F53D45C48AC278111E82CD"
+                  },
+                  {
+                      "path":  "services\\contact.service.js",
+                      "sha256":  "6840FFBBD7DF4C48FFCFA9F06DE2C79DD3277D0580C9792BD27AD5F50EE899D1"
+                  },
+                  {
+                      "path":  "services\\content.service.js",
+                      "sha256":  "65066788A40C0D8DFB880493E344C1B3065329669E57D83A990F22F230AB9443"
+                  },
+                  {
+                      "path":  "services\\csrf.service.js",
+                      "sha256":  "83B60980C93BB1688DE5C1A96A499B6AFDA1FBB50797E80D396C65AC3B55ACC9"
+                  },
+                  {
+                      "path":  "services\\home.service.js",
+                      "sha256":  "47752DC916D2CAD14E0C0D1675B0310945A99490CD1F499B7E7D6F430F510F79"
+                  },
+                  {
+                      "path":  "services\\newsletter.service.js",
+                      "sha256":  "D65F740EC4C63F99B5CD2249A2E7C86A0CDEDE6900C90EB2C2EE508EB5388115"
+                  },
+                  {
+                      "path":  "services\\orders.service.js",
+                      "sha256":  "8F9D705892C05AC0065A47E2D7C2C114B8651A0A79FB7B64594AB75156B940CC"
+                  },
+                  {
+                      "path":  "services\\payments.service.js",
+                      "sha256":  "F67EAD05AD60D7A388D405213DC0D4E9B6F4024B62079AE4DA4FB52F651E6891"
+                  },
+                  {
+                      "path":  "services\\programs.service.js",
+                      "sha256":  "0707557D46D7552A7152519FEDCC7C200C2537C015608C0D480D00AE12A522A3"
+                  },
+                  {
+                      "path":  "services\\settings.service.js",
+                      "sha256":  "241A44A3B5D70A56608C272FD4DFBE92D76F1D5ACF7536835033C59D6648EDAC"
+                  },
+                  {
+                      "path":  "services\\support.service.js",
+                      "sha256":  "DCDD60C053C0141CF65475014E349240BC4EA12E26F0C66910BCB22F0B3DF4A0"
+                  },
+                  {
+                      "path":  "styles\\reset.css",
+                      "sha256":  "BBF6336F7CE815B839D94FA78266E20EA72DD796491A9E0D040BBDEA8834256A"
+                  },
+                  {
+                      "path":  "styles\\typography.css",
+                      "sha256":  "A11B74BD1CF79A4139ECF531111B85C58EBAE67658671F4386060EC72A890551"
+                  },
+                  {
+                      "path":  "styles\\utilities.css",
+                      "sha256":  "51CE03654D069A36A747394EEC47483994361BBB5D201627C5AF382B4BE29A1F"
+                  },
+                  {
+                      "path":  "styles\\variables.css",
+                      "sha256":  "96FAD4D97AD4ADDA34AC8FE7EB4543B7E95D001681880C7A9A33E0EB7F3A017C"
+                  },
+                  {
+                      "path":  "utils\\formatCurrency.js",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "utils\\formatDate.js",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  },
+                  {
+                      "path":  "utils\\validators.js",
+                      "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                  }
+              ]
+}

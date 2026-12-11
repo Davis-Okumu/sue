@@ -1,0 +1,12 @@
+.account-profile-editor .account-form {
+    margin-top: 24px;
+}
+
+.account-profile-editor input[readonly] {
+    background: var(--color-background, #f5f7f5);
+    cursor: default;
+}
+
+.account-profile-editor .account-muted {
+    margin: 0;
+}

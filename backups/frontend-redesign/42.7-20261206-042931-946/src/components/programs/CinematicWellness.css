@@ -1,0 +1,237 @@
+/* =========================================================
+   SUE - CINEMATIC WELLNESS
+   ========================================================= */
+
+.sue-cinematic-wellness {
+    --wellness-paper: #f7f4ed;
+    --wellness-light: #fcfaf5;
+    --wellness-ink: #28332b;
+    --wellness-muted: #646c60;
+    --wellness-bronze: #756347;
+    --wellness-line: rgba(40, 51, 43, .15);
+
+    --wellness-serif:
+        "Cormorant Garamond",
+        "Libre Baskerville",
+        Georgia,
+        serif;
+
+    --wellness-sans:
+        "Manrope",
+        "DM Sans",
+        Arial,
+        sans-serif;
+
+    --wellness-ease: cubic-bezier(.22, 1, .36, 1);
+
+    min-width: 0;
+    background: var(--wellness-paper);
+    color: var(--wellness-ink);
+    font-family: var(--wellness-sans);
+}
+
+.sue-wellness-page-content {
+    min-width: 0;
+}
+
+.sue-wellness-editorial-intro {
+    display: grid;
+    grid-template-columns:
+        minmax(0, .9fr)
+        minmax(0, 1.1fr);
+
+    align-items: center;
+    gap: clamp(30px, 7vw, 110px);
+
+    max-width: 1600px;
+    margin-inline: auto;
+    padding: clamp(36px, 6vw, 90px);
+
+    background: var(--wellness-paper);
+}
+
+.sue-wellness-editorial-copy {
+    min-width: 0;
+}
+
+.sue-wellness-editorial-kicker {
+    display: inline-block;
+    margin-bottom: 24px;
+
+    color: var(--wellness-bronze);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+}
+
+.sue-wellness-editorial-title {
+    max-width: 650px;
+    margin: 0;
+
+    color: var(--wellness-ink);
+    font-family: var(--wellness-serif);
+    font-size: clamp(46px, 6.4vw, 96px);
+    font-weight: 400;
+    letter-spacing: -.045em;
+    line-height: .98;
+}
+
+.sue-wellness-editorial-description {
+    max-width: 490px;
+    margin-top: 28px;
+
+    color: var(--wellness-muted);
+    font-size: clamp(14px, 1.3vw, 17px);
+    line-height: 1.85;
+}
+
+.sue-wellness-editorial-photo {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+
+    aspect-ratio: 5 / 4;
+    background: #e5e0d3;
+}
+
+.sue-wellness-editorial-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.sue-cinematic-wellness h1 {
+    font-family: var(--wellness-serif);
+    font-size: clamp(38px, 5.5vw, 78px);
+    font-weight: 400;
+    letter-spacing: -.035em;
+    line-height: 1.06;
+    overflow-wrap: anywhere;
+}
+
+.sue-cinematic-wellness h2 {
+    font-family: var(--wellness-serif);
+    font-weight: 500;
+    letter-spacing: -.025em;
+    line-height: 1.15;
+}
+
+.sue-cinematic-wellness h3 {
+    font-family: var(--wellness-serif);
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.sue-cinematic-wellness :is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    select,
+    textarea
+) {
+    min-height: 44px;
+    max-width: 100%;
+
+    border-color: var(--wellness-line);
+    border-radius: 2px;
+
+    background-color: var(--wellness-light);
+    color: var(--wellness-ink);
+    font-family: var(--wellness-sans);
+}
+
+.sue-cinematic-wellness :is(
+    a,
+    button,
+    input,
+    select,
+    textarea
+):focus-visible {
+    outline: 2px solid var(--wellness-bronze);
+    outline-offset: 4px;
+}
+
+.sue-cinematic-wellness img[data-wellness-motion="active"] {
+    translate:
+        var(--wellness-x, 0px)
+        var(--wellness-y, 0px);
+
+    transition: translate 180ms ease-out;
+}
+
+.sue-cinematic-wellness--registration {
+    padding-block: clamp(16px, 3vw, 48px);
+}
+
+@media (max-width: 760px) {
+    .sue-wellness-editorial-intro {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding: 36px 22px;
+    }
+
+    .sue-wellness-editorial-title {
+        font-size: clamp(44px, 11vw, 66px);
+    }
+
+    .sue-wellness-editorial-photo {
+        aspect-ratio: 5 / 4;
+    }
+
+    .sue-cinematic-wellness h1 {
+        font-size: clamp(36px, 9vw, 48px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-cinematic-wellness img[data-wellness-motion="active"] {
+        translate: none !important;
+        transition: none !important;
+    }
+}
+/* Verified programme class rules */
+.sue-cinematic-wellness .sue-program-media {
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: #e9e4d8;
+}
+
+.sue-cinematic-wellness .sue-program-title {
+    font-family: var(--wellness-serif);
+    font-size: clamp(22px, 2.4vw, 34px);
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--wellness-ink);
+}
+
+.sue-cinematic-wellness .sue-program-description {
+    color: var(--wellness-muted);
+    line-height: 1.85;
+}
+
+.sue-cinematic-wellness .sue-program-filters,
+.sue-cinematic-wellness .sue-v2-program-filters {
+    background: var(--wellness-light);
+    border-color: var(--wellness-line);
+    border-radius: 2px;
+    box-shadow: none;
+}
+
+.sue-cinematic-wellness .sue-program-details-layout,
+.sue-cinematic-wellness .sue-program-details-main {
+    gap: clamp(28px, 5vw, 80px);
+}
+
+.sue-cinematic-wellness .sue-program-registration-form,
+.sue-cinematic-wellness .sue-program-registration-panel,
+.sue-cinematic-wellness .sue-program-registration-summary,
+.sue-cinematic-wellness .sue-v2-program-registration-card {
+    border-color: var(--wellness-line);
+    border-radius: 2px;
+}
+
+.sue-cinematic-wellness .sue-program-details-primary-button,
+.sue-cinematic-wellness .sue-program-registration-primary-button {
+    min-height: 44px;
+    border-radius: 2px;
+}

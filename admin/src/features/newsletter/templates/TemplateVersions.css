@@ -1,0 +1,25 @@
+.template-versions {
+    display: grid;
+    gap: .75rem;
+}
+
+.template-versions article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 8px;
+}
+
+.template-versions article > div {
+    display: grid;
+    gap: .4rem;
+}
+
+.template-versions small,
+.template-versions span {
+    color: var(--color-text-secondary, #66736b);
+    font-size: .8rem;
+}

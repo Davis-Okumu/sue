@@ -1,0 +1,1363 @@
+/* =========================================================
+   SUE — CHECKOUT DELIVERY
+   ========================================================= */
+
+.sue-checkout-delivery {
+    --delivery-primary: var(--color-primary, #1d3523);
+    --delivery-primary-hover: #304b35;
+    --delivery-olive: #3b592d;
+    --delivery-sage: #e8e9db;
+    --delivery-cream: #f6f2e9;
+    --delivery-surface: #faf8f3;
+    --delivery-white: #ffffff;
+    --delivery-text: #18201a;
+    --delivery-muted: #697269;
+    --delivery-border: #dedfd5;
+    --delivery-error: #a33d35;
+    --delivery-error-background: #fff4f2;
+
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--delivery-text);
+
+    font-family: var(--font-body,
+            'DM Sans',
+            sans-serif);
+}
+
+.sue-checkout-delivery *,
+.sue-checkout-delivery *::before,
+.sue-checkout-delivery *::after {
+    box-sizing: border-box;
+}
+
+.sue-checkout-delivery button,
+.sue-checkout-delivery select {
+    font: inherit;
+}
+
+.sue-checkout-delivery button {
+    cursor: pointer;
+}
+
+.sue-checkout-delivery button:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.sue-checkout-delivery-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.sue-checkout-delivery-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 50px;
+    height: 50px;
+
+    border-radius: 12px;
+
+    background: var(--delivery-sage);
+    color: var(--delivery-primary);
+}
+
+.sue-checkout-delivery-header h2 {
+    margin: 0 0 7px;
+
+    color: var(--delivery-primary);
+
+    font-family: var(--font-heading,
+            'Libre Baskerville',
+            Georgia,
+            serif);
+
+    font-size: clamp(21px, 2vw, 27px);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.sue-checkout-delivery-header p {
+    margin: 0;
+
+    color: var(--delivery-muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   DELIVERY DESTINATION
+   ========================================================= */
+
+.sue-checkout-delivery-destination {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 18px;
+
+    border: 1px solid var(--delivery-border);
+    border-radius: 10px;
+
+    background: var(--delivery-surface);
+}
+
+.sue-checkout-delivery-destination-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 42px;
+    height: 42px;
+
+    border-radius: 50%;
+
+    background: var(--delivery-sage);
+    color: var(--delivery-primary);
+}
+
+.sue-checkout-delivery-destination-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sue-checkout-delivery-destination-label {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--delivery-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.sue-checkout-delivery-destination-content p {
+    margin: 0;
+
+    color: var(--delivery-muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   TEXT BUTTON
+   ========================================================= */
+
+.sue-checkout-delivery-text-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    padding: 5px 0;
+
+    border: 0;
+
+    background: transparent;
+    color: var(--delivery-olive);
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    transition: color 180ms ease;
+}
+
+.sue-checkout-delivery-text-button:hover:not(:disabled) {
+    color: var(--delivery-primary);
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sue-checkout-delivery-text-button:disabled {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   DELIVERY METHODS FIELDSET
+   ========================================================= */
+
+.sue-checkout-delivery-fieldset {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+}
+
+.sue-checkout-delivery-fieldset legend {
+    width: 100%;
+
+    margin-bottom: 15px;
+    padding: 0;
+
+    color: var(--delivery-primary);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.sue-checkout-delivery-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: 100%;
+}
+
+/* =========================================================
+   DELIVERY METHOD CARD
+   ========================================================= */
+
+.sue-checkout-delivery-method {
+    position: relative;
+
+    display: grid;
+
+    grid-template-columns:
+        19px 46px minmax(0, 1fr) auto;
+
+    align-items: center;
+    gap: 14px;
+
+    min-width: 0;
+
+    padding: 19px 17px;
+
+    border: 1px solid var(--delivery-border);
+    border-radius: 11px;
+
+    background: var(--delivery-white);
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.sue-checkout-delivery-method:hover:not(.sue-checkout-delivery-method--unavailable) {
+    border-color: #9ba990;
+
+    background: #fcfcf8;
+}
+
+.sue-checkout-delivery-method--selected {
+    border-color: var(--delivery-olive);
+
+    background: #f5f7ef;
+
+    box-shadow:
+        0 0 0 1px var(--delivery-olive);
+}
+
+.sue-checkout-delivery-method--unavailable {
+    background: #f7f7f3;
+
+    cursor: not-allowed;
+}
+
+.sue-checkout-delivery-method:has(input:disabled) {
+    cursor: not-allowed;
+}
+
+.sue-checkout-delivery-method:focus-within {
+    outline: 2px solid var(--delivery-olive);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RADIO INPUT
+   ========================================================= */
+
+.sue-checkout-delivery-radio {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    margin: 0;
+
+    opacity: 0;
+}
+
+.sue-checkout-delivery-radio-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 19px;
+    height: 19px;
+
+    border: 1.5px solid #a8b0a4;
+    border-radius: 50%;
+
+    background: var(--delivery-white);
+
+    transition:
+        border-color 180ms ease,
+        background-color 180ms ease;
+}
+
+.sue-checkout-delivery-method--selected .sue-checkout-delivery-radio-indicator {
+    border-color: var(--delivery-primary);
+}
+
+.sue-checkout-delivery-radio-indicator>span {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: var(--delivery-primary);
+}
+
+.sue-checkout-delivery-method--unavailable .sue-checkout-delivery-radio-indicator {
+    border-color: #d3d6ce;
+
+    background: #eeeeea;
+}
+
+/* =========================================================
+   DELIVERY METHOD ICON
+   ========================================================= */
+
+.sue-checkout-delivery-method-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 10px;
+
+    background: var(--delivery-cream);
+    color: var(--delivery-primary);
+}
+
+.sue-checkout-delivery-method--selected .sue-checkout-delivery-method-icon {
+    background: var(--delivery-sage);
+}
+
+.sue-checkout-delivery-method--unavailable .sue-checkout-delivery-method-icon {
+    background: #eceee7;
+    color: #8c9488;
+}
+
+/* =========================================================
+   DELIVERY METHOD CONTENT
+   ========================================================= */
+
+.sue-checkout-delivery-method-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.sue-checkout-delivery-method-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.sue-checkout-delivery-method-name {
+    color: var(--delivery-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-checkout-delivery-provider {
+    color: var(--delivery-muted);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.sue-checkout-delivery-method-description {
+    color: var(--delivery-muted);
+
+    font-size: 12px;
+    line-height: 1.65;
+}
+
+.sue-checkout-delivery-estimate {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 3px;
+
+    color: var(--delivery-olive);
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.sue-checkout-delivery-estimate svg {
+    flex-shrink: 0;
+}
+
+.sue-checkout-delivery-badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 3px 7px;
+
+    border-radius: 4px;
+
+    background: var(--delivery-sage);
+    color: var(--delivery-olive);
+
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   DELIVERY METHOD PRICE
+   ========================================================= */
+
+.sue-checkout-delivery-method-price {
+    align-self: center;
+
+    color: var(--delivery-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-align: right;
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-checkout-delivery-method--unavailable .sue-checkout-delivery-method-price {
+    color: var(--delivery-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.sue-checkout-delivery-unavailable-reason {
+    color: var(--delivery-muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   PICKUP POINT SECTION
+   ========================================================= */
+
+.sue-checkout-delivery-pickup {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 20px;
+
+    border: 1px solid var(--delivery-border);
+    border-radius: 10px;
+
+    background: var(--delivery-surface);
+}
+
+.sue-checkout-delivery-pickup-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    color: var(--delivery-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-checkout-delivery-pickup-label>span {
+    color: var(--delivery-error);
+}
+
+/* =========================================================
+   PICKUP SELECT
+   ========================================================= */
+
+.sue-checkout-delivery-select {
+    display: block;
+
+    width: 100%;
+    min-height: 48px;
+
+    padding: 12px 36px 12px 13px;
+
+    border: 1px solid #cfd5c9;
+    border-radius: 7px;
+
+    background-color: var(--delivery-white);
+    color: var(--delivery-text);
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.sue-checkout-delivery-select:focus {
+    border-color: var(--delivery-olive);
+
+    box-shadow:
+        0 0 0 3px rgba(59, 89, 45, 0.1);
+}
+
+.sue-checkout-delivery-select:disabled {
+    background: #f0f1ec;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   PICKUP POINT DETAILS
+   ========================================================= */
+
+.sue-checkout-delivery-pickup-details {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+
+    border: 1px solid #d6dfcd;
+    border-radius: 8px;
+
+    background: #f2f5eb;
+}
+
+.sue-checkout-delivery-pickup-details-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    border-radius: 50%;
+
+    background: var(--delivery-sage);
+    color: var(--delivery-primary);
+}
+
+.sue-checkout-delivery-pickup-details-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sue-checkout-delivery-pickup-details-content>strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--delivery-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-checkout-delivery-pickup-details-content p {
+    margin: 4px 0 0;
+
+    color: var(--delivery-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-checkout-delivery-pickup-hours {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sue-checkout-delivery-pickup-hours svg {
+    flex-shrink: 0;
+}
+
+.sue-checkout-delivery-pickup-check {
+    flex-shrink: 0;
+
+    color: var(--delivery-olive);
+}
+
+/* =========================================================
+   DELIVERY TOTAL
+   ========================================================= */
+
+.sue-checkout-delivery-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 18px 20px;
+
+    border: 1px solid #d6dfcd;
+    border-radius: 9px;
+
+    background: var(--delivery-sage);
+}
+
+.sue-checkout-delivery-total>div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sue-checkout-delivery-total-label {
+    color: var(--delivery-primary);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-checkout-delivery-total-method {
+    color: var(--delivery-muted);
+
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sue-checkout-delivery-total>strong {
+    flex-shrink: 0;
+
+    color: var(--delivery-primary);
+
+    font-size: 18px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   DELIVERY PRICING NOTICE
+   ========================================================= */
+
+.sue-checkout-delivery-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    padding: 12px 14px;
+
+    border-radius: 7px;
+
+    background: var(--delivery-surface);
+    color: var(--delivery-muted);
+}
+
+.sue-checkout-delivery-notice svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    color: var(--delivery-olive);
+}
+
+.sue-checkout-delivery-notice p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   LOADING STATE
+   ========================================================= */
+
+.sue-checkout-delivery-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sue-checkout-delivery-loading-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 3px;
+
+    color: var(--delivery-muted);
+
+    font-size: 13px;
+}
+
+.sue-checkout-delivery-spinner {
+    flex-shrink: 0;
+
+    animation:
+        sue-delivery-spin 800ms linear infinite;
+}
+
+@keyframes sue-delivery-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   DELIVERY SKELETON
+   ========================================================= */
+
+.sue-checkout-delivery-skeleton {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 100px;
+
+    padding: 18px;
+
+    border: 1px solid var(--delivery-border);
+    border-radius: 10px;
+
+    background: var(--delivery-white);
+}
+
+.sue-checkout-delivery-skeleton-icon,
+.sue-checkout-delivery-skeleton-content>span,
+.sue-checkout-delivery-skeleton-price {
+    background: linear-gradient(90deg,
+            #e9ebe3 25%,
+            #f3f4ee 50%,
+            #e9ebe3 75%);
+
+    background-size: 200% 100%;
+
+    animation:
+        sue-delivery-shimmer 1.5s ease infinite;
+}
+
+.sue-checkout-delivery-skeleton-icon {
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    border-radius: 9px;
+}
+
+.sue-checkout-delivery-skeleton-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    flex: 1;
+}
+
+.sue-checkout-delivery-skeleton-content>span {
+    width: 65%;
+    height: 12px;
+
+    border-radius: 4px;
+}
+
+.sue-checkout-delivery-skeleton-content>span:last-child {
+    width: 90%;
+    height: 9px;
+}
+
+.sue-checkout-delivery-skeleton-price {
+    width: 60px;
+    height: 15px;
+
+    border-radius: 4px;
+}
+
+@keyframes sue-delivery-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.sue-checkout-delivery-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    padding: 38px 24px;
+
+    border: 1px dashed #cbd2c3;
+    border-radius: 11px;
+
+    background: var(--delivery-surface);
+
+    text-align: center;
+}
+
+.sue-checkout-delivery-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 64px;
+    height: 64px;
+
+    margin-bottom: 3px;
+
+    border-radius: 50%;
+
+    background: var(--delivery-sage);
+    color: var(--delivery-primary);
+}
+
+.sue-checkout-delivery-empty h3 {
+    margin: 0;
+
+    color: var(--delivery-primary);
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sue-checkout-delivery-empty p {
+    max-width: 340px;
+
+    margin: 0;
+
+    color: var(--delivery-muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   ALERTS
+   ========================================================= */
+
+.sue-checkout-delivery-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 15px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.sue-checkout-delivery-alert>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-checkout-delivery-alert--error {
+    border-color: #eed2ce;
+
+    background: var(--delivery-error-background);
+    color: var(--delivery-error);
+}
+
+.sue-checkout-delivery-alert strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-weight: 700;
+}
+
+.sue-checkout-delivery-alert p {
+    margin: 0;
+}
+
+.sue-checkout-delivery-alert .sue-checkout-delivery-text-button {
+    margin-top: 9px;
+}
+
+.sue-checkout-delivery-field-error {
+    margin: 8px 0 0;
+
+    color: var(--delivery-error);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   SECONDARY BUTTON
+   ========================================================= */
+
+.sue-checkout-delivery-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 42px;
+
+    margin-top: 5px;
+    padding: 10px 17px;
+
+    border: 1px solid var(--delivery-olive);
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--delivery-primary);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease;
+}
+
+.sue-checkout-delivery-secondary-button:hover:not(:disabled) {
+    background: var(--delivery-sage);
+}
+
+.sue-checkout-delivery-secondary-button:disabled {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   STEP ACTIONS
+   ========================================================= */
+
+.sue-checkout-delivery-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    margin-top: 3px;
+    padding-top: 23px;
+
+    border-top: 1px solid var(--delivery-border);
+}
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.sue-checkout-delivery-back-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 46px;
+
+    padding: 11px 0;
+
+    border: 0;
+
+    background: transparent;
+    color: var(--delivery-primary);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: color 180ms ease;
+}
+
+.sue-checkout-delivery-back-button:hover:not(:disabled) {
+    color: var(--delivery-olive);
+}
+
+.sue-checkout-delivery-back-button:disabled {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   CONTINUE BUTTON
+   ========================================================= */
+
+.sue-checkout-delivery-continue-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    min-width: 210px;
+    min-height: 49px;
+
+    margin-left: auto;
+    padding: 13px 21px;
+
+    border: 1px solid var(--delivery-primary);
+    border-radius: 7px;
+
+    background: var(--delivery-primary);
+    color: var(--delivery-white);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.sue-checkout-delivery-continue-button:hover:not(:disabled) {
+    border-color: var(--delivery-primary-hover);
+
+    background: var(--delivery-primary-hover);
+
+    box-shadow:
+        0 3px 10px rgba(29, 53, 35, 0.12);
+}
+
+.sue-checkout-delivery-continue-button:disabled {
+    border-color: #b7bfb2;
+
+    background: #b7bfb2;
+    color: #ffffff;
+
+    box-shadow: none;
+}
+
+/* =========================================================
+   KEYBOARD ACCESSIBILITY
+   ========================================================= */
+
+.sue-checkout-delivery button:focus-visible {
+    outline: 2px solid var(--delivery-olive);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .sue-checkout-delivery {
+        gap: 22px;
+    }
+
+    .sue-checkout-delivery-method {
+        gap: 11px;
+
+        padding: 16px 14px;
+    }
+
+    .sue-checkout-delivery-destination {
+        padding: 15px;
+    }
+
+    .sue-checkout-delivery-pickup {
+        padding: 17px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 540px) {
+    .sue-checkout-delivery {
+        gap: 20px;
+    }
+
+    .sue-checkout-delivery-header {
+        gap: 12px;
+    }
+
+    .sue-checkout-delivery-header-icon {
+        width: 42px;
+        height: 42px;
+
+        border-radius: 9px;
+    }
+
+    .sue-checkout-delivery-header-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .sue-checkout-delivery-header h2 {
+        font-size: 21px;
+    }
+
+    .sue-checkout-delivery-header p {
+        font-size: 13px;
+    }
+
+    .sue-checkout-delivery-destination {
+        flex-wrap: wrap;
+        gap: 10px;
+
+        padding: 13px;
+    }
+
+    .sue-checkout-delivery-destination-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .sue-checkout-delivery-destination-content {
+        flex-basis: calc(100% - 45px);
+    }
+
+    .sue-checkout-delivery-destination .sue-checkout-delivery-text-button {
+        margin-left: 45px;
+    }
+
+    .sue-checkout-delivery-method {
+        grid-template-columns:
+            18px 37px minmax(0, 1fr);
+
+        align-items: start;
+        gap: 10px;
+
+        padding: 15px 12px;
+    }
+
+    .sue-checkout-delivery-radio-indicator {
+        width: 18px;
+        height: 18px;
+
+        margin-top: 10px;
+    }
+
+    .sue-checkout-delivery-method-icon {
+        width: 37px;
+        height: 37px;
+
+        border-radius: 8px;
+    }
+
+    .sue-checkout-delivery-method-icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .sue-checkout-delivery-method-content {
+        padding-top: 1px;
+    }
+
+    .sue-checkout-delivery-method-name {
+        font-size: 13px;
+    }
+
+    .sue-checkout-delivery-method-price {
+        grid-column: 3;
+
+        margin-top: 2px;
+
+        font-size: 13px;
+
+        text-align: left;
+    }
+
+    .sue-checkout-delivery-pickup {
+        padding: 14px;
+    }
+
+    .sue-checkout-delivery-pickup-details {
+        gap: 9px;
+
+        padding: 12px;
+    }
+
+    .sue-checkout-delivery-pickup-details-icon {
+        width: 31px;
+        height: 31px;
+    }
+
+    .sue-checkout-delivery-total {
+        padding: 15px;
+    }
+
+    .sue-checkout-delivery-total>strong {
+        font-size: 16px;
+    }
+
+    .sue-checkout-delivery-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 10px;
+
+        padding-top: 18px;
+    }
+
+    .sue-checkout-delivery-continue-button {
+        width: 100%;
+        min-width: 0;
+
+        margin-left: 0;
+    }
+
+    .sue-checkout-delivery-back-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .sue-checkout-delivery-method {
+        grid-template-columns:
+            18px minmax(0, 1fr);
+    }
+
+    .sue-checkout-delivery-method-icon {
+        display: none;
+    }
+
+    .sue-checkout-delivery-method-price {
+        grid-column: 2;
+    }
+
+    .sue-checkout-delivery-total {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-checkout-delivery *,
+    .sue-checkout-delivery *::before,
+    .sue-checkout-delivery *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* SUE LUXURY COMMERCE 40.4R */
+.sue-checkout-delivery-back-button { font-family: var(--font-body); border-radius: var(--radius-button); }
+.sue-checkout-delivery-continue-button { font-family: var(--font-body); border-radius: var(--radius-button); }
+.sue-checkout-delivery-method-description { line-height: 1.7; }
+.sue-checkout-delivery-method-heading { font-family: var(--font-heading); font-weight: 500; letter-spacing: -.025em; }
+.sue-checkout-delivery-method-price { font-variant-numeric: tabular-nums; }
+.sue-checkout-delivery-secondary-button { font-family: var(--font-body); border-radius: var(--radius-button); }
+.sue-checkout-delivery-select { font-family: var(--font-body); }
+.sue-checkout-delivery-text-button { font-family: var(--font-body); border-radius: var(--radius-button); }
+.sue-checkout-delivery-total { font-variant-numeric: tabular-nums; }
+
+
+/* SUE LUXURY CUSTOMER EXPERIENCE 40.7.6 */
+
+.sue-checkout-delivery {
+    font-family: var(--font-body);
+}
+
+.sue-checkout-delivery-header h2,
+.sue-checkout-delivery-header h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+}
+
+.sue-checkout-delivery-methods {
+    gap: 1rem;
+}
+
+.sue-checkout-delivery-method {
+    border-radius: 5px;
+}
+
+.sue-checkout-delivery-method-content {
+    min-width: 0;
+}
+
+.sue-checkout-delivery-method-name {
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.sue-checkout-delivery-method-description {
+    line-height: 1.75;
+}
+
+.sue-checkout-delivery-method-price,
+.sue-checkout-delivery-total {
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-checkout-delivery-destination,
+.sue-checkout-delivery-pickup-details {
+    border-radius: 5px;
+}
+
+.sue-checkout-delivery-select {
+    min-height: 48px;
+    border-radius: 4px;
+    font-family: var(--font-body);
+}
+
+.sue-checkout-delivery-notice {
+    line-height: 1.75;
+}
+

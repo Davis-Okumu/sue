@@ -1,0 +1,77 @@
+.payments-overview {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.payments-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.payments-financial-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.payments-financial-card {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.payments-financial-card span {
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+}
+
+.payments-financial-card strong {
+    font-size: var(--font-xl);
+    color: var(--color-text-muted);
+}
+
+.payments-financial-card p {
+    margin: 0;
+    font-size: var(--font-sm);
+    color: var(--color-text-muted);
+}
+
+.payments-table-scroll {
+    overflow-x: auto;
+}
+
+.payments-summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+.payments-summary-table th,
+.payments-summary-table td {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+    font-size: var(--font-sm);
+}
+
+.payments-summary-table th {
+    color: var(--color-text-secondary);
+    background: var(--color-surface-muted);
+}
+
+@media (max-width: 1250px) {
+    .payments-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .payments-stat-grid,
+    .payments-financial-grid {
+        grid-template-columns: 1fr;
+    }
+}

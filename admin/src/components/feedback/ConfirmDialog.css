@@ -1,0 +1,70 @@
+.sue-confirm-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(440px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    color: #172b29;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 20px 60px rgb(15 23 42 / 20%);
+}
+
+.sue-confirm-dialog::backdrop {
+    background: rgb(15 23 42 / 55%);
+}
+
+.sue-confirm-content {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 25px;
+}
+
+.sue-confirm-icon {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    color: #92400e;
+    background: #fef3c7;
+    border-radius: 10px;
+}
+
+.sue-confirm-danger {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+.sue-confirm-content h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 650;
+}
+
+.sue-confirm-content p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.sue-confirm-error {
+    padding: 10px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border-radius: 6px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.sue-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}

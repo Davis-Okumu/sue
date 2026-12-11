@@ -1,0 +1,168 @@
+.payments-page {
+    display: grid;
+    gap: var(--space-6);
+    min-width: 0;
+}
+
+.payments-panel {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.payments-panel h2,
+.payments-section-heading h2 {
+    margin: 0;
+    font-size: var(--font-lg);
+    font-weight: 650;
+    color: var(--color-text);
+}
+
+.payments-section-heading {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.payments-section-heading p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.payments-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-warning-bg);
+    border: 1px solid #ead8a5;
+    border-radius: var(--radius-lg);
+    color: var(--color-warning);
+}
+
+.payments-notice > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.payments-notice strong {
+    display: block;
+    font-weight: 650;
+}
+
+.payments-notice p {
+    margin: var(--space-1) 0 0;
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.payments-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.payments-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.payments-tab:hover {
+    color: var(--color-primary);
+    background: var(--color-surface-hover);
+}
+
+.payments-tab.is-active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.payments-refund-notice {
+    margin: 0;
+    padding: var(--space-3);
+    background: var(--color-surface-muted);
+    border-radius: var(--radius-md);
+    color: var(--color-text-secondary);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.payments-results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.payments-results-heading > span {
+    color: var(--color-text-muted);
+    font-size: var(--font-sm);
+}
+
+.payment-table-primary {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 140px;
+}
+
+.payment-table-primary strong {
+    font-size: var(--font-sm);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.payment-table-primary small {
+    color: var(--color-text-muted);
+    font-size: var(--font-xs);
+    overflow-wrap: anywhere;
+}
+
+.payment-table-amount {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.payment-environment-label {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 9px;
+    border-radius: var(--radius-full);
+    background: var(--color-neutral-bg);
+    color: var(--color-neutral);
+    font-size: var(--font-xs);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+    .payments-page {
+        gap: var(--space-4);
+    }
+
+    .payments-panel {
+        padding: var(--space-4);
+    }
+
+    .payments-tab {
+        padding: var(--space-3);
+        font-size: var(--font-sm);
+    }
+}

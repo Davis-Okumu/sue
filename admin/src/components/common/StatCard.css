@@ -1,0 +1,79 @@
+.sue-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    min-height: 145px;
+    padding: 20px;
+    background: var(--color-surface, #fff);
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 10px;
+}
+
+.sue-stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sue-stat-label {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sue-stat-icon {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    color: #37564c;
+    background: #e8f0eb;
+    border-radius: 8px;
+}
+
+.sue-stat-value {
+    color: var(--color-text, #172b29);
+    font-size: clamp(20px, 2.5vw, 28px);
+    font-weight: 650;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.sue-stat-description {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.sue-stat-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sue-stat-trend.positive {
+    color: #15803d;
+}
+
+.sue-stat-trend.negative {
+    color: #b91c1c;
+}
+
+.sue-stat-trend.neutral {
+    color: #64748b;
+}
+
+.sue-stat-skeleton {
+    display: block;
+    width: 65%;
+    height: 28px;
+    border-radius: 5px;
+    background: #e2e8f0;
+}

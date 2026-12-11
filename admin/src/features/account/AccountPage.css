@@ -1,0 +1,91 @@
+.account-page {
+    display: grid;
+    gap: 24px;
+    min-width: 0;
+    width: 100%;
+    color: var(--color-text, #24332b);
+}
+
+.account-page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.account-page-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--color-text-secondary, #64756a);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+}
+
+.account-page-header h1 {
+    margin: 0;
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.2;
+}
+
+.account-page-header p {
+    margin: 10px 0 0;
+    color: var(--color-text-secondary, #64756a);
+    line-height: 1.6;
+}
+
+.account-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+    border: 1px solid var(--color-border, #dce4df);
+    border-radius: 12px;
+    background: var(--color-surface, #fff);
+}
+
+.account-tab {
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--color-text-secondary, #64756a);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-tab:hover {
+    background: var(--color-background, #f3f6f3);
+}
+
+.account-tab--active {
+    background: #e4eee7;
+    color: #315c45;
+    border-color: #d0e0d5;
+}
+
+.account-tab:focus-visible {
+    outline: 2px solid var(--color-primary, #527d69);
+    outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+    .account-page {
+        gap: 16px;
+    }
+
+    .account-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .account-tab {
+        padding: 10px 8px;
+        font-size: 13px;
+    }
+}

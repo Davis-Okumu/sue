@@ -1,0 +1,9 @@
+.account-security {
+    display: grid;
+    gap: 20px;
+}
+
+.account-security .account-form {
+    max-width: 540px;
+    margin-top: 24px;
+}

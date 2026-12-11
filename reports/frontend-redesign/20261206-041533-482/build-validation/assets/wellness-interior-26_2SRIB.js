@@ -1,0 +1,1 @@
+var e=`/assets/wellness-interior-CSxsyf9G.jpg`;export{e as t};

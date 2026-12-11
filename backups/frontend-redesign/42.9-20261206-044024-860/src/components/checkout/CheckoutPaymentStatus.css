@@ -1,0 +1,676 @@
+/* =========================================================
+   SUE — PAYMENT STATUS AND VERIFICATION
+   ========================================================= */
+
+.sue-payment-status {
+    --status-primary: var(--color-primary, #3b592d);
+    --status-heading: #1d3523;
+    --status-text: #18201a;
+    --status-muted: #72776d;
+    --status-border: #e0e2d8;
+    --status-sage: #e8e9db;
+    --status-cream: #f6f2e9;
+
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--status-border);
+    border-radius: 14px;
+    background: #ffffff;
+    color: var(--status-text);
+    box-shadow: 0 5px 24px rgb(29 53 35 / 4%);
+}
+
+.sue-payment-status *,
+.sue-payment-status *::before,
+.sue-payment-status *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.sue-payment-status-header {
+    padding: 30px;
+    border-bottom: 1px solid var(--status-border);
+}
+
+.sue-payment-status-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    color: var(--status-primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.sue-payment-status-header h2 {
+    margin: 0;
+    color: var(--status-heading);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.sue-payment-status-header p {
+    max-width: 500px;
+    margin: 10px 0 0;
+    color: var(--status-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+.sue-payment-status-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 30px;
+}
+
+/* =========================================================
+   NOTICES
+   ========================================================= */
+
+.sue-payment-status-notice,
+.sue-payment-status-warning,
+.sue-payment-status-error,
+.sue-payment-status-security {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 1px solid #dce3d4;
+    border-radius: 8px;
+    background: #f5f7f1;
+    color: #53664b;
+}
+
+.sue-payment-status-notice>svg,
+.sue-payment-status-warning>svg,
+.sue-payment-status-error>svg,
+.sue-payment-status-security>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.sue-payment-status-notice strong,
+.sue-payment-status-security strong {
+    color: var(--status-heading);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sue-payment-status-notice p,
+.sue-payment-status-security p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sue-payment-status-warning {
+    border-color: #e9dfc8;
+    background: #fcf8ee;
+    color: #84652e;
+}
+
+.sue-payment-status-error {
+    border-color: #ebcfcb;
+    background: #fdf3f2;
+    color: #a13e35;
+}
+
+.sue-payment-status-warning p,
+.sue-payment-status-error p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   STATUS INDICATOR
+   ========================================================= */
+
+.sue-payment-status-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    min-height: 240px;
+    padding: 34px 24px;
+    border: 1px solid var(--status-border);
+    border-radius: 12px;
+    background: #fafbf7;
+    color: var(--status-primary);
+    text-align: center;
+}
+
+.sue-payment-status-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 3px;
+    border-radius: 50%;
+    background: #e8eddf;
+    color: inherit;
+}
+
+.sue-payment-status-indicator h3 {
+    max-width: 430px;
+    margin: 0;
+    color: inherit;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: clamp(17px, 3vw, 21px);
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.sue-payment-status-indicator>p {
+    max-width: 420px;
+    margin: 0;
+    color: #626b5e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   STATUS VARIANTS
+   ========================================================= */
+
+.sue-payment-status-indicator--success {
+    border-color: #d1e0cb;
+    background: #f2f7ee;
+    color: #397044;
+}
+
+.sue-payment-status-indicator--success .sue-payment-status-icon {
+    background: #dcebd6;
+}
+
+.sue-payment-status-indicator--pending,
+.sue-payment-status-indicator--warning {
+    border-color: #e5dcc3;
+    background: #fdfaf2;
+    color: #927132;
+}
+
+.sue-payment-status-indicator--pending .sue-payment-status-icon,
+.sue-payment-status-indicator--warning .sue-payment-status-icon {
+    background: #f3e9cf;
+}
+
+.sue-payment-status-indicator--error {
+    border-color: #ebd3cf;
+    background: #fdf6f5;
+    color: #a44c42;
+}
+
+.sue-payment-status-indicator--error .sue-payment-status-icon {
+    background: #f3dfdc;
+}
+
+.sue-payment-status-indicator--info {
+    border-color: #d9e2e5;
+    background: #f5f8f9;
+    color: #526d78;
+}
+
+.sue-payment-status-indicator--info .sue-payment-status-icon {
+    background: #e3ecef;
+}
+
+/* =========================================================
+   POLLING INDICATOR
+   ========================================================= */
+
+.sue-payment-status-polling {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 4px;
+    padding: 9px 14px;
+    border: 1px solid rgb(146 113 50 / 15%);
+    border-radius: 30px;
+    background: rgb(255 255 255 / 65%);
+    color: inherit;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.sue-payment-status-pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: sue-status-pulse 1.8s ease-in-out infinite;
+}
+
+/* =========================================================
+   TRANSACTION DETAILS
+   ========================================================= */
+
+.sue-payment-status-details {
+    overflow: hidden;
+    border: 1px solid var(--status-border);
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.sue-payment-status-details-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--status-border);
+    background: #faf9f5;
+    color: var(--status-primary);
+}
+
+.sue-payment-status-details-heading h3 {
+    margin: 0;
+    color: var(--status-heading);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sue-payment-status-details dl {
+    margin: 0;
+    padding: 4px 20px;
+}
+
+.sue-payment-status-detail {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eeefe9;
+}
+
+.sue-payment-status-detail:last-child {
+    border-bottom: 0;
+}
+
+.sue-payment-status-detail dt {
+    flex-shrink: 0;
+    color: var(--status-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sue-payment-status-detail dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--status-heading);
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.7;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ACTIONS
+   ========================================================= */
+
+.sue-payment-status-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.sue-payment-status-button {
+    display: inline-flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 49px;
+    padding: 13px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    cursor: pointer;
+    transition:
+        background 160ms ease,
+        border-color 160ms ease,
+        opacity 160ms ease;
+}
+
+.sue-payment-status-button>svg {
+    flex-shrink: 0;
+}
+
+.sue-payment-status-button--primary {
+    border-color: var(--status-primary);
+    background: var(--status-primary);
+    color: #ffffff;
+}
+
+.sue-payment-status-button--primary:hover:not(:disabled) {
+    background: #304b25;
+    border-color: #304b25;
+}
+
+.sue-payment-status-button--secondary {
+    border-color: #d2dacf;
+    background: #ffffff;
+    color: var(--status-primary);
+}
+
+.sue-payment-status-button--secondary:hover:not(:disabled) {
+    border-color: var(--status-primary);
+    background: #f1f5ed;
+}
+
+.sue-payment-status-button:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   SECURITY
+   ========================================================= */
+
+.sue-payment-status-security {
+    padding: 17px;
+    color: var(--status-primary);
+}
+
+.sue-payment-status-security p {
+    color: #65705d;
+    font-size: 11px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.sue-payment-status-footer {
+    display: flex;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid var(--status-border);
+}
+
+.sue-payment-status-footer button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: var(--status-primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sue-payment-status-footer button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-payment-status button:focus-visible {
+    outline: 2px solid var(--status-primary);
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+.sue-payment-status-spinner {
+    animation: sue-status-spin 800ms linear infinite;
+}
+
+@keyframes sue-status-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes sue-status-pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    .sue-payment-status-header,
+    .sue-payment-status-body {
+        padding: 24px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+    .sue-payment-status {
+        border-radius: 11px;
+    }
+
+    .sue-payment-status-header,
+    .sue-payment-status-body {
+        padding: 20px 17px;
+    }
+
+    .sue-payment-status-body {
+        gap: 20px;
+    }
+
+    .sue-payment-status-header h2 {
+        font-size: 20px;
+    }
+
+    .sue-payment-status-indicator {
+        min-height: 220px;
+        padding: 28px 17px;
+    }
+
+    .sue-payment-status-icon {
+        width: 66px;
+        height: 66px;
+    }
+
+    .sue-payment-status-details-heading {
+        padding: 16px;
+    }
+
+    .sue-payment-status-details dl {
+        padding-inline: 16px;
+    }
+
+    .sue-payment-status-detail {
+        gap: 12px;
+    }
+
+    .sue-payment-status-actions {
+        flex-direction: column;
+    }
+
+    .sue-payment-status-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    .sue-payment-status-header,
+    .sue-payment-status-body {
+        padding: 17px 13px;
+    }
+
+    .sue-payment-status-detail {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .sue-payment-status-detail dd {
+        text-align: left;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-payment-status *,
+    .sue-payment-status *::before,
+    .sue-payment-status *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* SUE FINAL LUXURY REFINEMENT 40.5 */
+
+.sue-payment-status {
+    font-family: var(--font-body);
+    border-radius: 8px;
+}
+
+.sue-payment-status-header h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1.2;
+}
+
+.sue-payment-status-eyebrow {
+    letter-spacing: .12em;
+}
+
+.sue-payment-status-header p,
+.sue-payment-status-indicator > p {
+    line-height: 1.7;
+}
+
+.sue-payment-status-details {
+    border-radius: 8px;
+}
+
+.sue-payment-status-details-heading h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+.sue-payment-status-detail dd {
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-payment-status-button {
+    font-family: var(--font-body);
+    border-radius: var(--radius-button);
+}
+
+@media (max-width: 480px) {
+    .sue-payment-status-header h2 {
+        overflow-wrap: anywhere;
+    }
+
+    .sue-payment-status-actions {
+        min-width: 0;
+    }
+
+    .sue-payment-status-button {
+        white-space: normal;
+    }
+}
+
+
+
+/* SUE LUXURY CUSTOMER EXPERIENCE 40.7.6 */
+
+.sue-payment-status {
+    font-family: var(--font-body);
+    border-radius: 6px;
+}
+
+.sue-payment-status-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+}
+
+.sue-payment-status-body {
+    line-height: 1.75;
+}
+
+.sue-payment-status-details {
+    border-radius: 5px;
+}
+
+.sue-payment-status-details-heading {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+}
+
+.sue-payment-status-detail dd {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.sue-payment-status-button {
+    min-height: 46px;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    .sue-payment-status-actions {
+        flex-wrap: wrap;
+    }
+}
+

@@ -1,0 +1,24 @@
+/* Cinematic books - pointer-responsive cover presentation */
+
+.sue-cinematic-books img[data-book-motion="active"] {
+    translate:
+        var(--book-motion-x, 0px)
+        var(--book-motion-y, 0px);
+
+    transition:
+        translate 180ms ease-out,
+        box-shadow 350ms cubic-bezier(.22, 1, .36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-cinematic-books img[data-book-motion="active"] {
+        translate: none !important;
+        transition: none !important;
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+    .sue-cinematic-books img[data-book-motion="active"] {
+        translate: none;
+    }
+}

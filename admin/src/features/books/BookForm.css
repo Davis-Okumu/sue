@@ -1,0 +1,131 @@
+.book-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.book-editor-notice {
+    padding: 14px 18px;
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-md);
+    color: var(--color-primary);
+    font-size: .875rem;
+}
+
+.book-form-section {
+    padding: 22px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.book-form-section h3 {
+    margin: 0 0 20px;
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.book-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.book-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.book-field-full {
+    grid-column: 1 / -1;
+}
+
+.book-form-field label {
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.book-form-field input,
+.book-form-field select,
+.book-form-field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+}
+
+.book-form-field textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+.book-form-field [aria-invalid="true"] {
+    border-color: var(--color-danger);
+}
+
+.book-form-field small {
+    font-size: .78rem;
+    color: var(--color-text-muted);
+}
+
+.book-form-field .book-field-error {
+    color: var(--color-danger);
+}
+
+.book-form-error {
+    padding: 15px;
+    border: 1px solid #fecaca;
+    border-radius: var(--radius-md);
+    background: var(--color-danger-bg);
+    color: var(--color-danger);
+}
+
+.book-cover-preview img {
+    width: 120px;
+    height: 165px;
+    object-fit: contain;
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.book-featured-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.book-featured-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+}
+
+.book-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 16px 0;
+}
+
+@media (max-width: 650px) {
+    .book-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .book-form-section {
+        padding: 16px;
+    }
+
+    .book-form-actions {
+        flex-wrap: wrap;
+    }
+}

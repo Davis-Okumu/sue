@@ -1,0 +1,54 @@
+.program-status-form {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+}
+
+.program-status-form h3 {
+    margin: 0;
+    font-size: var(--font-md);
+}
+
+.program-status-current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.program-status-form p,
+.program-status-form label,
+.program-status-current {
+    font-size: var(--font-sm);
+    line-height: 1.6;
+}
+
+.program-status-form select {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px;
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+}
+
+.program-status-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.program-status-confirm input {
+    margin-top: 5px;
+    accent-color: var(--color-primary);
+}
+
+.program-status-error {
+    color: var(--color-danger);
+    overflow-wrap: anywhere;
+}

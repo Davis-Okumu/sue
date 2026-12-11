@@ -1,0 +1,136 @@
+.auth-status-page {
+    display: grid;
+    place-items: center;
+
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    padding: var(--space-6);
+
+    background: var(--color-background);
+}
+
+.auth-status-card {
+    width: 100%;
+    max-width: 460px;
+
+    padding: var(--space-8);
+
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+
+    box-shadow: var(--shadow-sm);
+
+    text-align: center;
+}
+
+.auth-status-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    margin-bottom: var(--space-8);
+
+    color: var(--color-primary);
+
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+.auth-status-icon {
+    display: grid;
+    place-items: center;
+
+    width: 68px;
+    height: 68px;
+
+    margin: 0 auto var(--space-5);
+
+    color: var(--color-primary);
+    background: var(--color-primary-soft);
+
+    border-radius: var(--radius-full);
+}
+
+.auth-status-card h1 {
+    margin-bottom: var(--space-3);
+
+    font-size: var(--font-xl);
+    letter-spacing: -0.025em;
+}
+
+.auth-status-card p {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-sm);
+    line-height: 1.7;
+}
+
+.auth-status-actions {
+    display: grid;
+    gap: var(--space-3);
+
+    margin-top: var(--space-6);
+}
+
+.auth-status-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+
+    min-height: 44px;
+
+    padding: var(--space-3);
+
+    border-radius: var(--radius-md);
+
+    font-size: var(--font-sm);
+    font-weight: 600;
+}
+
+.auth-status-primary {
+    color: var(--color-text-inverse);
+    background: var(--color-primary);
+
+    border: 1px solid var(--color-primary);
+}
+
+.auth-status-primary:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+}
+
+.auth-status-secondary {
+    color: var(--color-text-secondary);
+    background: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+}
+
+.auth-status-secondary:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+}
+
+.auth-status-card .auth-status-error {
+    margin-top: var(--space-4);
+    color: var(--color-danger);
+}
+
+.auth-status-spinner {
+    animation: auth-status-spin 800ms linear infinite;
+}
+
+@keyframes auth-status-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-status-card {
+        padding: var(--space-6);
+    }
+}

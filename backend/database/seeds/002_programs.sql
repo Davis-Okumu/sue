@@ -1,0 +1,3 @@
+-- Wellness programs will be created through
+-- the administration dashboard.
+-- No fictional programs are seeded.

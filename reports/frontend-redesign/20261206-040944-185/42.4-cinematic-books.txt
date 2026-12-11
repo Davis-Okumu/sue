@@ -1,0 +1,354 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206040944
+Username: DESKTOP-DIE4PRU\USER
+RunAs User: DESKTOP-DIE4PRU\USER
+Configuration Name: 
+Machine: DESKTOP-DIE4PRU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Program Files\Microsoft VS Code\645f29cc31\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 20952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\ved\sue\reports\frontend-redesign\20261206-040944-185\42.4-cinematic-books.txt
+============================================================================
+SUE - STEP 42.4
+CINEMATIC BOOKS CATALOGUE AND BOOK DETAILS
+============================================================================
+
+1. VERIFY COMMITTED BASELINE
+[PASS] Committed Step 42.3 manifest exists.
+[PASS] Authoritative manifest SHA256 verified.
+[PASS] Previous installation committed.
+[PASS] Previous production build passed.
+[PASS] Original inventory: 219 files.
+[PASS] Manifest contains 219 files.
+[PASS] All 219 original source hashes verified.
+[PASS] Local Vite compiler exists.
+
+2. VERIFY BOOKS ARCHITECTURE
+[PASS] Existing source: pages\books\BooksPage.jsx
+[PASS] Existing source: pages\books\BooksPage.css
+[PASS] Existing source: pages\books\BookDetailsPage.jsx
+[PASS] Existing source: pages\books\BookDetailsPage.css
+[PASS] Existing source: components\books\BookCard.jsx
+[PASS] Existing source: components\books\BookCard.css
+[PASS] Existing source: components\books\BookGrid.jsx
+[PASS] Existing source: components\books\BookGrid.css
+[PASS] Existing source: components\books\BookFilters.jsx
+[PASS] Existing source: components\books\BookFilters.css
+[PASS] Existing source: components\books\EditorialBooks.css
+[PASS] Existing source: services\books.service.js
+[PASS] Existing source: hooks\useCart.js
+[PASS] Existing source: assets\images\editorial\books-collection.jpg
+[PASS] Existing source: assets\images\editorial\home-reading.jpg
+
+Existing static CSS class names:
+  sue-books-breadcrumbs
+  sue-v2-books-hero
+  sue-v2-books-hero-copy
+  sue-books-hero-icon
+  sue-books-eyebrow
+  sue-v2-books-hero-photo
+  sue-books-active-filters
+  sue-books-filter-chip
+  sue-books-clear-filters
+  sue-books-category-error
+  sue-books-state
+  
+                sue-books-state-icon
+                sue-books-state-icon--error
+  sue-books-primary-button
+  sue-books-state
+  sue-books-state-icon
+  sue-books-primary-button
+  sue-books-primary-button
+  sue-books-mobile-filter-dialog
+  sue-books-mobile-filter-panel
+  sue-books-mobile-filter-header
+  sue-books-mobile-filter-content
+  sue-books-mobile-filter-footer
+  sue-books-primary-button
+  sue-books-page sue-v2-books-page
+  
+                    sue-books-breadcrumb-container
+  sr-only
+  sue-v2-collection-nav
+  sue-v2-collection-label
+  sue-v2-collection-options
+  sue-books-catalogue
+  sue-books-sidebar
+  
+                                sue-books-sidebar-heading
+  
+                                        sue-books-filter-count
+  sue-books-results
+  
+                            sue-books-catalogue-toolbar
+  
+                                        sue-books-mobile-filter-button
+  
+                                            sue-books-filter-count
+  
+                                        sue-books-result-summary
+  
+                                sue-books-sort-control
+  sue-book-details-breadcrumbs
+  sue-book-details-gallery sue-v2-gallery
+  sue-book-details-main-image
+  sue-book-details-badges
+  sue-book-details-cover
+  sue-v2-gallery-enlarge
+  sue-v2-gallery-toolbar
+  sue-v2-book-lightbox
+  sue-v2-lightbox-inner
+  sue-v2-lightbox-close
+  sue-v2-gallery-toolbar
+  sue-book-details-thumbnails
+  sue-book-details-price
+  sue-book-details-current-price
+  sue-book-details-original-price
+  sue-book-details-discount
+  
+                sue-book-details-stock
+                sue-book-details-stock--unavailable
+  
+                sue-book-details-stock
+                sue-book-details-stock--low
+  
+                sue-book-details-stock
+                sue-book-details-stock--low
+  sue-book-details-stock
+  sue-book-details-quantity-group
+  sue-book-details-field-label
+  sue-book-details-quantity
+  sue-book-details-purchase sue-v2-purchase-panel
+  sue-book-details-category
+  sue-book-details-author
+  sue-book-details-format
+  sue-book-details-purchase-controls
+  sue-book-details-cart-notice
+  sue-book-details-subtotal
+  sue-book-details-action-row
+  sue-book-details-add-button
+  sue-book-details-spinning
+  sue-book-details-spinning
+  sue-book-details-feedback is-error
+  sue-book-details-feedback is-success
+  sue-book-details-view-cart
+  sue-book-details-delivery
+  sue-book-details-specifications sue-v2-book-specs
+  sue-book-details-specification-list
+  sue-book-details-specification
+  sue-book-details-related
+  sue-book-details-container
+  sue-book-details-related-heading
+  sue-book-details-eyebrow
+  sue-book-details-text-link
+  
+                sue-book-details-container
+                sue-book-details-skeleton
+  
+                sue-book-details-skeleton-block
+                sue-book-details-skeleton-cover
+  sue-book-details-skeleton-content
+  sue-book-details-state
+  sue-book-details-state-icon
+  sue-book-details-state-actions
+  sue-book-details-add-button
+  sue-book-details-secondary-button
+  sue-book-details-page
+  sue-book-details-page
+  sue-book-details-page sue-v2-book-details
+  sue-book-details-container
+  sue-book-details-back-link
+  sue-book-details-main
+  sue-v2-book-story
+  sue-v2-book-kicker
+  sue-book-details-introduction
+  sue-book-cover-fallback
+  sue-book-fallback-title
+  sue-book-fallback-author
+  sue-book-cover-image
+  sue-book-media
+  sue-book-image-link
+  sue-v2-book-preview
+  sue-book-spinner
+  sue-book-information
+  sue-book-category
+  sue-book-title
+  sue-book-author
+  sue-v2-book-commerce
+  sue-book-pricing
+  sue-book-original-price
+  sue-book-actions
+  sue-book-cart-button
+  sue-book-spinner
+  sue-book-cart-button
+  sr-only
+  sue-book-action-error
+  sue-book-grid-view-toggle
+  sue-book-grid-skeleton-card
+  sue-book-grid-skeleton-media
+  sue-book-grid-skeleton sue-book-grid-skeleton--cover
+  sue-book-grid-skeleton-content
+  sue-book-grid-skeleton sue-book-grid-skeleton--category
+  sue-book-grid-skeleton sue-book-grid-skeleton--title
+  sue-book-grid-skeleton sue-book-grid-skeleton--author
+  sue-book-grid-skeleton sue-book-grid-skeleton--price
+  sue-book-grid-skeleton sue-book-grid-skeleton--button
+  sue-book-grid-loading
+  sr-only
+  sue-book-grid-state
+  sue-book-grid-state-icon
+  sue-book-grid-state-heading
+  sue-book-grid-state-description
+  sue-book-grid-state-actions
+  sue-book-grid-button sue-book-grid-button--primary
+  sue-book-grid-button sue-book-grid-button--primary
+  sue-book-grid-button sue-book-grid-button--secondary
+  sue-book-grid-state
+  sue-book-grid-state-icon sue-book-grid-state-icon--error
+  sue-book-grid-state-heading
+  sue-book-grid-state-description
+  sue-book-grid-button sue-book-grid-button--primary
+  sue-book-grid-result-summary
+  sue-book-grid-pagination
+  sue-book-grid-page-button sue-book-grid-page-button--direction
+  sue-book-grid-page-numbers
+  sue-book-grid-page-ellipsis
+  sue-book-grid-page-button sue-book-grid-page-button--direction
+  sue-book-grid-refresh-error
+  sue-book-grid-header
+  sue-book-grid-header-content
+  sue-book-grid-heading
+  sue-book-grid-description
+  sue-book-grid-refresh-status
+  sue-book-grid-spinner
+  sue-book-grid-item
+  sue-book-grid-footer
+  sue-book-filter-group sue-v2-filter-group
+  sue-book-filter-group-toggle
+  sue-book-filter-group-content
+  sue-book-filter-options
+  sue-book-filter-radio
+  sue-book-filter-option-label
+  sue-book-filter-option-count
+  sue-book-filter-search
+  sr-only
+  sue-book-filter-search-icon
+  sue-book-filter-search-clear
+  sue-book-filter-search-submit
+  sue-book-filter-price
+  sue-book-filter-price-bounds
+  sue-book-filter-price-fields
+  sue-book-filter-price-field
+  sue-book-filter-price-input
+  sue-book-filter-price-divider
+  sue-book-filter-price-field
+  sue-book-filter-price-input
+  sue-book-filter-error
+  sue-book-filter-apply
+  sue-book-filter-select-field
+  sr-only
+  sue-book-filter-select-wrapper
+  sue-book-filter-checkbox-option
+  sue-book-filter-checkbox
+  sue-book-active-filters
+  sue-book-filter-chip
+  sue-book-filter-clear-all
+  sue-book-filters-toolbar
+  sue-book-filters-toolbar-left
+  sue-book-filters-mobile-trigger
+  sue-book-filter-count-badge
+  sue-book-filters-results
+  sue-book-filters-sort
+  sue-book-filter-select-wrapper
+  sue-book-filter-panel sue-v2-filter-panel
+  sue-book-filter-header
+  sue-book-filter-heading
+  sue-book-filter-count-badge
+  sue-book-filter-header-actions
+  sue-book-filter-reset
+  sue-book-filter-close
+  sue-book-filter-body
+  sue-book-filter-loading
+  sue-book-filter-options-error
+  sue-book-filter-checkboxes
+  sue-book-filter-mobile-footer
+  sue-book-filter-apply
+  sue-book-filter-dialog
+  sue-book-filter-dialog-inner
+
+3. CREATE PROTECTED BACKUP
+[PASS] Complete 219-file backup verified.
+
+4. PREPARE BOOKS PRESENTATION ENGINE
+
+5. PREPARE CINEMATIC BOOKS DESIGN
+
+6. PREPARE PAGE INTEGRATION
+[PASS] Original component preserved: BooksPage
+[PASS] Original component preserved: BookDetailsPage
+[PASS] Catalogue integration produced valid source text.
+[PASS] Details integration produced valid source text.
+[PASS] New target available: components\books\CinematicBookMotion.jsx
+[PASS] New target available: components\books\CinematicBookMotion.css
+[PASS] New target available: components\books\CinematicBooks.css
+
+7. INSTALL CINEMATIC BOOKS
+[PASS] Installed: components\books\CinematicBookMotion.jsx
+[PASS] Installed: components\books\CinematicBookMotion.css
+[PASS] Installed: components\books\CinematicBooks.css
+[PASS] Installed: pages\books\BooksPage.jsx
+[PASS] Installed: pages\books\BookDetailsPage.jsx
+
+8. VERIFY PROTECTED SOURCE
+[PASS] All 217 protected original files unchanged.
+[PASS] Expected final inventory: 222 files.
+[PASS] Protected contract registered: components\books\BookCard.jsx
+[PASS] Functional source preserved: components\books\BookCard.jsx
+[PASS] Protected contract registered: components\books\BookGrid.jsx
+[PASS] Functional source preserved: components\books\BookGrid.jsx
+[PASS] Protected contract registered: components\books\BookFilters.jsx
+[PASS] Functional source preserved: components\books\BookFilters.jsx
+[PASS] Protected contract registered: services\books.service.js
+[PASS] Functional source preserved: services\books.service.js
+[PASS] Protected contract registered: hooks\useCart.js
+[PASS] Functional source preserved: hooks\useCart.js
+[PASS] Protected contract registered: context\CartContext.jsx
+[PASS] Functional source preserved: context\CartContext.jsx
+[PASS] Protected contract registered: routes\AppRoutes.jsx
+[PASS] Functional source preserved: routes\AppRoutes.jsx
+
+9. PRODUCTION BUILD
+
+[PASS] Production build completed.
+
+10. COMMIT SOURCE MANIFEST
+[PASS] Committed source manifest verified.
+Manifest: C:\ved\sue\reports\frontend-redesign\20261206-040944-185\42.4-source-integrity-manifest.json
+Manifest SHA256: 4FDE1C20108FECAB2295DF69172C3142CB3DB7A0793E3E805F39F09C4321E861
+
+============================================================================
+Committed: True
+Build passed: True
+Rollback failures: 0
+Browser visual approval: Pending
+Book API and cart source: Untouched
+Book card, grid and filters JSX: Untouched
+Backend, admin and database: Untouched
+Backup: C:\ved\sue\backups\frontend-redesign\42.4-20261206-040944-185
+Report: C:\ved\sue\reports\frontend-redesign\20261206-040944-185\42.4-cinematic-books.txt
+STEP 42.4: PASSED
+============================================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261206041005
+**********************

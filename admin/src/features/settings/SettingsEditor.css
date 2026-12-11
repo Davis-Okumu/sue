@@ -1,0 +1,134 @@
+.settings-editor-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.settings-editor-heading p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.settings-revision {
+    padding: 6px 10px;
+    color: #37564c;
+    background: #e8f0eb;
+    border-radius: 6px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.settings-editor form {
+    display: grid;
+    gap: 24px;
+}
+
+.settings-editor-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.settings-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.settings-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.settings-field input,
+.settings-field textarea,
+.settings-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 11px 12px;
+    color: #172b29;
+    background: #fff;
+    border: 1px solid #d5dce4;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 13px;
+}
+
+.settings-field textarea {
+    resize: vertical;
+}
+
+.settings-field input:focus,
+.settings-field textarea:focus,
+.settings-field select:focus {
+    outline: 2px solid #527d69;
+    outline-offset: 2px;
+}
+
+.settings-field :disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.settings-field small {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.settings-color-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.settings-color-field input {
+    width: 65px;
+    padding: 5px;
+}
+
+.settings-brand-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.settings-brand-preview span {
+    display: grid;
+    place-items: center;
+    min-height: 85px;
+    border-radius: 8px;
+    color: white;
+    text-shadow: 0 1px 4px #000;
+    font-size: 13px;
+}
+
+.settings-editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.settings-editor-footer > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.settings-editor-footer small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .settings-editor-fields {
+        grid-template-columns: 1fr;
+    }
+}

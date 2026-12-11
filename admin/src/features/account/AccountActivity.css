@@ -1,0 +1,10 @@
+.account-activity .account-table {
+    min-width: 760px;
+}
+
+.account-activity-details {
+    display: grid;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--color-text-secondary, #64756a);
+}

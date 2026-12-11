@@ -1,0 +1,462 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Global Design Tokens
+   File: src/styles/variables.css
+   ========================================================= */
+
+:root {
+    /* =====================================================
+       BRAND COLORS
+       ===================================================== */
+
+    --color-primary: #344B60;
+    --color-primary-hover: #293E50;
+    --color-primary-active: #233544;
+    --color-primary-light: #DCE7EF;
+    --color-primary-dark: #292E35;
+
+    --color-secondary: #8FAEC4;
+    --color-secondary-light: #EAF1F6;
+    --color-secondary-dark: #536F86;
+
+    --color-accent: #B5A084;
+    --color-accent-light: #EEE7DD;
+    --color-accent-dark: #80694D;
+
+    /* =====================================================
+       BACKGROUND COLORS
+       ===================================================== */
+
+    --color-background: #FDFBF7;
+    --color-background-light: #FFFFFF;
+    --color-background-alt: #F4F0EA;
+    --color-background-sage: #DCE7EF;
+    --color-background-beige: #EEE7DD;
+
+    --color-surface: #FFFFFF;
+    --color-surface-cream: #FAF7F2;
+    --color-surface-muted: #F0F3F5;
+
+    --color-header-background: #FDFBF7;
+    --color-footer-background: #292E35;
+
+    /* =====================================================
+       TEXT COLORS
+       ===================================================== */
+
+    --color-text: #292E35;
+    --color-text-heading: #292E35;
+    --color-text-secondary: #465563;
+    --color-text-muted: #626D78;
+    --color-text-light: #66717C;
+    --color-text-inverse: #FFFFFF;
+    --color-text-footer: #FDFBF7;
+    --color-text-footer-muted: #C4D7E4;
+
+    /* =====================================================
+       BORDER COLORS
+       ===================================================== */
+
+    --color-border: #D8DDE1;
+    --color-border-light: #E8E5DF;
+    --color-border-dark: #A7B4BF;
+    --color-border-primary: #344B60;
+    --color-divider: #E0E4E7;
+
+    /* =====================================================
+       SEMANTIC COLORS
+       ===================================================== */
+
+    --color-success: #28633E;
+    --color-success-light: #E7F2E9;
+
+    --color-warning: #805719;
+    --color-warning-light: #FBF1DD;
+
+    --color-error: #A3323C;
+    --color-error-light: #FBE9E9;
+
+    --color-info: #365E7D;
+    --color-info-light: #E6F0F5;
+
+    --color-disabled: #A7AFB6;
+    --color-disabled-background: #ECEFF1;
+
+    /* =====================================================
+       TYPOGRAPHY
+       ===================================================== */
+
+    --font-heading:
+        'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+
+    --font-body:
+        'Manrope', 'Segoe UI', Arial, Helvetica, sans-serif;
+
+    --font-monospace:
+        'Courier New',
+        monospace;
+
+    /* Font weights */
+
+    --font-weight-light: 300;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* Font sizes */
+
+    --font-size-xs: 0.75rem;
+    --font-size-sm: 0.875rem;
+    --font-size-base: 1rem;
+    --font-size-md: 1.125rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.5rem;
+    --font-size-2xl: 1.75rem;
+    --font-size-3xl: 2rem;
+    --font-size-4xl: 2.5rem;
+    --font-size-5xl: 3rem;
+    --font-size-6xl: 3.75rem;
+    --font-size-7xl: 4.5rem;
+
+    /* Responsive heading sizes */
+
+    --font-size-hero: clamp(2.5rem, 5.2vw, 5.25rem);
+    --font-size-section-title: clamp(1.9rem, 3.3vw, 3.25rem);
+    --font-size-page-title: clamp(2.25rem, 4.2vw, 4rem);
+
+    /* Line heights */
+
+    --line-height-none: 1;
+    --line-height-tight: 1.15;
+    --line-height-heading: 1.2;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.7;
+    --line-height-loose: 1.8;
+
+    /* Letter spacing */
+
+    --letter-spacing-tight: -0.025em;
+    --letter-spacing-normal: 0;
+    --letter-spacing-wide: 0.025em;
+    --letter-spacing-wider: 0.05em;
+
+    /* =====================================================
+       SPACING SYSTEM
+       ===================================================== */
+
+    --space-0: 0;
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.25rem;
+    --space-6: 1.5rem;
+    --space-7: 1.75rem;
+    --space-8: 2rem;
+    --space-9: 2.25rem;
+    --space-10: 2.5rem;
+    --space-12: 3rem;
+    --space-14: 3.5rem;
+    --space-16: 4rem;
+    --space-20: 5rem;
+    --space-24: 6rem;
+    --space-28: 7rem;
+    --space-32: 8rem;
+
+    /* Section spacing */
+
+    --section-padding-sm: 2.5rem;
+    --section-padding-md: 3.75rem;
+    --section-padding-lg: 5rem;
+    --section-padding-xl: 6rem;
+
+    --section-padding: clamp(2.5rem, 5vw, 5rem);
+    --section-gap: clamp(1.5rem, 3vw, 3rem);
+
+    /* =====================================================
+       LAYOUT
+       ===================================================== */
+
+    --container-max-width: 1440px;
+    --container-wide-width: 1600px;
+    --container-narrow-width: 960px;
+    --container-content-width: 760px;
+
+    --container-padding: clamp(1rem, 4vw, 4rem);
+
+    --header-height: 88px;
+    --header-height-mobile: 68px;
+
+    --hero-min-height: 440px;
+    --hero-min-height-mobile: 480px;
+
+    --sidebar-width: 280px;
+    --cart-drawer-width: 440px;
+
+    /* =====================================================
+       BORDER RADIUS
+       ===================================================== */
+
+    --radius-none: 0;
+    --radius-xs: 3px;
+    --radius-sm: 5px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-full: 9999px;
+
+    --radius-button: 5px;
+    --radius-card: 8px;
+    --radius-input: 5px;
+    --radius-image: 5px;
+
+    /* =====================================================
+       SHADOWS
+       ===================================================== */
+
+    --shadow-xs:
+        0 1px 3px rgba(41, 46, 53, 0.04);
+
+    --shadow-sm:
+        0 3px 10px rgba(41, 46, 53, 0.06);
+
+    --shadow-md:
+        0 6px 20px rgba(41, 46, 53, 0.08);
+
+    --shadow-lg:
+        0 12px 36px rgba(41, 46, 53, 0.10);
+
+    --shadow-xl:
+        0 24px 64px rgba(41, 46, 53, 0.13);
+
+    --shadow-book:
+        5px 10px 24px rgba(41, 46, 53, 0.16);
+
+    --shadow-card-hover:
+        0 14px 36px rgba(41, 46, 53, 0.10);
+
+    --shadow-header:
+        0 2px 16px rgba(41, 46, 53, 0.04);
+
+    --shadow-drawer:
+        -12px 0 48px rgba(41, 46, 53, 0.14);
+
+    /* =====================================================
+       BUTTONS
+       ===================================================== */
+
+    --button-height-sm: 38px;
+    --button-height-md: 46px;
+    --button-height-lg: 54px;
+
+    --button-padding-x-sm: 16px;
+    --button-padding-x-md: 24px;
+    --button-padding-x-lg: 32px;
+
+    --button-font-size: var(--font-size-sm);
+    --button-font-weight: var(--font-weight-semibold);
+
+    /* =====================================================
+       FORM ELEMENTS
+       ===================================================== */
+
+    --input-height: 48px;
+    --input-padding-x: 16px;
+    --input-background: #FDFBF7;
+    --input-border: #A7B4BF;
+    --input-placeholder: #626D78;
+
+    --focus-ring:
+        0 0 0 3px rgba(52, 75, 96, 0.25);
+
+    /* =====================================================
+       ICON SIZES
+       ===================================================== */
+
+    --icon-size-xs: 14px;
+    --icon-size-sm: 16px;
+    --icon-size-md: 20px;
+    --icon-size-lg: 24px;
+    --icon-size-xl: 32px;
+    --icon-size-2xl: 40px;
+
+    --icon-stroke-width: 1.75;
+
+    /* =====================================================
+       IMAGE ASPECT RATIOS
+       ===================================================== */
+
+    --aspect-book-cover: 2 / 3;
+    --aspect-program-image: 16 / 9;
+    --aspect-blog-image: 16 / 9;
+    --aspect-profile-image: 4 / 3;
+    --aspect-square: 1 / 1;
+
+    /* =====================================================
+       ANIMATIONS AND TRANSITIONS
+       ===================================================== */
+
+    --duration-fast: 160ms;
+    --duration-normal: 280ms;
+    --duration-slow: 450ms;
+
+    --ease-default: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0, 0, 0.2, 1);
+
+    --transition-fast:
+        var(--duration-fast) var(--ease-default);
+
+    --transition-normal:
+        var(--duration-normal) var(--ease-default);
+
+    --transition-slow:
+        var(--duration-slow) var(--ease-in-out);
+
+    /* =====================================================
+       Z-INDEX SYSTEM
+       ===================================================== */
+
+    --z-base: 1;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-header: 300;
+    --z-overlay: 400;
+    --z-drawer: 500;
+    --z-modal: 600;
+    --z-toast: 700;
+    --z-tooltip: 800;
+
+    /* =====================================================
+       OVERLAYS
+       ===================================================== */
+
+    --overlay-light: rgba(41, 46, 53, 0.20);
+    --overlay-medium: rgba(41, 46, 53, 0.45);
+    --overlay-dark: rgba(41, 46, 53, 0.65);
+
+    /* =====================================================
+       RESPONSIVE BREAKPOINT REFERENCES
+
+       Use literal values in CSS media queries because
+       CSS custom properties cannot be used directly
+       in standard media-query conditions.
+       ===================================================== */
+
+    --breakpoint-xs: 480px;
+    --breakpoint-sm: 640px;
+    --breakpoint-md: 768px;
+    --breakpoint-lg: 1024px;
+    --breakpoint-xl: 1280px;
+    --breakpoint-2xl: 1536px;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    :root {
+        --header-height: 76px;
+        --hero-min-height: 400px;
+        --section-padding-lg: 3rem;
+        --section-padding-xl: 4rem;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    :root {
+        --header-height: var(--header-height-mobile);
+
+        --container-padding: 1rem;
+
+        --section-padding-sm: 1.5rem;
+        --section-padding-md: 2rem;
+        --section-padding-lg: 2.5rem;
+        --section-padding-xl: 3rem;
+
+        --section-padding: 2rem;
+        --section-gap: 1.25rem;
+
+        --cart-drawer-width: 100%;
+
+        --button-height-md: 44px;
+        --button-height-lg: 48px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --duration-fast: 0ms;
+        --duration-normal: 0ms;
+        --duration-slow: 0ms;
+    }
+}
+
+/* =========================================================
+   SUE LUXURY FOUNDATION 40.1.2
+   Additional editorial design tokens
+   ========================================================= */
+
+:root {
+    --sue-midnight: #292E35;
+    --sue-french-blue: #344B60;
+    --sue-powder-blue: #8FAEC4;
+    --sue-ice-blue: #DCE7EF;
+    --sue-champagne: #EEE7DD;
+    --sue-ivory: #FDFBF7;
+    --sue-champagne-accent: #B5A084;
+
+    --color-background-blue: var(--sue-ice-blue);
+    --color-background-champagne: var(--sue-champagne);
+
+    --sue-editorial-heading: clamp(2rem, 4vw, 4.5rem);
+    --sue-editorial-width: 68ch;
+    --sue-eyebrow-spacing: 0.14em;
+
+    --sue-section-space: clamp(3rem, 6vw, 7rem);
+    --sue-content-gap: clamp(1.5rem, 3vw, 3.5rem);
+
+    --sue-gradient-blue:
+        linear-gradient(
+            135deg,
+            #EAF1F6 0%,
+            #DCE7EF 100%
+        );
+
+    --sue-gradient-warm:
+        linear-gradient(
+            135deg,
+            #FDFBF7 0%,
+            #EEE7DD 100%
+        );
+
+    --sue-gradient-dark:
+        linear-gradient(
+            135deg,
+            #292E35 0%,
+            #344B60 100%
+        );
+
+    --sue-shadow-editorial:
+        0 18px 48px rgba(41, 46, 53, 0.09);
+
+    --sue-focus-color: #344B60;
+}
+
+@media (max-width: 767px) {
+    :root {
+        --sue-section-space: 3rem;
+        --sue-content-gap: 1.5rem;
+    }
+}

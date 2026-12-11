@@ -1,0 +1,669 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Reusable Program Card Stylesheet
+   File: src/components/programs/ProgramCard.css
+   ========================================================= */
+
+/* =========================================================
+   CARD FOUNDATION
+   ========================================================= */
+
+.sue-program-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    overflow: hidden;
+
+    background-color: var(--color-background-light,
+            #faf8f3);
+
+    border: 1px solid rgba(59, 89, 45, 0.09);
+
+    border-radius: var(--radius-card,
+            10px);
+
+    transition:
+        box-shadow 250ms ease,
+        border-color 250ms ease;
+}
+
+/* =========================================================
+   CARD HOVER
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-program-card:hover {
+        border-color: rgba(59, 89, 45, 0.2);
+
+        box-shadow:
+            0 8px 24px rgba(29, 53, 35, 0.08);
+    }
+}
+
+/* =========================================================
+   PROGRAM MEDIA
+   ========================================================= */
+
+.sue-program-media {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 16 / 9;
+
+    overflow: hidden;
+
+    background-color: var(--color-background-sage,
+            #e8e9db);
+}
+
+.sue-program-image-link {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    text-decoration: none;
+}
+
+/* =========================================================
+   PROGRAM IMAGE
+   ========================================================= */
+
+.sue-program-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 400ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-program-image-link:hover .sue-program-image {
+        transform: scale(1.045);
+    }
+}
+
+/* =========================================================
+   IMAGE FALLBACK
+   ========================================================= */
+
+.sue-program-image-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 1rem;
+
+    background: linear-gradient(135deg,
+            #dce5d4,
+            #e9dfd0);
+
+    color: var(--color-primary-dark,
+            #1d3523);
+
+    text-align: center;
+}
+
+.sue-program-fallback-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 66px;
+    height: 66px;
+
+    border: 1px solid rgba(59, 89, 45, 0.25);
+    border-radius: 50%;
+
+    background-color: rgba(250, 248, 243, 0.35);
+}
+
+.sue-program-fallback-circle>svg {
+    width: 34px;
+    height: 34px;
+
+    stroke-width: 1.25;
+}
+
+.sue-program-image-fallback>span {
+    font-family: var(--font-heading,
+            Georgia,
+            serif);
+
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+/* =========================================================
+   AVAILABILITY BADGES
+   ========================================================= */
+
+.sue-program-badge {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+
+    max-width: calc(100% - 24px);
+
+    padding: 6px 10px;
+
+    border-radius: 5px;
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.sue-program-badge--open {
+    background-color: #e7f2e9;
+
+    color: #285c39;
+}
+
+.sue-program-badge--upcoming {
+    background-color: #f5e8cb;
+
+    color: #78551e;
+}
+
+.sue-program-badge--closed {
+    background-color: #eceee8;
+
+    color: #465044;
+}
+
+/* =========================================================
+   PROGRAM INFORMATION
+   ========================================================= */
+
+.sue-program-information {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    min-width: 0;
+
+    padding: var(--space-5, 1.25rem);
+}
+
+/* =========================================================
+   PROGRAM CATEGORY
+   ========================================================= */
+
+.sue-program-category {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: var(--color-secondary-dark,
+            #526b46);
+}
+
+/* =========================================================
+   PROGRAM TITLE
+   ========================================================= */
+
+.sue-program-title {
+    margin: 0;
+
+    font-family: var(--font-heading,
+            Georgia,
+            serif);
+
+    font-size: 1.0625rem;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    letter-spacing: -0.015em;
+
+    color: var(--color-primary-dark,
+            #1d3523);
+}
+
+.sue-program-title>a {
+    display: block;
+
+    color: inherit;
+
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-program-title>a:hover {
+    color: var(--color-primary,
+            #3b592d);
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* =========================================================
+   PROGRAM DESCRIPTION
+   ========================================================= */
+
+.sue-program-description {
+    display: -webkit-box;
+
+    margin:
+        var(--space-3, 0.75rem) 0 0;
+
+    overflow: hidden;
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 0.8125rem;
+    font-weight: 400;
+
+    line-height: 1.75;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PROGRAM METADATA
+   ========================================================= */
+
+.sue-program-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 10px 14px;
+
+    margin-top: auto;
+
+    padding-top: var(--space-5, 1.25rem);
+}
+
+.sue-program-metadata:empty {
+    display: none;
+}
+
+/* =========================================================
+   METADATA ITEM
+   ========================================================= */
+
+.sue-program-meta-item {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    min-width: 0;
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 0.75rem;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: var(--color-text-secondary,
+            #465044);
+}
+
+.sue-program-meta-item>svg {
+    width: 15px;
+    height: 15px;
+
+    flex-shrink: 0;
+
+    color: var(--color-primary,
+            #3b592d);
+
+    stroke-width: 1.65;
+}
+
+.sue-program-meta-item>span {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PROGRAM PRICING
+   ========================================================= */
+
+.sue-program-pricing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+
+    gap: 5px 8px;
+
+    margin-top: var(--space-4, 1rem);
+
+    padding-top: var(--space-3, 0.75rem);
+
+    border-top: 1px solid var(--color-divider,
+            #e2dfd5);
+}
+
+.sue-program-price {
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 1.125rem;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    color: var(--color-primary-dark,
+            #1d3523);
+}
+
+.sue-program-price-label {
+    font-size: 0.75rem;
+
+    color: var(--color-text-muted,
+            #72776d);
+}
+
+/* =========================================================
+   PROGRAM ACTIONS
+   ========================================================= */
+
+.sue-program-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+
+    gap: 8px;
+
+    margin-top: var(--space-5, 1.25rem);
+}
+
+/* =========================================================
+   BUTTON FOUNDATION
+   ========================================================= */
+
+.sue-program-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1 1 120px;
+
+    gap: 8px;
+
+    min-height: 44px;
+
+    padding: 10px 14px;
+
+    border: 1px solid transparent;
+
+    border-radius: var(--radius-button,
+            8px);
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.sue-program-button>svg {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    stroke-width: 1.75;
+
+    transition: transform 180ms ease;
+}
+
+/* =========================================================
+   SECONDARY BUTTON
+   ========================================================= */
+
+.sue-program-button--secondary {
+    border-color: var(--color-primary,
+            #3b592d);
+
+    background-color: transparent;
+
+    color: var(--color-primary-dark,
+            #1d3523);
+}
+
+.sue-program-button--secondary:hover {
+    background-color: var(--color-primary-light,
+            #dce5d4);
+
+    color: var(--color-primary-dark,
+            #1d3523);
+}
+
+.sue-program-button--secondary:hover>svg {
+    transform: translateX(3px);
+}
+
+/* =========================================================
+   PRIMARY BUTTON
+   ========================================================= */
+
+.sue-program-button--primary {
+    border-color: var(--color-primary,
+            #3b592d);
+
+    background-color: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+}
+
+.sue-program-button--primary:hover {
+    border-color: var(--color-primary-hover,
+            #304b25);
+
+    background-color: var(--color-primary-hover,
+            #304b25);
+
+    color: #ffffff;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-program-title>a:focus-visible,
+.sue-program-button:focus-visible {
+    outline: 2px solid var(--color-primary,
+            #3b592d);
+
+    outline-offset: 3px;
+}
+
+.sue-program-image-link:focus-visible {
+    outline: 3px solid var(--color-primary,
+            #3b592d);
+
+    outline-offset: -4px;
+}
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1440px) {
+    .sue-program-information {
+        padding: var(--space-6, 1.5rem);
+    }
+
+    .sue-program-title {
+        font-size: 1.125rem;
+    }
+
+    .sue-program-description {
+        font-size: 0.875rem;
+    }
+
+    .sue-program-meta-item {
+        font-size: 0.8125rem;
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-program-information {
+        padding: var(--space-4, 1rem);
+    }
+
+    .sue-program-title {
+        font-size: 1rem;
+    }
+
+    .sue-program-metadata {
+        gap: 8px 10px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-program-card {
+        border-radius: 8px;
+    }
+
+    .sue-program-information {
+        padding: var(--space-4, 1rem);
+    }
+
+    .sue-program-title {
+        font-size: 1rem;
+
+        line-height: 1.45;
+    }
+
+    .sue-program-description {
+        font-size: 0.8125rem;
+
+        line-height: 1.7;
+    }
+
+    .sue-program-metadata {
+        padding-top: var(--space-4, 1rem);
+    }
+
+    .sue-program-meta-item {
+        font-size: 0.75rem;
+    }
+
+    .sue-program-actions {
+        margin-top: var(--space-4, 1rem);
+    }
+
+    .sue-program-button {
+        min-height: 44px;
+    }
+
+    .sue-program-badge {
+        top: 8px;
+        left: 8px;
+
+        font-size: 0.625rem;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-program-card,
+    .sue-program-image,
+    .sue-program-button,
+    .sue-program-button>svg {
+        transition: none;
+    }
+
+    .sue-program-image-link:hover .sue-program-image,
+    .sue-program-button:hover>svg {
+        transform: none;
+    }
+}
+
+/* =========================================================
+   PRINT STYLES
+   ========================================================= */
+
+@media print {
+    .sue-program-card {
+        break-inside: avoid;
+
+        box-shadow: none;
+    }
+
+    .sue-program-actions {
+        display: none;
+    }
+}

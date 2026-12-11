@@ -1,0 +1,24 @@
+#root {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+    touch-action: manipulation;
+}
+
+@media print {
+    .placeholder-header,
+    .placeholder-navigation {
+        display: none;
+    }
+
+    .admin-placeholder {
+        background: #ffffff;
+    }
+}

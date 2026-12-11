@@ -1,0 +1,45 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206035025
+Username: DESKTOP-DIE4PRU\USER
+RunAs User: DESKTOP-DIE4PRU\USER
+Configuration Name: 
+Machine: DESKTOP-DIE4PRU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Program Files\Microsoft VS Code\645f29cc31\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 20952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\ved\sue\reports\frontend-redesign\20261206-035025-265-baseline-recovery\42.1.1-baseline-discovery.txt
+============================================================================
+SUE - STEP 42.1.1
+CINEMATIC BASELINE DISCOVERY
+============================================================================
+
+1. PREVIOUS SOURCE MANIFESTS
+
+2. PREVIOUS INSTALLATION REPORTS
+
+3. CURRENT FRONTEND INVENTORY
+Source files: 213
+Candidate manifests: 0
+Previous reports: 0
+
+4. SAFETY SUMMARY
+Source files modified: 0
+Dependencies modified: 0
+Database operations: 0
+Backend modifications: 0
+Admin modifications: 0
+
+STEP 42.1.1: DISCOVERY COMPLETE
+**********************
+Windows PowerShell transcript end
+End time: 20261206035025
+**********************

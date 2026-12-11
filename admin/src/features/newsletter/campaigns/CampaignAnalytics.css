@@ -1,0 +1,87 @@
+.campaign-analytics {
+    display: grid;
+    gap: 1rem;
+}
+
+.campaign-analytics > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.campaign-analytics h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.campaign-analytics p {
+    margin: .4rem 0;
+    font-size: .85rem;
+    color: var(--color-text-secondary, #66736b);
+    line-height: 1.6;
+}
+
+.campaign-analytics__grid {
+    display: grid;
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+    gap: .85rem;
+}
+
+.campaign-analytics__grid article {
+    display: grid;
+    gap: .65rem;
+    padding: 1.15rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 10px;
+    background: var(--color-surface, #fff);
+}
+
+.campaign-analytics__grid span {
+    font-size: .8rem;
+    color: var(--color-text-secondary, #66736b);
+}
+
+.campaign-analytics__grid strong {
+    font-size: 1.6rem;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.campaign-analytics__notice {
+    padding: 1rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 9px;
+    font-size: .85rem;
+}
+
+.campaign-analytics button {
+    padding: .65rem .9rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 7px;
+    background: var(--color-surface, #fff);
+    color: var(--color-text, #24332b);
+    font: inherit;
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+.campaign-analytics button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 750px) {
+    .campaign-analytics__grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 400px) {
+    .campaign-analytics__grid {
+        grid-template-columns: 1fr;
+    }
+}

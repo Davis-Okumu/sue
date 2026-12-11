@@ -1,0 +1,967 @@
+/* =========================================================
+   SUE — CHECKOUT PAGE
+   ========================================================= */
+
+.sue-checkout-page {
+    --checkout-primary: #1d3523;
+    --checkout-olive: #3b592d;
+    --checkout-sage: #e8e9db;
+    --checkout-cream: #f6f2e9;
+    --checkout-beige: #e9dfd0;
+    --checkout-surface: #faf8f3;
+    --checkout-white: #ffffff;
+    --checkout-text: #18201a;
+    --checkout-muted: #697269;
+    --checkout-border: #dedfd5;
+    --checkout-error: #a33d35;
+    --checkout-error-bg: #fff4f2;
+
+    min-height: 75vh;
+
+    padding: 30px 0 80px;
+
+    background: var(--checkout-cream);
+    color: var(--checkout-text);
+
+    font-family: var(--font-body,
+            'DM Sans',
+            sans-serif);
+}
+
+.sue-checkout-page *,
+.sue-checkout-page *::before,
+.sue-checkout-page *::after {
+    box-sizing: border-box;
+}
+
+.sue-checkout-container {
+    width: min(100% - 64px, 1320px);
+
+    margin: 0 auto;
+}
+
+/* =========================================================
+   BREADCRUMBS
+   ========================================================= */
+
+.sue-checkout-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 28px;
+
+    color: var(--checkout-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.sue-checkout-breadcrumbs a {
+    color: var(--checkout-muted);
+
+    text-decoration: none;
+}
+
+.sue-checkout-breadcrumbs a:hover {
+    color: var(--checkout-primary);
+
+    text-decoration: underline;
+}
+
+.sue-checkout-breadcrumbs [aria-current='page'] {
+    color: var(--checkout-primary);
+
+    font-weight: 600;
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.sue-checkout-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+
+    margin-bottom: 30px;
+}
+
+.sue-checkout-heading-copy {
+    min-width: 0;
+}
+
+.sue-checkout-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: var(--checkout-olive);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.sue-checkout-heading h1 {
+    margin: 0 0 12px;
+
+    color: var(--checkout-primary);
+
+    font-family: var(--font-heading,
+            'Libre Baskerville',
+            Georgia,
+            serif);
+
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+.sue-checkout-heading p {
+    max-width: 620px;
+
+    margin: 0;
+
+    color: var(--checkout-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.sue-checkout-secure-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    padding: 10px 14px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 6px;
+
+    background: var(--checkout-sage);
+    color: var(--checkout-primary);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   NOTICES
+   ========================================================= */
+
+.sue-checkout-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    min-width: 0;
+
+    margin-bottom: 22px;
+    padding: 17px 19px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 8px;
+
+    background: var(--checkout-sage);
+    color: var(--checkout-primary);
+}
+
+.sue-checkout-notice>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-checkout-notice-copy {
+    min-width: 0;
+}
+
+.sue-checkout-notice-copy strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-checkout-notice-copy p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-checkout-notice--error {
+    border-color: #ebd0cc;
+
+    background: var(--checkout-error-bg);
+    color: var(--checkout-error);
+}
+
+/* =========================================================
+   CHECKOUT PROGRESS
+   ========================================================= */
+
+.sue-checkout-progress {
+    margin-bottom: 30px;
+    padding: 23px 25px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 10px;
+
+    background: var(--checkout-white);
+}
+
+.sue-checkout-progress ol {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.sue-checkout-step {
+    position: relative;
+
+    min-width: 0;
+}
+
+.sue-checkout-step:not(:last-child)::after {
+    position: absolute;
+    z-index: 0;
+
+    top: 18px;
+    left: calc(50% + 25px);
+
+    width: calc(100% - 50px);
+    height: 1px;
+
+    background: var(--checkout-border);
+
+    content: '';
+}
+
+.sue-checkout-step--complete:not(:last-child)::after {
+    background: var(--checkout-olive);
+}
+
+.sue-checkout-step button {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+    color: var(--checkout-muted);
+
+    font: inherit;
+
+    cursor: pointer;
+}
+
+.sue-checkout-step button:disabled {
+    cursor: default;
+}
+
+.sue-checkout-step-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 37px;
+    height: 37px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 50%;
+
+    background: var(--checkout-surface);
+    color: var(--checkout-muted);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.sue-checkout-step-label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+.sue-checkout-step--active .sue-checkout-step-number {
+    border-color: var(--checkout-primary);
+
+    background: var(--checkout-primary);
+    color: var(--checkout-white);
+}
+
+.sue-checkout-step--active .sue-checkout-step-label {
+    color: var(--checkout-primary);
+
+    font-weight: 700;
+}
+
+.sue-checkout-step--complete .sue-checkout-step-number {
+    border-color: var(--checkout-olive);
+
+    background: var(--checkout-sage);
+    color: var(--checkout-olive);
+}
+
+.sue-checkout-step--complete .sue-checkout-step-label {
+    color: var(--checkout-olive);
+}
+
+.sue-checkout-step button:hover:not(:disabled) .sue-checkout-step-number {
+    border-color: var(--checkout-primary);
+
+    background: var(--checkout-primary);
+    color: var(--checkout-white);
+}
+
+/* =========================================================
+   CHECKOUT LAYOUT
+   ========================================================= */
+
+.sue-checkout-layout {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) minmax(320px, 410px);
+
+    align-items: start;
+    gap: 30px;
+}
+
+.sue-checkout-layout--single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.sue-checkout-main-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+}
+
+.sue-checkout-main-column>.sue-checkout-notice {
+    margin-bottom: 0;
+}
+
+.sue-checkout-summary-column {
+    position: sticky;
+    top: 110px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    min-width: 0;
+}
+
+/* =========================================================
+   CHECKOUT PANEL
+   ========================================================= */
+
+.sue-checkout-panel {
+    min-width: 0;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 12px;
+
+    background: var(--checkout-white);
+}
+
+.sue-checkout-panel-header {
+    padding: 25px 28px;
+
+    border-bottom: 1px solid var(--checkout-border);
+
+    background: var(--checkout-surface);
+
+    border-radius: 12px 12px 0 0;
+}
+
+.sue-checkout-panel-step {
+    display: block;
+
+    margin-bottom: 9px;
+
+    color: var(--checkout-olive);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+
+    text-transform: uppercase;
+}
+
+.sue-checkout-panel-header h2 {
+    margin: 0 0 8px;
+
+    color: var(--checkout-primary);
+
+    font-family: var(--font-heading,
+            'Libre Baskerville',
+            Georgia,
+            serif);
+
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.sue-checkout-panel-header p {
+    margin: 0;
+
+    color: var(--checkout-muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.sue-checkout-panel-body {
+    min-width: 0;
+
+    padding: 28px;
+}
+
+/* =========================================================
+   PREVIEW TOTAL
+   ========================================================= */
+
+.sue-checkout-preview-total {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    padding: 22px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 10px;
+
+    background: var(--checkout-white);
+}
+
+.sue-checkout-preview-total>span {
+    color: var(--checkout-muted);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sue-checkout-preview-total>strong {
+    color: var(--checkout-primary);
+
+    font-size: 25px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-checkout-preview-total>p {
+    margin: 0;
+
+    color: var(--checkout-muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.sue-checkout-preview-total button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    gap: 7px;
+
+    margin-top: 7px;
+    padding: 8px 11px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 5px;
+
+    background: var(--checkout-surface);
+    color: var(--checkout-olive);
+
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.sue-checkout-preview-total button:hover:not(:disabled) {
+    background: var(--checkout-sage);
+}
+
+.sue-checkout-preview-total button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   GENERAL BUTTONS
+   ========================================================= */
+
+.sue-checkout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-height: 48px;
+
+    padding: 12px 22px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.sue-checkout-button--primary {
+    border-color: var(--checkout-primary);
+
+    background: var(--checkout-primary);
+    color: var(--checkout-white);
+}
+
+.sue-checkout-button--primary:hover:not(:disabled) {
+    border-color: var(--checkout-olive);
+
+    background: var(--checkout-olive);
+}
+
+.sue-checkout-button--secondary {
+    border-color: var(--checkout-border);
+
+    background: var(--checkout-white);
+    color: var(--checkout-primary);
+}
+
+.sue-checkout-button--secondary:hover:not(:disabled) {
+    border-color: var(--checkout-olive);
+
+    background: var(--checkout-sage);
+}
+
+.sue-checkout-button:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   BACK LINK
+   ========================================================= */
+
+.sue-checkout-back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 8px;
+
+    padding: 5px 0;
+
+    color: var(--checkout-olive);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.sue-checkout-back-link:hover {
+    color: var(--checkout-primary);
+
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* =========================================================
+   CHECKOUT STATES
+   ========================================================= */
+
+.sue-checkout-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    min-height: 380px;
+
+    padding: 50px 30px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 12px;
+
+    background: var(--checkout-white);
+
+    text-align: center;
+}
+
+.sue-checkout-state-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    border: 1px solid var(--checkout-border);
+    border-radius: 50%;
+
+    background: var(--checkout-sage);
+    color: var(--checkout-primary);
+}
+
+.sue-checkout-state-icon--error {
+    border-color: #ebd0cc;
+
+    background: var(--checkout-error-bg);
+    color: var(--checkout-error);
+}
+
+.sue-checkout-state h2 {
+    margin: 0;
+
+    color: var(--checkout-primary);
+
+    font-family: var(--font-heading,
+            'Libre Baskerville',
+            Georgia,
+            serif);
+
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.sue-checkout-state p {
+    max-width: 480px;
+
+    margin: 0;
+
+    color: var(--checkout-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.sue-checkout-state-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 5px;
+}
+
+/* =========================================================
+   POLICY LINKS
+   ========================================================= */
+
+.sue-checkout-security-footer {
+    padding: 20px 0;
+
+    border-top: 1px solid var(--checkout-border);
+}
+
+.sue-checkout-policy-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+}
+
+.sue-checkout-policy-links a {
+    color: var(--checkout-muted);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.7;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sue-checkout-policy-links a:hover {
+    color: var(--checkout-primary);
+}
+
+/* =========================================================
+   SPINNER
+   ========================================================= */
+
+.sue-checkout-spinner {
+    animation:
+        sue-checkout-spin 800ms linear infinite;
+}
+
+@keyframes sue-checkout-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-checkout-page button:focus-visible,
+.sue-checkout-page a:focus-visible {
+    outline: 2px solid var(--checkout-olive);
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .sue-checkout-layout {
+        grid-template-columns:
+            minmax(0, 1fr) minmax(300px, 350px);
+
+        gap: 22px;
+    }
+
+    .sue-checkout-panel-header {
+        padding: 23px;
+    }
+
+    .sue-checkout-panel-body {
+        padding: 23px;
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 950px) {
+    .sue-checkout-container {
+        width: calc(100% - 40px);
+    }
+
+    .sue-checkout-layout {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+    }
+
+    .sue-checkout-summary-column {
+        position: static;
+    }
+
+    .sue-checkout-heading h1 {
+        font-size: 37px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .sue-checkout-page {
+        padding: 20px 0 45px;
+    }
+
+    .sue-checkout-container {
+        width: calc(100% - 28px);
+    }
+
+    .sue-checkout-breadcrumbs {
+        gap: 7px;
+
+        margin-bottom: 20px;
+
+        font-size: 11px;
+    }
+
+    .sue-checkout-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+
+        margin-bottom: 22px;
+    }
+
+    .sue-checkout-heading h1 {
+        font-size: 31px;
+    }
+
+    .sue-checkout-heading p {
+        font-size: 13px;
+    }
+
+    .sue-checkout-secure-label {
+        padding: 8px 11px;
+
+        font-size: 11px;
+    }
+
+    .sue-checkout-notice {
+        padding: 14px;
+
+        margin-bottom: 18px;
+    }
+
+    .sue-checkout-progress {
+        margin-bottom: 20px;
+        padding: 17px 8px;
+    }
+
+    .sue-checkout-step button {
+        gap: 8px;
+    }
+
+    .sue-checkout-step-number {
+        width: 31px;
+        height: 31px;
+
+        font-size: 12px;
+    }
+
+    .sue-checkout-step-label {
+        font-size: 10px;
+    }
+
+    .sue-checkout-step:not(:last-child)::after {
+        top: 15px;
+        left: calc(50% + 20px);
+
+        width: calc(100% - 40px);
+    }
+
+    .sue-checkout-panel-header {
+        padding: 19px 16px;
+    }
+
+    .sue-checkout-panel-header h2 {
+        font-size: 19px;
+    }
+
+    .sue-checkout-panel-header p {
+        font-size: 12px;
+    }
+
+    .sue-checkout-panel-body {
+        padding: 17px 14px;
+    }
+
+    .sue-checkout-main-column {
+        gap: 17px;
+    }
+
+    .sue-checkout-state {
+        min-height: 320px;
+
+        padding: 30px 20px;
+    }
+
+    .sue-checkout-state-actions {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .sue-checkout-state-actions .sue-checkout-button {
+        width: 100%;
+    }
+
+    .sue-checkout-policy-links {
+        gap: 10px 15px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .sue-checkout-container {
+        width: calc(100% - 20px);
+    }
+
+    .sue-checkout-step-label {
+        font-size: 9px;
+    }
+
+    .sue-checkout-panel-body {
+        padding: 13px 11px;
+    }
+
+    .sue-checkout-panel-header {
+        padding: 16px 13px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-checkout-page *,
+    .sue-checkout-page *::before,
+    .sue-checkout-page *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* SUE LUXURY COMMERCE 40.4R */
+.sue-checkout-button { font-family: var(--font-body); border-radius: var(--radius-button); }
+.sue-checkout-eyebrow { font-family: var(--font-body); font-weight: 700; letter-spacing: .12em; }
+.sue-checkout-heading { font-family: var(--font-heading); font-weight: 500; letter-spacing: -.025em; }
+.sue-checkout-layout { font-family: var(--font-body); }
+.sue-checkout-page { background-color: var(--sue-ivory); font-family: var(--font-body); }
+.sue-checkout-panel { border-radius: 8px; box-shadow: 0 8px 28px rgba(41,46,53,.055); }
+.sue-checkout-preview-total { font-variant-numeric: tabular-nums; }
+.sue-checkout-heading { font-family: var(--font-heading); font-weight: 500; }
+.sue-checkout-panel { border-radius: 8px; box-shadow: 0 8px 30px rgba(41,46,53,.055); }

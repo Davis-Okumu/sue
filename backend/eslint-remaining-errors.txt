@@ -1,0 +1,4571 @@
+﻿==================================================
+SUE BACKEND - REMAINING ESLINT ERRORS
+==================================================
+
+===== ESLINT RESULTS =====
+
+C:\ved\sue\backend\src\modules\auth\auth.routes.js
+  107:32  error  'req' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  145:5   error  'req' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  146:5   error  'res' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  166:5   error  'req' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  167:5   error  'res' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  191:5   error  'req' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  192:5   error  'res' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  216:5   error  'req' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+  217:5   error  'res' is defined but never used. Allowed unused args must match /^_/u  no-unused-vars
+
+C:\ved\sue\backend\src\modules\auth\password-reset.service.js
+  439:18  error  Unexpected control character(s) in regular expression: \x00  no-control-regex
+
+C:\ved\sue\backend\src\modules\auth\verification.service.js
+  320:12  error  Unexpected control character(s) in regular expression: \x00  no-control-regex
+  500:18  error  Unexpected control character(s) in regular expression: \x00  no-control-regex
+
+C:\ved\sue\backend\src\modules\customers\customers.service.js
+  27:5  error  'findCustomerPreferences' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+Γ£û 13 problems (13 errors, 0 warnings)
+
+
+====================================================================================================
+FILE: .\src\modules\auth\auth.routes.js
+====================================================================================================
+import { Router } from 'express';
+
+import {
+    authConfig,
+} from '../../config/env.js';
+
+import {
+    ApiError,
+} from '../../utils/api-error.js';
+
+import {
+    asyncHandler,
+} from '../../utils/async-handler.js';
+
+import {
+    validateBody,
+} from '../../middleware/validate-request.js';
+
+import {
+    authenticate,
+} from '../../middleware/authenticate.js';
+
+import {
+    authRateLimiter,
+    passwordResetRateLimiter,
+} from '../../middleware/rate-limit.js';
+
+import {
+    registerController,
+    loginController,
+    getSessionController,
+    refreshSessionController,
+    logoutController,
+    logoutAllController,
+    verifyEmailController,
+    resendVerificationController,
+    forgotPasswordController,
+    resetPasswordController,
+    validateResetTokenController,
+} from './auth.controller.js';
+
+import {
+    registerSchema,
+    loginSchema,
+    emailRequestSchema,
+    verifyEmailSchema,
+    resetPasswordSchema,
+    resetTokenSchema,
+} from './auth.validation.js';
+
+// ==================================================
+// ROUTER INITIALIZATION
+// ==================================================
+
+const router = Router();
+
+// ==================================================
+// AUTHENTICATION ROUTE PATHS
+// ==================================================
+
+export const AUTH_ROUTE_PATHS = Object.freeze({
+    REGISTER: '/register',
+
+    LOGIN: '/login',
+
+    SESSION: '/session',
+
+    REFRESH: '/refresh',
+
+    LOGOUT: '/logout',
+
+    LOGOUT_ALL: '/logout-all',
+
+    VERIFY_EMAIL: '/verify-email',
+
+    RESEND_VERIFICATION: '/resend-verification',
+
+    FORGOT_PASSWORD: '/forgot-password',
+
+    RESET_PASSWORD: '/reset-password',
+
+    VALIDATE_RESET_TOKEN: '/validate-reset-token',
+});
+
+// ==================================================
+// AUTHENTICATION ROUTE ERROR CODES
+// ==================================================
+
+export const AUTH_ROUTE_ERROR_CODES = Object.freeze({
+    AUTH_DISABLED:
+        'AUTH_DISABLED',
+
+    REGISTRATION_DISABLED:
+        'CUSTOMER_REGISTRATION_DISABLED',
+
+    EMAIL_VERIFICATION_DISABLED:
+        'EMAIL_VERIFICATION_DISABLED',
+
+    PASSWORD_RESET_DISABLED:
+        'PASSWORD_RESET_DISABLED',
+});
+
+// ==================================================
+// ROUTER RESPONSE SECURITY
+// ==================================================
+
+function applyAuthRouteHeaders(req, res, next) {
+    res.setHeader(
+        'Cache-Control',
+        'no-store, no-cache, must-revalidate, private',
+    );
+
+    res.setHeader(
+        'Pragma',
+        'no-cache',
+    );
+
+    res.setHeader(
+        'Expires',
+        '0',
+    );
+
+    res.setHeader(
+        'Referrer-Policy',
+        'no-referrer',
+    );
+
+    res.setHeader(
+        'X-Content-Type-Options',
+        'nosniff',
+    );
+
+    res.vary('Cookie');
+
+    next();
+}
+
+router.use(applyAuthRouteHeaders);
+
+// ==================================================
+// AUTHENTICATION FEATURE GUARD
+// ==================================================
+
+export function requireAuthenticationEnabled(
+    req,
+    res,
+    next,
+) {
+    if (authConfig.enabled !== true) {
+        return next(
+            ApiError.featureDisabled(
+                'Customer authentication is currently unavailable.',
+                AUTH_ROUTE_ERROR_CODES.AUTH_DISABLED,
+            ),
+        );
+    }
+
+    return next();
+}
+
+// ==================================================
+// REGISTRATION FEATURE GUARD
+// ==================================================
+
+export function requireRegistrationEnabled(
+    req,
+    res,
+    next,
+) {
+    if (
+        authConfig.enabled !== true
+        || authConfig.registrationEnabled !== true
+    ) {
+        return next(
+            ApiError.featureDisabled(
+                'Customer registration is currently unavailable.',
+                AUTH_ROUTE_ERROR_CODES
+                    .REGISTRATION_DISABLED,
+            ),
+        );
+    }
+
+    return next();
+}
+
+// ==================================================
+// EMAIL VERIFICATION FEATURE GUARD
+// ==================================================
+
+export function requireEmailVerificationEnabled(
+    req,
+    res,
+    next,
+) {
+    if (
+        authConfig.enabled !== true
+        || authConfig.emailVerification.enabled !== true
+    ) {
+        return next(
+            ApiError.featureDisabled(
+                'Email verification is currently unavailable.',
+                AUTH_ROUTE_ERROR_CODES
+                    .EMAIL_VERIFICATION_DISABLED,
+            ),
+        );
+    }
+
+    return next();
+}
+
+// ==================================================
+// PASSWORD RESET FEATURE GUARD
+// ==================================================
+
+export function requirePasswordResetEnabled(
+    req,
+    res,
+    next,
+) {
+    if (
+        authConfig.enabled !== true
+        || authConfig.passwordReset.enabled !== true
+    ) {
+        return next(
+            ApiError.featureDisabled(
+                'Password recovery is currently unavailable.',
+                AUTH_ROUTE_ERROR_CODES
+                    .PASSWORD_RESET_DISABLED,
+            ),
+        );
+    }
+
+    return next();
+}
+
+// ==================================================
+// CUSTOMER REGISTRATION
+// ==================================================
+
+/**
+ * POST /api/v1/auth/register
+ *
+ * Access: Public
+ *
+ * Responsibilities:
+ * - Enforce authentication and registration availability.
+ * - Apply authentication rate limiting.
+ * - Validate registration information.
+ * - Create the customer account.
+ * - Establish a session or require email verification.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.REGISTER,
+
+    requireAuthenticationEnabled,
+
+    requireRegistrationEnabled,
+
+    authRateLimiter,
+
+    validateBody(registerSchema),
+
+    asyncHandler(registerController),
+);
+
+// ==================================================
+// CUSTOMER LOGIN
+// ==================================================
+
+/**
+ * POST /api/v1/auth/login
+ *
+ * Access: Public
+ *
+ * Responsibilities:
+ * - Validate login credentials.
+ * - Enforce authentication rate limits.
+ * - Apply persistent account lockout protection.
+ * - Establish a secure authenticated session.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.LOGIN,
+
+    requireAuthenticationEnabled,
+
+    authRateLimiter,
+
+    validateBody(loginSchema),
+
+    asyncHandler(loginController),
+);
+
+// ==================================================
+// CURRENT CUSTOMER SESSION
+// ==================================================
+
+/**
+ * GET /api/v1/auth/session
+ *
+ * Access: Public
+ *
+ * Returns the current authenticated customer session
+ * or an anonymous session response.
+ *
+ * Authentication middleware is deliberately omitted
+ * because anonymous visitors must also be supported.
+ */
+
+router.get(
+    AUTH_ROUTE_PATHS.SESSION,
+
+    asyncHandler(getSessionController),
+);
+
+// ==================================================
+// REFRESH CUSTOMER SESSION
+// ==================================================
+
+/**
+ * POST /api/v1/auth/refresh
+ *
+ * Access: Authenticated customer
+ *
+ * Refreshes the existing authenticated session.
+ * Does not create a session for an anonymous visitor.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.REFRESH,
+
+    requireAuthenticationEnabled,
+
+    authenticate,
+
+    asyncHandler(refreshSessionController),
+);
+
+// ==================================================
+// LOGOUT CURRENT SESSION
+// ==================================================
+
+/**
+ * POST /api/v1/auth/logout
+ *
+ * Access: Public
+ *
+ * Destroys the current session and clears its cookie.
+ *
+ * Authentication middleware is deliberately omitted
+ * so expired or invalid sessions can also be cleared.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.LOGOUT,
+
+    asyncHandler(logoutController),
+);
+
+// ==================================================
+// LOGOUT ALL CUSTOMER SESSIONS
+// ==================================================
+
+/**
+ * POST /api/v1/auth/logout-all
+ *
+ * Access: Authenticated customer
+ *
+ * Invalidates all sessions belonging to the
+ * authenticated customer.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.LOGOUT_ALL,
+
+    requireAuthenticationEnabled,
+
+    authRateLimiter,
+
+    authenticate,
+
+    asyncHandler(logoutAllController),
+);
+
+// ==================================================
+// EMAIL VERIFICATION
+// ==================================================
+
+/**
+ * POST /api/v1/auth/verify-email
+ *
+ * Access: Public
+ *
+ * Validates an email verification code.
+ *
+ * An authenticated session is not required because
+ * the customer may not yet have verified their email.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.VERIFY_EMAIL,
+
+    requireAuthenticationEnabled,
+
+    requireEmailVerificationEnabled,
+
+    authRateLimiter,
+
+    validateBody(verifyEmailSchema),
+
+    asyncHandler(verifyEmailController),
+);
+
+// ==================================================
+// RESEND EMAIL VERIFICATION CODE
+// ==================================================
+
+/**
+ * POST /api/v1/auth/resend-verification
+ *
+ * Access: Public
+ *
+ * Requests another email verification code.
+ * Additional resend cooldown enforcement belongs
+ * to the verification service and repository.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.RESEND_VERIFICATION,
+
+    requireAuthenticationEnabled,
+
+    requireEmailVerificationEnabled,
+
+    authRateLimiter,
+
+    validateBody(emailRequestSchema),
+
+    asyncHandler(resendVerificationController),
+);
+
+// ==================================================
+// REQUEST PASSWORD RECOVERY
+// ==================================================
+
+/**
+ * POST /api/v1/auth/forgot-password
+ *
+ * Access: Public
+ *
+ * Initiates password recovery without requiring
+ * an authenticated customer session.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.FORGOT_PASSWORD,
+
+    requireAuthenticationEnabled,
+
+    requirePasswordResetEnabled,
+
+    passwordResetRateLimiter,
+
+    validateBody(emailRequestSchema),
+
+    asyncHandler(forgotPasswordController),
+);
+
+// ==================================================
+// VALIDATE PASSWORD RESET TOKEN
+// ==================================================
+
+/**
+ * POST /api/v1/auth/validate-reset-token
+ *
+ * Access: Public
+ *
+ * Checks whether a password reset token remains valid.
+ *
+ * POST is used to avoid placing sensitive reset
+ * tokens in request URLs.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.VALIDATE_RESET_TOKEN,
+
+    requireAuthenticationEnabled,
+
+    requirePasswordResetEnabled,
+
+    passwordResetRateLimiter,
+
+    validateBody(resetTokenSchema),
+
+    asyncHandler(validateResetTokenController),
+);
+
+// ==================================================
+// RESET CUSTOMER PASSWORD
+// ==================================================
+
+/**
+ * POST /api/v1/auth/reset-password
+ *
+ * Access: Public
+ *
+ * Validates the reset token and replacement password.
+ * Successful password recovery invalidates previous
+ * authenticated sessions through auth version checks.
+ */
+
+router.post(
+    AUTH_ROUTE_PATHS.RESET_PASSWORD,
+
+    requireAuthenticationEnabled,
+
+    requirePasswordResetEnabled,
+
+    passwordResetRateLimiter,
+
+    validateBody(resetPasswordSchema),
+
+    asyncHandler(resetPasswordController),
+);
+
+// ==================================================
+// AUTHENTICATION ROUTE DEFINITIONS
+// ==================================================
+
+const routeDefinitions = [
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.REGISTER,
+        access: 'public',
+        feature: 'registration',
+        validation: 'registerSchema',
+        rateLimit: 'auth',
+    },
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.LOGIN,
+        access: 'public',
+        feature: 'authentication',
+        validation: 'loginSchema',
+        rateLimit: 'auth',
+    },
+    {
+        method: 'GET',
+        path: AUTH_ROUTE_PATHS.SESSION,
+        access: 'public',
+        feature: 'session',
+        validation: null,
+        rateLimit: 'general',
+    },
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.REFRESH,
+        access: 'authenticated',
+        feature: 'authentication',
+        validation: null,
+        rateLimit: 'general',
+    },
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.LOGOUT,
+        access: 'public',
+        feature: 'session',
+        validation: null,
+        rateLimit: 'general',
+    },
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.LOGOUT_ALL,
+        access: 'authenticated',
+        feature: 'authentication',
+        validation: null,
+        rateLimit: 'auth',
+    },
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.VERIFY_EMAIL,
+        access: 'public',
+        feature: 'emailVerification',
+        validation: 'verifyEmailSchema',
+        rateLimit: 'auth',
+    },
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.RESEND_VERIFICATION,
+        access: 'public',
+        feature: 'emailVerification',
+        validation: 'emailRequestSchema',
+        rateLimit: 'auth',
+    },
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.FORGOT_PASSWORD,
+        access: 'public',
+        feature: 'passwordReset',
+        validation: 'emailRequestSchema',
+        rateLimit: 'passwordReset',
+    },
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.VALIDATE_RESET_TOKEN,
+        access: 'public',
+        feature: 'passwordReset',
+        validation: 'resetTokenSchema',
+        rateLimit: 'passwordReset',
+    },
+    {
+        method: 'POST',
+        path: AUTH_ROUTE_PATHS.RESET_PASSWORD,
+        access: 'public',
+        feature: 'passwordReset',
+        validation: 'resetPasswordSchema',
+        rateLimit: 'passwordReset',
+    },
+];
+
+export const AUTH_ROUTE_DEFINITIONS = Object.freeze(
+    routeDefinitions.map((definition) => {
+        return Object.freeze({
+            ...definition,
+
+            csrfProtected:
+                definition.method === 'POST',
+        });
+    }),
+);
+
+// ==================================================
+// ROUTE FEATURE AVAILABILITY
+// ==================================================
+
+export function isAuthenticationRouteFeatureEnabled(
+    feature,
+) {
+    switch (feature) {
+        case 'session':
+            return true;
+
+        case 'authentication':
+            return authConfig.enabled === true;
+
+        case 'registration':
+            return (
+                authConfig.enabled === true
+                && authConfig.registrationEnabled === true
+            );
+
+        case 'emailVerification':
+            return (
+                authConfig.enabled === true
+                && authConfig.emailVerification.enabled === true
+            );
+
+        case 'passwordReset':
+            return (
+                authConfig.enabled === true
+                && authConfig.passwordReset.enabled === true
+            );
+
+        default:
+            return false;
+    }
+}
+
+// ==================================================
+// AUTHENTICATION ROUTE INFORMATION
+// ==================================================
+
+export function getAuthenticationRouteDefinitions() {
+    return AUTH_ROUTE_DEFINITIONS.map(
+        (definition) => ({
+            ...definition,
+
+            enabled:
+                isAuthenticationRouteFeatureEnabled(
+                    definition.feature,
+                ),
+        }),
+    );
+}
+
+// ==================================================
+// AUTHENTICATION ROUTE STATISTICS
+// ==================================================
+
+export function getAuthenticationRouteStatistics() {
+    const definitions =
+        getAuthenticationRouteDefinitions();
+
+    const enabled = definitions.filter(
+        (definition) => definition.enabled,
+    );
+
+    const authenticated = definitions.filter(
+        (definition) => {
+            return definition.access === 'authenticated';
+        },
+    );
+
+    const publicRoutes = definitions.filter(
+        (definition) => {
+            return definition.access === 'public';
+        },
+    );
+
+    const validated = definitions.filter(
+        (definition) => {
+            return definition.validation !== null;
+        },
+    );
+
+    return {
+        totalRoutes:
+            definitions.length,
+
+        enabledRoutes:
+            enabled.length,
+
+        disabledRoutes:
+            definitions.length - enabled.length,
+
+        authenticatedRoutes:
+            authenticated.length,
+
+        publicRoutes:
+            publicRoutes.length,
+
+        validatedRoutes:
+            validated.length,
+
+        getRoutes:
+            definitions.filter(
+                (definition) => definition.method === 'GET',
+            ).length,
+
+        postRoutes:
+            definitions.filter(
+                (definition) => definition.method === 'POST',
+            ).length,
+    };
+}
+
+// ==================================================
+// AUTHENTICATION ROUTER EXPORTS
+// ==================================================
+
+export const authRouter = router;
+
+export default authRouter;
+
+====================================================================================================
+FILE: .\src\modules\auth\verification.service.js
+====================================================================================================
+import {
+    createHmac,
+    randomInt,
+    timingSafeEqual,
+} from 'node:crypto';
+
+import {
+    appConfig,
+    authConfig,
+    emailConfig,
+    sessionConfig,
+} from '../../config/env.js';
+
+import {
+    ApiError,
+} from '../../utils/api-error.js';
+
+import {
+    AUTH_CODE_PURPOSES,
+    AUTH_CUSTOMER_STATUSES,
+    AUTH_OPERATION_RESULTS,
+    findCustomerById,
+    findCustomerByEmail,
+    findLatestAuthenticationCode,
+    createEmailVerificationCode,
+    completeEmailVerification,
+} from './auth.repository.js';
+
+// ==================================================
+// VERIFICATION CONSTANTS
+// ==================================================
+
+export const VERIFICATION_PURPOSES = Object.freeze({
+    EMAIL: AUTH_CODE_PURPOSES.EMAIL_VERIFICATION,
+});
+
+export const VERIFICATION_STATUSES = Object.freeze({
+    SENT: 'sent',
+    VERIFIED: 'verified',
+    ACCEPTED: 'accepted',
+    ALREADY_VERIFIED: 'already_verified',
+    INVALID: 'invalid',
+    EXPIRED: 'expired',
+    UNAVAILABLE: 'unavailable',
+    COOLDOWN: 'cooldown',
+    ATTEMPTS_EXHAUSTED: 'attempts_exhausted',
+});
+
+export const VERIFICATION_ERROR_CODES = Object.freeze({
+    DISABLED: 'EMAIL_VERIFICATION_DISABLED',
+    INVALID_CODE: 'INVALID_VERIFICATION_CODE',
+    EXPIRED_CODE: 'VERIFICATION_CODE_EXPIRED',
+    USED_CODE: 'VERIFICATION_CODE_USED',
+    MAX_ATTEMPTS: 'VERIFICATION_ATTEMPTS_EXCEEDED',
+    COOLDOWN: 'VERIFICATION_COOLDOWN_ACTIVE',
+    DELIVERY_FAILED: 'VERIFICATION_DELIVERY_FAILED',
+    DELIVERY_UNAVAILABLE: 'VERIFICATION_DELIVERY_UNAVAILABLE',
+    ACCOUNT_UNAVAILABLE: 'ACCOUNT_UNAVAILABLE',
+    CONFIGURATION_ERROR: 'VERIFICATION_CONFIGURATION_ERROR',
+});
+
+const HASH_VERSION = 'v1';
+
+const HASH_DOMAIN = 'sue:auth:email-verification';
+
+const DEFAULT_DELIVERY_TIMEOUT_MS = 15000;
+
+const MAX_DELIVERY_TIMEOUT_MS = 60000;
+
+const GENERIC_RESEND_MESSAGE =
+    'If your account requires verification, a verification code will be sent to your email address.';
+
+// ==================================================
+// INTERNAL DELIVERY PROVIDER
+// ==================================================
+
+let emailDeliveryProvider = null;
+
+let deliveryTimeoutMs = DEFAULT_DELIVERY_TIMEOUT_MS;
+
+// ==================================================
+// CONFIGURATION ERROR
+// ==================================================
+
+export class VerificationConfigurationError extends Error {
+    constructor(message) {
+        super(message);
+
+        this.name = 'VerificationConfigurationError';
+
+        this.code =
+            VERIFICATION_ERROR_CODES.CONFIGURATION_ERROR;
+    }
+}
+
+// ==================================================
+// CONFIGURATION VALIDATION
+// ==================================================
+
+function assertPositiveInteger(
+    value,
+    name,
+    maximum,
+) {
+    if (
+        !Number.isSafeInteger(value)
+        || value < 1
+        || value > maximum
+    ) {
+        throw new VerificationConfigurationError(
+            `Invalid verification configuration: ${name}.`,
+        );
+    }
+
+    return value;
+}
+
+export function validateVerificationConfiguration() {
+    const configuration =
+        authConfig.emailVerification;
+
+    if (
+        !configuration
+        || typeof configuration !== 'object'
+    ) {
+        throw new VerificationConfigurationError(
+            'Email verification configuration is missing.',
+        );
+    }
+
+    const codeLength = assertPositiveInteger(
+        configuration.codeLength,
+        'code length',
+        10,
+    );
+
+    if (codeLength < 6) {
+        throw new VerificationConfigurationError(
+            'Verification codes must contain at least six digits.',
+        );
+    }
+
+    const expiryMinutes = assertPositiveInteger(
+        configuration.expiryMinutes,
+        'expiry minutes',
+        1440,
+    );
+
+    const maxAttempts = assertPositiveInteger(
+        configuration.maxAttempts,
+        'maximum attempts',
+        100,
+    );
+
+    const resendSeconds = assertPositiveInteger(
+        configuration.resendSeconds,
+        'resend cooldown',
+        86400,
+    );
+
+    if (
+        resendSeconds >= expiryMinutes * 60
+    ) {
+        throw new VerificationConfigurationError(
+            'The resend cooldown must be shorter than the verification expiry period.',
+        );
+    }
+
+    if (
+        typeof sessionConfig.secret !== 'string'
+        || Buffer.byteLength(
+            sessionConfig.secret,
+            'utf8',
+        ) < 32
+    ) {
+        throw new VerificationConfigurationError(
+            'A secure application secret is required for verification code hashing.',
+        );
+    }
+
+    return Object.freeze({
+        codeLength,
+        expiryMinutes,
+        maxAttempts,
+        resendSeconds,
+    });
+}
+
+// ==================================================
+// FEATURE AVAILABILITY
+// ==================================================
+
+export function isEmailVerificationEnabled() {
+    return (
+        authConfig.enabled === true
+        && authConfig.emailVerification.enabled === true
+    );
+}
+
+export function isVerificationDeliveryConfigured() {
+    return (
+        emailConfig.enabled === true
+        && typeof emailDeliveryProvider === 'function'
+    );
+}
+
+export function isEmailVerificationAvailable() {
+    return (
+        isEmailVerificationEnabled()
+        && isVerificationDeliveryConfigured()
+    );
+}
+
+function assertEmailVerificationEnabled() {
+    if (!isEmailVerificationEnabled()) {
+        throw ApiError.featureDisabled(
+            'Email verification is currently unavailable.',
+            VERIFICATION_ERROR_CODES.DISABLED,
+        );
+    }
+
+    validateVerificationConfiguration();
+}
+
+function assertVerificationDeliveryAvailable() {
+    if (!isVerificationDeliveryConfigured()) {
+        throw ApiError.serviceUnavailable(
+            'Verification email delivery is currently unavailable.',
+            {
+                code:
+                    VERIFICATION_ERROR_CODES
+                        .DELIVERY_UNAVAILABLE,
+            },
+        );
+    }
+}
+
+// ==================================================
+// EMAIL DELIVERY PROVIDER REGISTRATION
+// ==================================================
+
+export function configureVerificationEmailDelivery(
+    provider,
+    {
+        timeoutMs = DEFAULT_DELIVERY_TIMEOUT_MS,
+    } = {},
+) {
+    if (typeof provider !== 'function') {
+        throw new VerificationConfigurationError(
+            'The verification email provider must be a function.',
+        );
+    }
+
+    deliveryTimeoutMs = assertPositiveInteger(
+        timeoutMs,
+        'email delivery timeout',
+        MAX_DELIVERY_TIMEOUT_MS,
+    );
+
+    emailDeliveryProvider = provider;
+
+    return {
+        configured: true,
+        timeoutMs: deliveryTimeoutMs,
+    };
+}
+
+// ==================================================
+// INTERNAL INPUT NORMALIZATION
+// ==================================================
+
+function normalizeCustomerId(value) {
+    if (
+        typeof value !== 'string'
+        && typeof value !== 'number'
+        && typeof value !== 'bigint'
+    ) {
+        throw new TypeError(
+            'Invalid customer identifier.',
+        );
+    }
+
+    if (
+        typeof value === 'number'
+        && !Number.isSafeInteger(value)
+    ) {
+        throw new TypeError(
+            'Invalid customer identifier.',
+        );
+    }
+
+    const id = String(value);
+
+    if (
+        !/^[1-9][0-9]{0,19}$/u.test(id)
+        || BigInt(id) > 18446744073709551615n
+    ) {
+        throw new TypeError(
+            'Invalid customer identifier.',
+        );
+    }
+
+    return id;
+}
+
+function normalizeEmail(value) {
+    if (typeof value !== 'string') {
+        throw ApiError.badRequest(
+            'A valid email address is required.',
+        );
+    }
+
+    const email = value
+        .trim()
+        .toLowerCase();
+
+    if (
+        !email
+        || email.length > 254
+        || /[\r\n\u0000]/u.test(email)
+        || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/u.test(email)
+    ) {
+        throw ApiError.badRequest(
+            'A valid email address is required.',
+        );
+    }
+
+    return email;
+}
+
+function normalizeVerificationCode(value) {
+    if (typeof value !== 'string') {
+        throw ApiError.badRequest(
+            'A valid verification code is required.',
+            VERIFICATION_ERROR_CODES.INVALID_CODE,
+        );
+    }
+
+    const code = value.trim();
+
+    const {
+        codeLength,
+    } = validateVerificationConfiguration();
+
+    const pattern = new RegExp(
+        `^[0-9]{${codeLength}}$`,
+        'u',
+    );
+
+    if (!pattern.test(code)) {
+        throw ApiError.badRequest(
+            'A valid verification code is required.',
+            VERIFICATION_ERROR_CODES.INVALID_CODE,
+        );
+    }
+
+    return code;
+}
+
+// ==================================================
+// VERIFICATION CODE GENERATION
+// ==================================================
+
+export function generateVerificationCode() {
+    const {
+        codeLength,
+    } = validateVerificationConfiguration();
+
+    const upperBound = 10 ** codeLength;
+
+    return randomInt(
+        0,
+        upperBound,
+    )
+        .toString()
+        .padStart(codeLength, '0');
+}
+
+// ==================================================
+// VERIFICATION HASHING KEY
+// ==================================================
+
+function getVerificationHashKey() {
+    validateVerificationConfiguration();
+
+    return createHmac(
+        'sha256',
+        sessionConfig.secret,
+    )
+        .update(HASH_DOMAIN, 'utf8')
+        .digest();
+}
+
+// ==================================================
+// VERIFICATION CODE HASHING
+// ==================================================
+
+export function hashVerificationCode(
+    customerId,
+    code,
+) {
+    const id = normalizeCustomerId(customerId);
+
+    const normalizedCode =
+        normalizeVerificationCode(code);
+
+    const payload = JSON.stringify([
+        HASH_VERSION,
+        HASH_DOMAIN,
+        id,
+        VERIFICATION_PURPOSES.EMAIL,
+        normalizedCode,
+    ]);
+
+    const digest = createHmac(
+        'sha256',
+        getVerificationHashKey(),
+    )
+        .update(payload, 'utf8')
+        .digest('hex');
+
+    return `${HASH_VERSION}:${digest}`;
+}
+
+// ==================================================
+// CONSTANT-TIME HASH COMPARISON
+// ==================================================
+
+export function compareVerificationHashes(
+    expectedHash,
+    actualHash,
+) {
+    if (
+        typeof expectedHash !== 'string'
+        || typeof actualHash !== 'string'
+    ) {
+        return false;
+    }
+
+    const pattern = /^v1:[a-f0-9]{64}$/u;
+
+    if (
+        !pattern.test(expectedHash)
+        || !pattern.test(actualHash)
+    ) {
+        return false;
+    }
+
+    const expected = Buffer.from(
+        expectedHash.slice(3),
+        'hex',
+    );
+
+    const actual = Buffer.from(
+        actualHash.slice(3),
+        'hex',
+    );
+
+    if (expected.length !== actual.length) {
+        return false;
+    }
+
+    return timingSafeEqual(
+        expected,
+        actual,
+    );
+}
+
+export function verifyCodeAgainstHash(
+    customerId,
+    code,
+    storedHash,
+) {
+    const candidateHash = hashVerificationCode(
+        customerId,
+        code,
+    );
+
+    return compareVerificationHashes(
+        storedHash,
+        candidateHash,
+    );
+}
+
+// ==================================================
+// EMAIL TEMPLATE HELPERS
+// ==================================================
+
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/gu, '&amp;')
+        .replace(/</gu, '&lt;')
+        .replace(/>/gu, '&gt;')
+        .replace(/"/gu, '&quot;')
+        .replace(/'/gu, '&#39;');
+}
+
+function sanitizeSubject(value) {
+    return String(value)
+        .replace(/[\r\n\u0000]/gu, ' ')
+        .trim()
+        .slice(0, 200);
+}
+
+function getApplicationName() {
+    const name = String(
+        appConfig.name || 'SUE',
+    ).trim();
+
+    return name || 'SUE';
+}
+
+// ==================================================
+// VERIFICATION EMAIL TEMPLATE
+// ==================================================
+
+export function buildVerificationEmail({
+    customer,
+    code,
+    expiryMinutes,
+}) {
+    const applicationName =
+        getApplicationName();
+
+    const recipient = normalizeEmail(
+        customer.email,
+    );
+
+    const firstName = String(
+        customer.first_name || 'there',
+    ).trim();
+
+    const verificationCode =
+        normalizeVerificationCode(code);
+
+    const expiry = assertPositiveInteger(
+        expiryMinutes,
+        'email template expiry',
+        1440,
+    );
+
+    const safeApplicationName =
+        escapeHtml(applicationName);
+
+    const safeFirstName =
+        escapeHtml(firstName);
+
+    const safeCode =
+        escapeHtml(verificationCode);
+
+    const subject = sanitizeSubject(
+        `Verify your email address | ${applicationName}`,
+    );
+
+    const text = [
+        `Hello ${firstName},`,
+        '',
+        `Thank you for creating an account with ${applicationName}.`,
+        '',
+        'Your email verification code is:',
+        '',
+        verificationCode,
+        '',
+        `This code expires in ${expiry} minutes.`,
+        '',
+        'Do not share this code with anyone.',
+        '',
+        'If you did not request this verification, you can ignore this email.',
+        '',
+        'Kind regards,',
+        `The ${applicationName} Team`,
+    ].join('\n');
+
+    const html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Email verification</title>
+</head>
+
+<body style="
+    margin: 0;
+    padding: 24px;
+    background-color: #F6F2E9;
+    font-family: Arial, sans-serif;
+    color: #18201A;
+">
+
+    <table
+        role="presentation"
+        width="100%"
+        cellspacing="0"
+        cellpadding="0"
+        style="max-width: 600px; margin: auto;"
+    >
+        <tr>
+            <td style="
+                background-color: #1D3523;
+                color: #FFFFFF;
+                padding: 28px;
+                text-align: center;
+            ">
+                <h1 style="
+                    margin: 0;
+                    font-size: 24px;
+                ">
+                    ${safeApplicationName}
+                </h1>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="
+                background-color: #FFFFFF;
+                padding: 32px;
+            ">
+                <h2 style="
+                    margin-top: 0;
+                    color: #1D3523;
+                    font-size: 22px;
+                ">
+                    Verify your email address
+                </h2>
+
+                <p>Hello ${safeFirstName},</p>
+
+                <p style="line-height: 1.7;">
+                    Thank you for creating an account
+                    with ${safeApplicationName}.
+                    Use the verification code below
+                    to confirm your email address.
+                </p>
+
+                <div style="
+                    background-color: #E8E9DB;
+                    padding: 24px;
+                    margin: 28px 0;
+                    text-align: center;
+                    border-radius: 8px;
+                    color: #1D3523;
+                    font-size: 32px;
+                    font-weight: bold;
+                    letter-spacing: 6px;
+                ">
+                    ${safeCode}
+                </div>
+
+                <p style="line-height: 1.7;">
+                    This code expires in
+                    <strong>${expiry} minutes.</strong>
+                </p>
+
+                <p style="line-height: 1.7;">
+                    For your security, do not share
+                    this code with anyone.
+                </p>
+
+                <p style="
+                    color: #59645B;
+                    font-size: 14px;
+                    line-height: 1.7;
+                ">
+                    If you did not request this
+                    verification, you can safely
+                    ignore this email.
+                </p>
+
+                <p style="margin-bottom: 0;">
+                    Kind regards,<br>
+                    The ${safeApplicationName} Team
+                </p>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="
+                padding: 20px;
+                text-align: center;
+                color: #59645B;
+                font-size: 12px;
+            ">
+                ${safeApplicationName}
+                â€” Automated account notification
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+    `.trim();
+
+    return {
+        to: recipient,
+        subject,
+        text,
+        html,
+    };
+}
+
+// ==================================================
+// SAFE DELIVERY ERROR LOGGING
+// ==================================================
+
+function getSafeErrorCode(error) {
+    const code = error?.code;
+
+    if (
+        typeof code === 'string'
+        && /^[A-Z0-9_]{1,64}$/u.test(code)
+    ) {
+        return code;
+    }
+
+    return 'EMAIL_DELIVERY_ERROR';
+}
+
+function logVerificationDeliveryFailure(error) {
+    console.error(
+        JSON.stringify({
+            timestamp: new Date().toISOString(),
+            level: 'error',
+            event: 'verification_email_delivery_failed',
+            code: getSafeErrorCode(error),
+        }),
+    );
+}
+
+// ==================================================
+// EMAIL DELIVERY WITH TIMEOUT
+// ==================================================
+
+async function deliverVerificationEmail(message) {
+    assertVerificationDeliveryAvailable();
+
+    const provider = emailDeliveryProvider;
+
+    const controller = new AbortController();
+
+    let timeout;
+
+    try {
+        const delivery = Promise.resolve()
+            .then(() => provider({
+                ...message,
+                signal: controller.signal,
+            }));
+
+        const deadline = new Promise(
+            (_resolve, reject) => {
+                timeout = setTimeout(() => {
+                    controller.abort();
+
+                    const error = new Error(
+                        'Verification email delivery timed out.',
+                    );
+
+                    error.code = 'EMAIL_DELIVERY_TIMEOUT';
+
+                    reject(error);
+                }, deliveryTimeoutMs);
+            },
+        );
+
+        const result = await Promise.race([
+            delivery,
+            deadline,
+        ]);
+
+        if (
+            result === false
+            || result?.success === false
+            || result?.accepted === false
+            || (
+                Array.isArray(result?.accepted)
+                && result.accepted.length === 0
+            )
+        ) {
+            const error = new Error(
+                'The email provider rejected the message.',
+            );
+
+            error.code = 'EMAIL_DELIVERY_REJECTED';
+
+            throw error;
+        }
+
+        return {
+            accepted: true,
+        };
+    } catch (error) {
+        logVerificationDeliveryFailure(error);
+
+        throw ApiError.serviceUnavailable(
+            'The verification email could not be sent. Please try again later.',
+            {
+                code:
+                    VERIFICATION_ERROR_CODES
+                        .DELIVERY_FAILED,
+            },
+        );
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+// ==================================================
+// SAFE VERIFICATION RESPONSE
+// ==================================================
+
+function buildVerificationSentResponse(result) {
+    const {
+        codeLength,
+        expiryMinutes,
+        resendSeconds,
+    } = validateVerificationConfiguration();
+
+    return {
+        sent: true,
+
+        status:
+            VERIFICATION_STATUSES.SENT,
+
+        requiresEmailVerification: true,
+
+        codeLength,
+
+        expiresInSeconds:
+            expiryMinutes * 60,
+
+        resendAfterSeconds:
+            result.resendAfterSeconds
+            ?? resendSeconds,
+
+        message:
+            'A verification code has been sent to your email address.',
+    };
+}
+
+function buildGenericResendResponse() {
+    const {
+        codeLength,
+        expiryMinutes,
+        resendSeconds,
+    } = validateVerificationConfiguration();
+
+    return {
+        accepted: true,
+
+        status:
+            VERIFICATION_STATUSES.ACCEPTED,
+
+        codeLength,
+
+        expiresInSeconds:
+            expiryMinutes * 60,
+
+        resendAfterSeconds:
+            resendSeconds,
+
+        message:
+            GENERIC_RESEND_MESSAGE,
+    };
+}
+
+// ==================================================
+// REPOSITORY ISSUE ERROR HANDLING
+// ==================================================
+
+function handleVerificationIssueFailure(result) {
+    switch (result.status) {
+        case AUTH_OPERATION_RESULTS.NOT_FOUND:
+        case AUTH_OPERATION_RESULTS.ACCOUNT_UNAVAILABLE:
+            throw ApiError.forbidden(
+                'This account is currently unavailable.',
+                VERIFICATION_ERROR_CODES
+                    .ACCOUNT_UNAVAILABLE,
+            );
+
+        case AUTH_OPERATION_RESULTS.ALREADY_VERIFIED:
+            return {
+                sent: false,
+                verified: true,
+                status:
+                    VERIFICATION_STATUSES
+                        .ALREADY_VERIFIED,
+                requiresEmailVerification: false,
+            };
+
+        case AUTH_OPERATION_RESULTS.COOLDOWN_ACTIVE:
+            throw ApiError.tooManyRequests(
+                'Please wait before requesting another verification code.',
+                {
+                    code:
+                        VERIFICATION_ERROR_CODES
+                            .COOLDOWN,
+
+                    retryAfter:
+                        Math.max(
+                            1,
+                            Number(
+                                result.retryAfterSeconds,
+                            ) || 1,
+                        ),
+                },
+            );
+
+        default:
+            throw ApiError.internal(
+                'Unable to create a verification code.',
+            );
+    }
+}
+
+// ==================================================
+// ISSUE AND DELIVER VERIFICATION CODE
+// ==================================================
+
+async function issueVerificationCode(customer) {
+    assertEmailVerificationEnabled();
+
+    assertVerificationDeliveryAvailable();
+
+    if (
+        !customer
+        || customer.status
+        !== AUTH_CUSTOMER_STATUSES.ACTIVE
+    ) {
+        throw ApiError.forbidden(
+            'This account is currently unavailable.',
+            VERIFICATION_ERROR_CODES
+                .ACCOUNT_UNAVAILABLE,
+        );
+    }
+
+    if (customer.email_verified_at) {
+        return {
+            sent: false,
+            verified: true,
+            status:
+                VERIFICATION_STATUSES
+                    .ALREADY_VERIFIED,
+            requiresEmailVerification: false,
+        };
+    }
+
+    const configuration =
+        validateVerificationConfiguration();
+
+    const customerId =
+        normalizeCustomerId(customer.id);
+
+    const code =
+        generateVerificationCode();
+
+    const codeHash =
+        hashVerificationCode(
+            customerId,
+            code,
+        );
+
+    const result =
+        await createEmailVerificationCode(
+            customerId,
+            {
+                codeHash,
+
+                expiryMinutes:
+                    configuration.expiryMinutes,
+
+                resendSeconds:
+                    configuration.resendSeconds,
+            },
+        );
+
+    if (!result.success) {
+        return handleVerificationIssueFailure(
+            result,
+        );
+    }
+
+    // The repository supplies the current email address
+    // from the customer row locked during code creation.
+
+    const message = buildVerificationEmail({
+        customer: {
+            ...customer,
+            email: result.email,
+        },
+
+        code,
+
+        expiryMinutes:
+            configuration.expiryMinutes,
+    });
+
+    // The database transaction has already committed.
+    // Do not hold database locks while sending email.
+
+    await deliverVerificationEmail(message);
+
+    return buildVerificationSentResponse(result);
+}
+
+// ==================================================
+// INITIAL EMAIL VERIFICATION
+// ==================================================
+
+export async function sendInitialVerificationCode(
+    customerId,
+) {
+    assertEmailVerificationEnabled();
+
+    assertVerificationDeliveryAvailable();
+
+    const id = normalizeCustomerId(customerId);
+
+    const customer = await findCustomerById(id);
+
+    return issueVerificationCode(customer);
+}
+
+// ==================================================
+// REGISTRATION VERIFICATION
+// ==================================================
+
+export async function sendRegistrationVerification(
+    customer,
+) {
+    if (!isEmailVerificationEnabled()) {
+        return {
+            sent: false,
+            requiresEmailVerification: false,
+            status: VERIFICATION_STATUSES.UNAVAILABLE,
+        };
+    }
+
+    if (!customer?.id) {
+        throw new TypeError(
+            'A registered customer is required.',
+        );
+    }
+
+    return sendInitialVerificationCode(
+        customer.id,
+    );
+}
+
+// ==================================================
+// PUBLIC RESEND VERIFICATION REQUEST
+// ==================================================
+
+export async function resendVerificationCode(
+    data,
+) {
+    assertEmailVerificationEnabled();
+
+    assertVerificationDeliveryAvailable();
+
+    const email = normalizeEmail(data?.email);
+
+    const response =
+        buildGenericResendResponse();
+
+    const customer = await findCustomerByEmail(
+        email,
+        {
+            includeCredentials: false,
+        },
+    );
+
+    // Do not reveal whether an email address belongs
+    // to an existing account.
+
+    if (
+        !customer
+        || customer.status
+        !== AUTH_CUSTOMER_STATUSES.ACTIVE
+        || customer.email_verified_at
+    ) {
+        return response;
+    }
+
+    try {
+        await issueVerificationCode(customer);
+    } catch (error) {
+        const privateErrors = new Set([
+            VERIFICATION_ERROR_CODES.COOLDOWN,
+            VERIFICATION_ERROR_CODES.ACCOUNT_UNAVAILABLE,
+            VERIFICATION_ERROR_CODES.DELIVERY_FAILED,
+        ]);
+
+        if (privateErrors.has(error?.code)) {
+            return response;
+        }
+
+        throw error;
+    }
+
+    return response;
+}
+
+// ==================================================
+// AUTHENTICATED RESEND REQUEST
+// ==================================================
+
+export async function resendVerificationForCustomer(
+    customerId,
+) {
+    assertEmailVerificationEnabled();
+
+    assertVerificationDeliveryAvailable();
+
+    const customer = await findCustomerById(
+        normalizeCustomerId(customerId),
+    );
+
+    return issueVerificationCode(customer);
+}
+
+// ==================================================
+// VERIFICATION ERROR RESPONSES
+// ==================================================
+
+function invalidVerificationCodeError() {
+    return ApiError.badRequest(
+        'The verification code is invalid or has expired.',
+        VERIFICATION_ERROR_CODES.INVALID_CODE,
+    );
+}
+
+function handleVerificationCompletionFailure(
+    result,
+) {
+    switch (result.status) {
+        case AUTH_OPERATION_RESULTS.EXPIRED:
+            throw ApiError.badRequest(
+                'The verification code has expired. Request a new code.',
+                VERIFICATION_ERROR_CODES.EXPIRED_CODE,
+            );
+
+        case AUTH_OPERATION_RESULTS.ALREADY_USED:
+            throw ApiError.badRequest(
+                'This verification code is no longer valid.',
+                VERIFICATION_ERROR_CODES.USED_CODE,
+            );
+
+        case AUTH_OPERATION_RESULTS.MAX_ATTEMPTS_REACHED:
+            throw ApiError.tooManyRequests(
+                'The maximum verification attempts have been reached. Request a new code.',
+                {
+                    code:
+                        VERIFICATION_ERROR_CODES
+                            .MAX_ATTEMPTS,
+                },
+            );
+
+        case AUTH_OPERATION_RESULTS.INVALID_CODE:
+        case AUTH_OPERATION_RESULTS.NOT_FOUND:
+        case AUTH_OPERATION_RESULTS.ACCOUNT_UNAVAILABLE:
+        case AUTH_OPERATION_RESULTS.ALREADY_VERIFIED:
+            throw invalidVerificationCodeError();
+
+        default:
+            throw ApiError.internal(
+                'Unable to complete email verification.',
+            );
+    }
+}
+
+// ==================================================
+// VERIFY CUSTOMER EMAIL
+// ==================================================
+
+export async function verifyEmail(data) {
+    assertEmailVerificationEnabled();
+
+    const email = normalizeEmail(data?.email);
+
+    const code =
+        normalizeVerificationCode(data?.code);
+
+    const customer = await findCustomerByEmail(
+        email,
+        {
+            includeCredentials: false,
+        },
+    );
+
+    if (
+        !customer
+        || customer.status
+        !== AUTH_CUSTOMER_STATUSES.ACTIVE
+        || customer.email_verified_at
+    ) {
+        throw invalidVerificationCodeError();
+    }
+
+    const customerId =
+        normalizeCustomerId(customer.id);
+
+    const record =
+        await findLatestAuthenticationCode(
+            customerId,
+            VERIFICATION_PURPOSES.EMAIL,
+        );
+
+    if (!record) {
+        throw invalidVerificationCodeError();
+    }
+
+    const configuration =
+        validateVerificationConfiguration();
+
+    const matches =
+        verifyCodeAgainstHash(
+            customerId,
+            code,
+            record.code_hash,
+        );
+
+    // The repository rechecks the code identifier,
+    // stored hash, expiry, usage and attempt count
+    // while holding the appropriate database locks.
+
+    const result =
+        await completeEmailVerification(
+            customerId,
+            {
+                codeId:
+                    String(record.id),
+
+                expectedCodeHash:
+                    record.code_hash,
+
+                matches,
+
+                maxAttempts:
+                    configuration.maxAttempts,
+            },
+        );
+
+    if (!result.success) {
+        return handleVerificationCompletionFailure(
+            result,
+        );
+    }
+
+    return {
+        verified: true,
+
+        emailVerified: true,
+
+        status:
+            VERIFICATION_STATUSES.VERIFIED,
+
+        requiresEmailVerification: false,
+
+        requiresLogin: true,
+
+        message:
+            'Your email address has been successfully verified. You can now sign in.',
+    };
+}
+
+// ==================================================
+// CUSTOMER VERIFICATION STATUS
+// ==================================================
+
+export async function getCustomerVerificationStatus(
+    customerId,
+) {
+    const id = normalizeCustomerId(customerId);
+
+    const customer = await findCustomerById(id);
+
+    if (!customer) {
+        throw ApiError.notFound(
+            'Customer not found.',
+        );
+    }
+
+    const emailVerified = Boolean(
+        customer.email_verified_at,
+    );
+
+    return {
+        enabled:
+            isEmailVerificationEnabled(),
+
+        emailVerified,
+
+        requiresEmailVerification:
+            isEmailVerificationEnabled()
+            && !emailVerified,
+    };
+}
+
+// ==================================================
+// REQUIRE VERIFIED CUSTOMER EMAIL
+// ==================================================
+
+export function requiresEmailVerification(
+    customer,
+) {
+    if (!isEmailVerificationEnabled()) {
+        return false;
+    }
+
+    return !(customer?.email_verified_at
+        || customer?.emailVerified === true);
+}
+
+export function assertCustomerEmailVerified(
+    customer,
+) {
+    if (requiresEmailVerification(customer)) {
+        throw ApiError.forbidden(
+            'Please verify your email address before continuing.',
+            'EMAIL_NOT_VERIFIED',
+        );
+    }
+
+    return true;
+}
+
+// ==================================================
+// REGISTRATION VERIFICATION READINESS
+// ==================================================
+
+export function assertRegistrationVerificationReady() {
+    if (!isEmailVerificationEnabled()) {
+        return true;
+    }
+
+    validateVerificationConfiguration();
+
+    assertVerificationDeliveryAvailable();
+
+    return true;
+}
+
+// ==================================================
+// SAFE CONFIGURATION SUMMARY
+// ==================================================
+
+export function getVerificationConfiguration() {
+    const configuration =
+        validateVerificationConfiguration();
+
+    return {
+        enabled:
+            isEmailVerificationEnabled(),
+
+        deliveryConfigured:
+            isVerificationDeliveryConfigured(),
+
+        available:
+            isEmailVerificationAvailable(),
+
+        codeLength:
+            configuration.codeLength,
+
+        expiryMinutes:
+            configuration.expiryMinutes,
+
+        maxAttempts:
+            configuration.maxAttempts,
+
+        resendSeconds:
+            configuration.resendSeconds,
+
+        deliveryTimeoutMs,
+
+        hashAlgorithm: 'HMAC-SHA256',
+
+        hashVersion: HASH_VERSION,
+
+        singleUse: true,
+
+        persistentAttempts: true,
+
+        persistentCooldown: true,
+
+        automaticLoginAfterVerification: false,
+    };
+}
+
+// ==================================================
+// CENTRAL VERIFICATION SERVICE EXPORT
+// ==================================================
+
+export const verificationService = Object.freeze({
+    validateVerificationConfiguration,
+
+    isEmailVerificationEnabled,
+    isVerificationDeliveryConfigured,
+    isEmailVerificationAvailable,
+
+    configureVerificationEmailDelivery,
+
+    generateVerificationCode,
+    hashVerificationCode,
+    compareVerificationHashes,
+    verifyCodeAgainstHash,
+
+    buildVerificationEmail,
+
+    sendInitialVerificationCode,
+    sendRegistrationVerification,
+
+    resendVerificationCode,
+    resendVerificationForCustomer,
+
+    verifyEmail,
+
+    getCustomerVerificationStatus,
+
+    requiresEmailVerification,
+    assertCustomerEmailVerified,
+
+    assertRegistrationVerificationReady,
+
+    getVerificationConfiguration,
+});
+
+export default verificationService;
+
+====================================================================================================
+FILE: .\src\modules\auth\password-reset.service.js
+====================================================================================================
+import {
+    appConfig,
+    authConfig,
+    emailConfig,
+    frontendConfig,
+} from '../../config/env.js';
+
+import {
+    ApiError,
+} from '../../utils/api-error.js';
+
+import {
+    generateSecureToken,
+    hashToken,
+    hashPassword,
+    validatePassword,
+} from '../../utils/password.js';
+
+import {
+    AUTH_CUSTOMER_STATUSES,
+    AUTH_OPERATION_RESULTS,
+    findCustomerByEmail,
+    createPasswordResetToken,
+    getPasswordResetTokenState,
+    completePasswordReset,
+} from './auth.repository.js';
+
+import {
+    authEmailSchema,
+    passwordResetTokenSchema,
+    newPasswordSchema,
+} from './auth.validation.js';
+
+// ==================================================
+// PASSWORD RESET CONSTANTS
+// ==================================================
+
+export const PASSWORD_RESET_STATUSES = Object.freeze({
+    ACCEPTED: 'accepted',
+    VALID: 'valid',
+    INVALID: 'invalid',
+    EXPIRED: 'expired',
+    COMPLETED: 'completed',
+    UNAVAILABLE: 'unavailable',
+});
+
+export const PASSWORD_RESET_ERROR_CODES = Object.freeze({
+    DISABLED: 'PASSWORD_RESET_DISABLED',
+
+    INVALID_TOKEN: 'INVALID_RESET_TOKEN',
+
+    EXPIRED_TOKEN: 'RESET_TOKEN_EXPIRED',
+
+    USED_TOKEN: 'RESET_TOKEN_USED',
+
+    INVALID_PASSWORD: 'INVALID_PASSWORD',
+
+    DELIVERY_FAILED: 'PASSWORD_RESET_DELIVERY_FAILED',
+
+    DELIVERY_UNAVAILABLE:
+        'PASSWORD_RESET_DELIVERY_UNAVAILABLE',
+
+    CONFIGURATION_ERROR:
+        'PASSWORD_RESET_CONFIGURATION_ERROR',
+
+    ACCOUNT_UNAVAILABLE: 'ACCOUNT_UNAVAILABLE',
+
+    RESET_FAILED: 'PASSWORD_RESET_FAILED',
+});
+
+const RESET_TOKEN_BYTES = 32;
+
+const RESET_TOKEN_LENGTH = 64;
+
+const RESET_PASSWORD_PATH = '/reset-password';
+
+const DEFAULT_RESEND_SECONDS = 60;
+
+const DEFAULT_DELIVERY_TIMEOUT_MS = 15000;
+
+const MAX_DELIVERY_TIMEOUT_MS = 60000;
+
+const GENERIC_RECOVERY_MESSAGE =
+    'If an eligible account exists for this email address, password reset instructions will be sent to it.';
+
+// ==================================================
+// EMAIL DELIVERY PROVIDER
+// ==================================================
+
+let emailDeliveryProvider = null;
+
+let deliveryTimeoutMs = DEFAULT_DELIVERY_TIMEOUT_MS;
+
+// ==================================================
+// CONFIGURATION ERROR
+// ==================================================
+
+export class PasswordResetConfigurationError extends Error {
+    constructor(message) {
+        super(message);
+
+        this.name =
+            'PasswordResetConfigurationError';
+
+        this.code =
+            PASSWORD_RESET_ERROR_CODES
+                .CONFIGURATION_ERROR;
+    }
+}
+
+// ==================================================
+// INTERNAL CONFIGURATION VALIDATION
+// ==================================================
+
+function assertPositiveInteger(
+    value,
+    name,
+    maximum,
+) {
+    if (
+        !Number.isSafeInteger(value)
+        || value < 1
+        || value > maximum
+    ) {
+        throw new PasswordResetConfigurationError(
+            `Invalid password reset configuration: ${name}.`,
+        );
+    }
+
+    return value;
+}
+
+function getFrontendOrigin() {
+    let url;
+
+    try {
+        url = new URL(frontendConfig.url);
+    } catch {
+        throw new PasswordResetConfigurationError(
+            'A valid storefront URL is required.',
+        );
+    }
+
+    if (
+        !['http:', 'https:'].includes(url.protocol)
+        || url.username
+        || url.password
+        || url.search
+        || url.hash
+    ) {
+        throw new PasswordResetConfigurationError(
+            'The storefront URL is invalid.',
+        );
+    }
+
+    if (
+        appConfig.isProduction
+        && url.protocol !== 'https:'
+    ) {
+        throw new PasswordResetConfigurationError(
+            'Password recovery requires HTTPS in production.',
+        );
+    }
+
+    return url.origin;
+}
+
+export function validatePasswordResetConfiguration() {
+    const configuration =
+        authConfig.passwordReset;
+
+    if (
+        !configuration
+        || typeof configuration !== 'object'
+    ) {
+        throw new PasswordResetConfigurationError(
+            'Password reset configuration is missing.',
+        );
+    }
+
+    const expiryMinutes = assertPositiveInteger(
+        configuration.expiryMinutes,
+        'token expiry',
+        1440,
+    );
+
+    const resendSeconds = assertPositiveInteger(
+        configuration.resendSeconds
+        ?? DEFAULT_RESEND_SECONDS,
+        'resend cooldown',
+        86400,
+    );
+
+    if (
+        resendSeconds >= expiryMinutes * 60
+    ) {
+        throw new PasswordResetConfigurationError(
+            'The resend cooldown must be shorter than the token expiry period.',
+        );
+    }
+
+    return Object.freeze({
+        expiryMinutes,
+
+        resendSeconds,
+
+        tokenBytes: RESET_TOKEN_BYTES,
+
+        tokenLength: RESET_TOKEN_LENGTH,
+
+        frontendOrigin: getFrontendOrigin(),
+
+        resetPasswordPath: RESET_PASSWORD_PATH,
+    });
+}
+
+// ==================================================
+// FEATURE AVAILABILITY
+// ==================================================
+
+export function isPasswordResetEnabled() {
+    return (
+        authConfig.enabled === true
+        && authConfig.passwordReset.enabled === true
+    );
+}
+
+export function isPasswordResetDeliveryConfigured() {
+    return (
+        emailConfig.enabled === true
+        && typeof emailDeliveryProvider === 'function'
+    );
+}
+
+export function isPasswordResetAvailable() {
+    return (
+        isPasswordResetEnabled()
+        && isPasswordResetDeliveryConfigured()
+    );
+}
+
+function assertPasswordResetEnabled() {
+    if (!isPasswordResetEnabled()) {
+        throw ApiError.featureDisabled(
+            'Password recovery is currently unavailable.',
+            PASSWORD_RESET_ERROR_CODES.DISABLED,
+        );
+    }
+
+    validatePasswordResetConfiguration();
+}
+
+function assertPasswordResetDeliveryAvailable() {
+    if (!isPasswordResetDeliveryConfigured()) {
+        throw ApiError.serviceUnavailable(
+            'Password recovery email delivery is currently unavailable.',
+            {
+                code:
+                    PASSWORD_RESET_ERROR_CODES
+                        .DELIVERY_UNAVAILABLE,
+            },
+        );
+    }
+}
+
+// ==================================================
+// CONFIGURE EMAIL DELIVERY
+// ==================================================
+
+export function configurePasswordResetEmailDelivery(
+    provider,
+    {
+        timeoutMs = DEFAULT_DELIVERY_TIMEOUT_MS,
+    } = {},
+) {
+    if (typeof provider !== 'function') {
+        throw new PasswordResetConfigurationError(
+            'The password reset email provider must be a function.',
+        );
+    }
+
+    deliveryTimeoutMs = assertPositiveInteger(
+        timeoutMs,
+        'delivery timeout',
+        MAX_DELIVERY_TIMEOUT_MS,
+    );
+
+    emailDeliveryProvider = provider;
+
+    return {
+        configured: true,
+
+        timeoutMs: deliveryTimeoutMs,
+    };
+}
+
+// ==================================================
+// INPUT VALIDATION
+// ==================================================
+
+function normalizeRecoveryEmail(value) {
+    const result =
+        authEmailSchema.safeParse(value);
+
+    if (!result.success) {
+        throw ApiError.badRequest(
+            'A valid email address is required.',
+            'INVALID_EMAIL_ADDRESS',
+        );
+    }
+
+    return result.data;
+}
+
+function normalizeResetToken(value) {
+    const result =
+        passwordResetTokenSchema.safeParse(value);
+
+    if (!result.success) {
+        throw ApiError.badRequest(
+            'The password reset token is invalid or has expired.',
+            PASSWORD_RESET_ERROR_CODES.INVALID_TOKEN,
+        );
+    }
+
+    return result.data;
+}
+
+function normalizeNewPassword(value) {
+    const parsed =
+        newPasswordSchema.safeParse(value);
+
+    if (!parsed.success) {
+        throw ApiError.badRequest(
+            parsed.error.issues[0]?.message
+            ?? 'The new password is invalid.',
+
+            PASSWORD_RESET_ERROR_CODES.INVALID_PASSWORD,
+        );
+    }
+
+    const validation =
+        validatePassword(parsed.data);
+
+    if (!validation.valid) {
+        throw ApiError.badRequest(
+            validation.message,
+
+            PASSWORD_RESET_ERROR_CODES.INVALID_PASSWORD,
+        );
+    }
+
+    return parsed.data;
+}
+
+// ==================================================
+// SECURE TOKEN GENERATION
+// ==================================================
+
+export function generatePasswordResetToken() {
+    const token = generateSecureToken(
+        RESET_TOKEN_BYTES,
+    );
+
+    if (
+        typeof token !== 'string'
+        || !/^[a-f0-9]{64}$/u.test(token)
+    ) {
+        throw new PasswordResetConfigurationError(
+            'The generated password reset token has an invalid format.',
+        );
+    }
+
+    return token;
+}
+
+// ==================================================
+// PASSWORD RESET TOKEN HASHING
+// ==================================================
+
+export function hashPasswordResetToken(token) {
+    const normalizedToken =
+        normalizeResetToken(token);
+
+    const tokenHash =
+        hashToken(normalizedToken);
+
+    if (
+        typeof tokenHash !== 'string'
+        || !/^[a-f0-9]{64}$/u.test(tokenHash)
+    ) {
+        throw new PasswordResetConfigurationError(
+            'The password reset token hash is invalid.',
+        );
+    }
+
+    return tokenHash;
+}
+
+// ==================================================
+// RESET PASSWORD URL
+// ==================================================
+
+export function buildPasswordResetUrl(token) {
+    const normalizedToken =
+        normalizeResetToken(token);
+
+    const configuration =
+        validatePasswordResetConfiguration();
+
+    const url = new URL(
+        configuration.resetPasswordPath,
+        configuration.frontendOrigin,
+    );
+
+    url.searchParams.set(
+        'token',
+        normalizedToken,
+    );
+
+    return url.toString();
+}
+
+// ==================================================
+// EMAIL TEMPLATE HELPERS
+// ==================================================
+
+function escapeHtml(value) {
+    return String(value ?? '')
+        .replace(/&/gu, '&amp;')
+        .replace(/</gu, '&lt;')
+        .replace(/>/gu, '&gt;')
+        .replace(/"/gu, '&quot;')
+        .replace(/'/gu, '&#39;');
+}
+
+function sanitizeSubject(value) {
+    return String(value)
+        .replace(/[\r\n\u0000]/gu, ' ')
+        .trim()
+        .slice(0, 200);
+}
+
+function getApplicationName() {
+    return String(
+        appConfig.name || 'SUE',
+    ).trim() || 'SUE';
+}
+
+function getCustomerFirstName(customer) {
+    return String(
+        customer?.first_name || 'there',
+    ).trim() || 'there';
+}
+
+// ==================================================
+// PASSWORD RESET EMAIL TEMPLATE
+// ==================================================
+
+export function buildPasswordResetEmail({
+    customer,
+    token,
+    expiryMinutes,
+}) {
+    const applicationName =
+        getApplicationName();
+
+    const firstName =
+        getCustomerFirstName(customer);
+
+    const recipient =
+        normalizeRecoveryEmail(customer.email);
+
+    const resetUrl =
+        buildPasswordResetUrl(token);
+
+    const expiry = assertPositiveInteger(
+        expiryMinutes,
+        'email template expiry',
+        1440,
+    );
+
+    const safeApplicationName =
+        escapeHtml(applicationName);
+
+    const safeFirstName =
+        escapeHtml(firstName);
+
+    const safeResetUrl =
+        escapeHtml(resetUrl);
+
+    const subject = sanitizeSubject(
+        `Reset your password | ${applicationName}`,
+    );
+
+    const text = [
+        `Hello ${firstName},`,
+        '',
+        `We received a request to reset the password for your ${applicationName} account.`,
+        '',
+        'Use the following link to choose a new password:',
+        '',
+        resetUrl,
+        '',
+        `This link expires in ${expiry} minutes and can only be used once.`,
+        '',
+        'If you did not request a password reset, you can ignore this email. Your existing password will remain unchanged.',
+        '',
+        'Do not share this password reset link with anyone.',
+        '',
+        'Kind regards,',
+        `The ${applicationName} Team`,
+    ].join('\n');
+
+    const html = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Reset your password</title>
+</head>
+
+<body style="
+    margin: 0;
+    padding: 24px;
+    background-color: #F6F2E9;
+    font-family: Arial, sans-serif;
+    color: #18201A;
+">
+
+    <table
+        role="presentation"
+        width="100%"
+        cellspacing="0"
+        cellpadding="0"
+        style="
+            max-width: 600px;
+            margin: auto;
+        "
+    >
+        <tr>
+            <td style="
+                padding: 28px;
+                background-color: #1D3523;
+                color: #FFFFFF;
+                text-align: center;
+            ">
+                <h1 style="
+                    margin: 0;
+                    font-size: 24px;
+                ">
+                    ${safeApplicationName}
+                </h1>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="
+                background-color: #FFFFFF;
+                padding: 32px;
+            ">
+                <h2 style="
+                    margin-top: 0;
+                    color: #1D3523;
+                    font-size: 22px;
+                ">
+                    Reset your password
+                </h2>
+
+                <p>Hello ${safeFirstName},</p>
+
+                <p style="line-height: 1.7;">
+                    We received a request to reset
+                    the password for your
+                    ${safeApplicationName} account.
+                </p>
+
+                <p style="line-height: 1.7;">
+                    Select the button below to
+                    choose a new password.
+                </p>
+
+                <table
+                    role="presentation"
+                    cellspacing="0"
+                    cellpadding="0"
+                    style="margin: 28px auto;"
+                >
+                    <tr>
+                        <td style="
+                            background-color: #3B592D;
+                            border-radius: 6px;
+                            text-align: center;
+                        ">
+                            <a
+                                href="${safeResetUrl}"
+                                style="
+                                    display: inline-block;
+                                    padding: 16px 28px;
+                                    color: #FFFFFF;
+                                    text-decoration: none;
+                                    font-weight: bold;
+                                "
+                            >
+                                Reset Password
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+
+                <p style="line-height: 1.7;">
+                    This link expires in
+                    <strong>${expiry} minutes</strong>
+                    and can only be used once.
+                </p>
+
+                <p style="
+                    color: #59645B;
+                    font-size: 14px;
+                    line-height: 1.7;
+                ">
+                    If the button does not work,
+                    copy the following link into
+                    your browser:
+                </p>
+
+                <p style="
+                    background-color: #E8E9DB;
+                    padding: 16px;
+                    font-size: 12px;
+                    overflow-wrap: anywhere;
+                    word-break: break-all;
+                ">
+                    ${safeResetUrl}
+                </p>
+
+                <p style="
+                    color: #59645B;
+                    font-size: 14px;
+                    line-height: 1.7;
+                ">
+                    If you did not request a password
+                    reset, you can safely ignore this
+                    email. Your existing password
+                    will remain unchanged.
+                </p>
+
+                <p style="line-height: 1.7;">
+                    Do not share this password
+                    reset link with anyone.
+                </p>
+
+                <p style="margin-bottom: 0;">
+                    Kind regards,<br>
+                    The ${safeApplicationName} Team
+                </p>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="
+                padding: 20px;
+                text-align: center;
+                color: #59645B;
+                font-size: 12px;
+            ">
+                ${safeApplicationName}
+                â€” Automated account notification
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+    `.trim();
+
+    return {
+        to: recipient,
+        subject,
+        text,
+        html,
+    };
+}
+
+// ==================================================
+// SAFE DELIVERY ERROR LOGGING
+// ==================================================
+
+function getSafeDeliveryErrorCode(error) {
+    const code = error?.code;
+
+    if (
+        typeof code === 'string'
+        && /^[A-Z0-9_]{1,64}$/u.test(code)
+    ) {
+        return code;
+    }
+
+    return 'EMAIL_DELIVERY_ERROR';
+}
+
+function logPasswordResetDeliveryFailure(error) {
+    console.error(
+        JSON.stringify({
+            timestamp: new Date().toISOString(),
+
+            level: 'error',
+
+            event: 'password_reset_email_delivery_failed',
+
+            code: getSafeDeliveryErrorCode(error),
+        }),
+    );
+}
+
+// ==================================================
+// EMAIL DELIVERY
+// ==================================================
+
+async function deliverPasswordResetEmail(message) {
+    assertPasswordResetDeliveryAvailable();
+
+    const provider = emailDeliveryProvider;
+
+    const controller = new AbortController();
+
+    let timeout;
+
+    try {
+        const delivery = Promise.resolve()
+            .then(() => provider({
+                ...message,
+
+                signal: controller.signal,
+            }));
+
+        const deadline = new Promise(
+            (_resolve, reject) => {
+                timeout = setTimeout(() => {
+                    controller.abort();
+
+                    const error = new Error(
+                        'Password reset email delivery timed out.',
+                    );
+
+                    error.code =
+                        'EMAIL_DELIVERY_TIMEOUT';
+
+                    reject(error);
+                }, deliveryTimeoutMs);
+            },
+        );
+
+        const result = await Promise.race([
+            delivery,
+            deadline,
+        ]);
+
+        if (
+            result === false
+            || result?.success === false
+            || result?.accepted === false
+            || (
+                Array.isArray(result?.accepted)
+                && result.accepted.length === 0
+            )
+        ) {
+            const error = new Error(
+                'The email provider rejected the message.',
+            );
+
+            error.code =
+                'EMAIL_DELIVERY_REJECTED';
+
+            throw error;
+        }
+
+        return {
+            accepted: true,
+        };
+    } catch (error) {
+        logPasswordResetDeliveryFailure(error);
+
+        throw ApiError.serviceUnavailable(
+            'Password reset email delivery failed.',
+            {
+                code:
+                    PASSWORD_RESET_ERROR_CODES
+                        .DELIVERY_FAILED,
+            },
+        );
+    } finally {
+        clearTimeout(timeout);
+    }
+}
+
+// ==================================================
+// GENERIC RECOVERY RESPONSE
+// ==================================================
+
+function buildRecoveryAcceptedResponse() {
+    const configuration =
+        validatePasswordResetConfiguration();
+
+    return {
+        accepted: true,
+
+        status:
+            PASSWORD_RESET_STATUSES.ACCEPTED,
+
+        resendAfterSeconds:
+            configuration.resendSeconds,
+
+        message:
+            GENERIC_RECOVERY_MESSAGE,
+    };
+}
+
+// ==================================================
+// CUSTOMER ELIGIBILITY
+// ==================================================
+
+function isCustomerEligibleForPasswordReset(
+    customer,
+) {
+    return Boolean(
+        customer
+        && customer.status
+        === AUTH_CUSTOMER_STATUSES.ACTIVE
+        && typeof customer.password_hash === 'string'
+        && customer.password_hash.length > 0,
+    );
+}
+
+// ==================================================
+// ISSUE PASSWORD RESET TOKEN
+// ==================================================
+
+async function issuePasswordResetToken(customer) {
+    assertPasswordResetEnabled();
+
+    assertPasswordResetDeliveryAvailable();
+
+    if (
+        !isCustomerEligibleForPasswordReset(
+            customer,
+        )
+    ) {
+        return {
+            issued: false,
+
+            status:
+                AUTH_OPERATION_RESULTS
+                    .ACCOUNT_UNAVAILABLE,
+        };
+    }
+
+    const configuration =
+        validatePasswordResetConfiguration();
+
+    const token =
+        generatePasswordResetToken();
+
+    const tokenHash =
+        hashPasswordResetToken(token);
+
+    const result =
+        await createPasswordResetToken(
+            customer.id,
+            {
+                tokenHash,
+
+                expiryMinutes:
+                    configuration.expiryMinutes,
+
+                resendSeconds:
+                    configuration.resendSeconds,
+            },
+        );
+
+    if (!result.success) {
+        switch (result.status) {
+            case AUTH_OPERATION_RESULTS.NOT_FOUND:
+            case AUTH_OPERATION_RESULTS.ACCOUNT_UNAVAILABLE:
+            case AUTH_OPERATION_RESULTS.COOLDOWN_ACTIVE:
+                return {
+                    issued: false,
+
+                    status: result.status,
+                };
+
+            default:
+                throw ApiError.internal(
+                    'Unable to create a password reset token.',
+                    {
+                        code:
+                            PASSWORD_RESET_ERROR_CODES
+                                .RESET_FAILED,
+                    },
+                );
+        }
+    }
+
+    // Use the email address obtained from the locked
+    // customer record during token creation.
+
+    const message = buildPasswordResetEmail({
+        customer: {
+            ...customer,
+
+            email: result.email,
+        },
+
+        token,
+
+        expiryMinutes:
+            configuration.expiryMinutes,
+    });
+
+    // Token creation has committed before the external
+    // email provider is contacted.
+
+    await deliverPasswordResetEmail(message);
+
+    return {
+        issued: true,
+
+        status:
+            AUTH_OPERATION_RESULTS.SUCCESS,
+    };
+}
+
+// ==================================================
+// FORGOT PASSWORD
+// ==================================================
+
+export async function forgotPassword(data) {
+    assertPasswordResetEnabled();
+
+    assertPasswordResetDeliveryAvailable();
+
+    const email =
+        normalizeRecoveryEmail(data?.email);
+
+    const response =
+        buildRecoveryAcceptedResponse();
+
+    const customer = await findCustomerByEmail(
+        email,
+        {
+            includeCredentials: true,
+        },
+    );
+
+    // Return the same public response for missing,
+    // suspended, inactive and ineligible accounts.
+
+    if (
+        !isCustomerEligibleForPasswordReset(
+            customer,
+        )
+    ) {
+        return response;
+    }
+
+    try {
+        await issuePasswordResetToken(customer);
+    } catch (error) {
+        if (
+            error?.code
+            === PASSWORD_RESET_ERROR_CODES
+                .DELIVERY_FAILED
+        ) {
+            // Avoid disclosing account existence
+            // through delivery-specific responses.
+
+            return response;
+        }
+
+        throw error;
+    }
+
+    return response;
+}
+
+// ==================================================
+// PASSWORD RESET TOKEN ERROR HANDLING
+// ==================================================
+
+function createInvalidResetTokenError() {
+    return ApiError.badRequest(
+        'The password reset link is invalid or has expired. Request a new password reset link.',
+
+        PASSWORD_RESET_ERROR_CODES.INVALID_TOKEN,
+    );
+}
+
+function handleResetOperationFailure(result) {
+    switch (result.status) {
+        case AUTH_OPERATION_RESULTS.EXPIRED:
+            throw ApiError.badRequest(
+                'Your password reset link has expired. Request a new link.',
+
+                PASSWORD_RESET_ERROR_CODES.EXPIRED_TOKEN,
+            );
+
+        case AUTH_OPERATION_RESULTS.ALREADY_USED:
+            throw ApiError.badRequest(
+                'This password reset link is no longer valid.',
+
+                PASSWORD_RESET_ERROR_CODES.USED_TOKEN,
+            );
+
+        case AUTH_OPERATION_RESULTS.INVALID_TOKEN:
+        case AUTH_OPERATION_RESULTS.NOT_FOUND:
+        case AUTH_OPERATION_RESULTS.ACCOUNT_UNAVAILABLE:
+            throw createInvalidResetTokenError();
+
+        default:
+            throw ApiError.internal(
+                'Unable to reset the account password.',
+
+                {
+                    code:
+                        PASSWORD_RESET_ERROR_CODES
+                            .RESET_FAILED,
+                },
+            );
+    }
+}
+
+// ==================================================
+// VALIDATE PASSWORD RESET TOKEN
+// ==================================================
+
+export async function validateResetToken(data) {
+    assertPasswordResetEnabled();
+
+    const token =
+        normalizeResetToken(data?.token);
+
+    const tokenHash =
+        hashPasswordResetToken(token);
+
+    const result =
+        await getPasswordResetTokenState(
+            tokenHash,
+        );
+
+    if (!result.success) {
+        const invalidStatuses = new Set([
+            AUTH_OPERATION_RESULTS.INVALID_TOKEN,
+
+            AUTH_OPERATION_RESULTS.EXPIRED,
+
+            AUTH_OPERATION_RESULTS.ALREADY_USED,
+
+            AUTH_OPERATION_RESULTS.NOT_FOUND,
+
+            AUTH_OPERATION_RESULTS.ACCOUNT_UNAVAILABLE,
+        ]);
+
+        if (!invalidStatuses.has(result.status)) {
+            throw ApiError.internal(
+                'Unable to validate the password reset token.',
+            );
+        }
+
+        return {
+            valid: false,
+
+            status:
+                PASSWORD_RESET_STATUSES.INVALID,
+
+            message:
+                'The password reset link is invalid or has expired.',
+        };
+    }
+
+    return {
+        valid: true,
+
+        status:
+            PASSWORD_RESET_STATUSES.VALID,
+
+        message:
+            'The password reset link is valid.',
+    };
+}
+
+// ==================================================
+// COMPLETE PASSWORD RESET
+// ==================================================
+
+export async function resetPassword(data) {
+    assertPasswordResetEnabled();
+
+    const token =
+        normalizeResetToken(data?.token);
+
+    const password =
+        normalizeNewPassword(data?.password);
+
+    const tokenHash =
+        hashPasswordResetToken(token);
+
+    // Check eligibility before performing the
+    // computationally expensive password hash.
+
+    const tokenState =
+        await getPasswordResetTokenState(
+            tokenHash,
+        );
+
+    if (!tokenState.success) {
+        return handleResetOperationFailure(
+            tokenState,
+        );
+    }
+
+    const passwordHash =
+        await hashPassword(password);
+
+    // The repository independently rechecks token
+    // validity and account state inside a transaction.
+    //
+    // It also:
+    // - Updates the password hash.
+    // - Increments the authentication version.
+    // - Clears failed login attempts.
+    // - Clears the account lockout.
+    // - Invalidates outstanding reset tokens.
+
+    const result =
+        await completePasswordReset({
+            tokenHash,
+            passwordHash,
+        });
+
+    if (!result.success) {
+        return handleResetOperationFailure(
+            result,
+        );
+    }
+
+    // Never return password hashes, reset tokens,
+    // internal customer identifiers or auth versions.
+
+    return {
+        reset: true,
+
+        passwordReset: true,
+
+        status:
+            PASSWORD_RESET_STATUSES.COMPLETED,
+
+        requiresLogin: true,
+
+        sessionsInvalidated: true,
+
+        message:
+            'Your password has been successfully reset. Please sign in using your new password.',
+    };
+}
+
+// ==================================================
+// PASSWORD RESET READINESS
+// ==================================================
+
+export function assertPasswordResetReady() {
+    if (!isPasswordResetEnabled()) {
+        return false;
+    }
+
+    validatePasswordResetConfiguration();
+
+    assertPasswordResetDeliveryAvailable();
+
+    return true;
+}
+
+// ==================================================
+// SAFE CONFIGURATION SUMMARY
+// ==================================================
+
+export function getPasswordResetConfiguration() {
+    const configuration =
+        validatePasswordResetConfiguration();
+
+    return {
+        enabled:
+            isPasswordResetEnabled(),
+
+        available:
+            isPasswordResetAvailable(),
+
+        deliveryConfigured:
+            isPasswordResetDeliveryConfigured(),
+
+        expiryMinutes:
+            configuration.expiryMinutes,
+
+        resendSeconds:
+            configuration.resendSeconds,
+
+        tokenBytes:
+            configuration.tokenBytes,
+
+        tokenLength:
+            configuration.tokenLength,
+
+        deliveryTimeoutMs,
+
+        resetPasswordPath:
+            configuration.resetPasswordPath,
+
+        tokenHashAlgorithm: 'SHA-256',
+
+        singleUse: true,
+
+        persistentCooldown: true,
+
+        invalidatePreviousTokens: true,
+
+        invalidateExistingSessions: true,
+
+        resetFailedLoginAttempts: true,
+
+        automaticLoginAfterReset: false,
+    };
+}
+
+// ==================================================
+// CENTRAL PASSWORD RESET SERVICE EXPORT
+// ==================================================
+
+export const passwordResetService = Object.freeze({
+    validatePasswordResetConfiguration,
+
+    isPasswordResetEnabled,
+
+    isPasswordResetDeliveryConfigured,
+
+    isPasswordResetAvailable,
+
+    configurePasswordResetEmailDelivery,
+
+    generatePasswordResetToken,
+
+    hashPasswordResetToken,
+
+    buildPasswordResetUrl,
+
+    buildPasswordResetEmail,
+
+    forgotPassword,
+
+    validateResetToken,
+
+    resetPassword,
+
+    assertPasswordResetReady,
+
+    getPasswordResetConfiguration,
+});
+
+export default passwordResetService;
+
+====================================================================================================
+FILE: .\src\modules\customers\customers.service.js
+====================================================================================================
+import {
+    authConfig,
+} from '../../config/env.js';
+
+import {
+    ApiError,
+} from '../../utils/api-error.js';
+
+import {
+    hashPassword,
+    verifyPassword,
+} from '../../utils/password.js';
+
+import {
+    toISOString,
+} from '../../utils/date.js';
+
+import {
+    AUTH_OPERATION_RESULTS,
+} from '../auth/auth.repository.js';
+
+import {
+    CUSTOMER_STATUSES,
+    DEFAULT_CUSTOMER_PREFERENCES,
+    normalizeCustomerIdentifier,
+    findCustomerById,
+    findCustomerPreferences,
+    findCustomerLegalConsent,
+    findCustomerAccountSnapshot,
+    findCustomerPasswordCredentials,
+    initializeCustomerPreferences,
+    updateCustomerProfile,
+    updateCustomerPreferences,
+    resetCustomerPreferences,
+    updateCustomerPasswordCredentials,
+} from './customers.repository.js';
+
+import {
+    validateCustomerPayload,
+} from './customers.validation.js';
+
+// ==================================================
+// CUSTOMER SERVICE ERROR CODES
+// ==================================================
+
+export const CUSTOMER_SERVICE_ERROR_CODES = Object.freeze({
+    AUTH_DISABLED:
+        'AUTH_DISABLED',
+
+    CUSTOMER_NOT_FOUND:
+        'CUSTOMER_NOT_FOUND',
+
+    ACCOUNT_UNAVAILABLE:
+        'CUSTOMER_ACCOUNT_UNAVAILABLE',
+
+    INVALID_CURRENT_PASSWORD:
+        'INVALID_CURRENT_PASSWORD',
+
+    PASSWORD_UNAVAILABLE:
+        'CUSTOMER_PASSWORD_UNAVAILABLE',
+
+    PASSWORD_UNCHANGED:
+        'PASSWORD_UNCHANGED',
+
+    CREDENTIALS_CHANGED:
+        'CUSTOMER_CREDENTIALS_CHANGED',
+
+    PASSWORD_CHANGE_FAILED:
+        'PASSWORD_CHANGE_FAILED',
+
+    PREFERENCES_UNAVAILABLE:
+        'CUSTOMER_PREFERENCES_UNAVAILABLE',
+
+    INVALID_CUSTOMER_RECORD:
+        'INVALID_CUSTOMER_RECORD',
+});
+
+// ==================================================
+// AUTHENTICATION FEATURE CHECK
+// ==================================================
+
+function assertCustomerAuthenticationEnabled() {
+    if (authConfig.enabled !== true) {
+        throw ApiError.featureDisabled(
+            'Customer accounts are currently unavailable.',
+            CUSTOMER_SERVICE_ERROR_CODES.AUTH_DISABLED,
+        );
+    }
+}
+
+// ==================================================
+// CUSTOMER ACCOUNT AVAILABILITY
+// ==================================================
+
+function assertCustomerAvailable(customer) {
+    if (!customer) {
+        throw ApiError.notFound(
+            'Customer account not found.',
+            CUSTOMER_SERVICE_ERROR_CODES
+                .CUSTOMER_NOT_FOUND,
+        );
+    }
+
+    if (
+        customer.status !== CUSTOMER_STATUSES.ACTIVE
+    ) {
+        throw ApiError.forbidden(
+            'This customer account is currently unavailable.',
+            CUSTOMER_SERVICE_ERROR_CODES
+                .ACCOUNT_UNAVAILABLE,
+        );
+    }
+
+    return customer;
+}
+
+// ==================================================
+// SERIALIZATION HELPERS
+// ==================================================
+
+function normalizeText(value, fallback = '') {
+    return typeof value === 'string'
+        ? value.trim()
+        : fallback;
+}
+
+function normalizeBoolean(value, fallback = false) {
+    if (value === true || value === 1 || value === '1') {
+        return true;
+    }
+
+    if (value === false || value === 0 || value === '0') {
+        return false;
+    }
+
+    return fallback;
+}
+
+function serializeDate(value) {
+    if (
+        value === null
+        || value === undefined
+        || value === ''
+    ) {
+        return null;
+    }
+
+    return toISOString(value);
+}
+
+// ==================================================
+// CUSTOMER SERIALIZATION
+// ==================================================
+
+/**
+ * Converts a database customer record into the
+ * public customer representation.
+ *
+ * Sensitive authentication fields are deliberately
+ * excluded, even when the supplied record contains
+ * credential information.
+ */
+
+export function serializeCustomer(customer) {
+    if (!customer) {
+        return null;
+    }
+
+    const id = normalizeCustomerIdentifier(
+        customer.id,
+    );
+
+    const firstName = normalizeText(
+        customer.first_name ?? customer.firstName,
+    );
+
+    const lastName = normalizeText(
+        customer.last_name ?? customer.lastName,
+    );
+
+    const fullName = [
+        firstName,
+        lastName,
+    ]
+        .filter(Boolean)
+        .join(' ');
+
+    const email = normalizeText(
+        customer.email,
+    ).toLowerCase();
+
+    if (!email) {
+        throw ApiError.internal(
+            'Unable to serialize the customer account.',
+            {
+                code:
+                    CUSTOMER_SERVICE_ERROR_CODES
+                        .INVALID_CUSTOMER_RECORD,
+            },
+        );
+    }
+
+    const emailVerifiedAt = serializeDate(
+        customer.email_verified_at
+        ?? customer.emailVerifiedAt,
+    );
+
+    return {
+        id,
+
+        firstName,
+
+        lastName,
+
+        fullName,
+
+        name: fullName,
+
+        email,
+
+        phone: normalizeText(
+            customer.phone,
+        ),
+
+        status: normalizeText(
+            customer.status,
+        ),
+
+        emailVerified: normalizeBoolean(
+            customer.emailVerified,
+            Boolean(emailVerifiedAt),
+        ),
+
+        emailVerifiedAt,
+
+        // Phone ownership verification has not
+        // yet been implemented in the database.
+
+        phoneVerified: false,
+
+        phoneVerifiedAt: null,
+
+        createdAt: serializeDate(
+            customer.created_at
+            ?? customer.createdAt,
+        ),
+
+        updatedAt: serializeDate(
+            customer.updated_at
+            ?? customer.updatedAt,
+        ),
+
+        lastLoginAt: serializeDate(
+            customer.last_login_at
+            ?? customer.lastLoginAt,
+        ),
+    };
+}
+
+// ==================================================
+// CUSTOMER PREFERENCES SERIALIZATION
+// ==================================================
+
+export function serializePreferences(preferences) {
+    const source = preferences ?? {};
+
+    const defaults =
+        DEFAULT_CUSTOMER_PREFERENCES;
+
+    return {
+        newsletterSubscribed: normalizeBoolean(
+            source.newsletter_enabled
+            ?? source.newsletterSubscribed,
+
+            defaults.newsletterSubscribed,
+        ),
+
+        emailNotifications: normalizeBoolean(
+            source.email_notifications
+            ?? source.emailNotifications,
+
+            defaults.emailNotifications,
+        ),
+
+        smsNotifications: normalizeBoolean(
+            source.sms_notifications
+            ?? source.smsNotifications,
+
+            defaults.smsNotifications,
+        ),
+
+        marketingEmails: normalizeBoolean(
+            source.marketing_emails
+            ?? source.marketingEmails,
+
+            defaults.marketingEmails,
+        ),
+
+        marketingSms: normalizeBoolean(
+            source.marketing_sms
+            ?? source.marketingSms,
+
+            defaults.marketingSms,
+        ),
+
+        orderNotifications: normalizeBoolean(
+            source.order_notifications
+            ?? source.orderNotifications,
+
+            defaults.orderNotifications,
+        ),
+
+        programNotifications: normalizeBoolean(
+            source.program_notifications
+            ?? source.programNotifications,
+
+            defaults.programNotifications,
+        ),
+
+        language:
+            normalizeText(source.language)
+            || defaults.language,
+
+        timezone:
+            normalizeText(source.timezone)
+            || defaults.timezone,
+
+        currency:
+            normalizeText(source.currency)
+            || defaults.currency,
+
+        updatedAt: serializeDate(
+            source.updated_at
+            ?? source.updatedAt,
+        ),
+    };
+}
+
+// ==================================================
+// CUSTOMER LEGAL CONSENT SERIALIZATION
+// ==================================================
+
+export function serializeLegalConsent(record) {
+    if (!record) {
+        return null;
+    }
+
+    const termsAcceptedAt = serializeDate(
+        record.terms_accepted_at,
+    );
+
+    const privacyAcceptedAt = serializeDate(
+        record.privacy_accepted_at,
+    );
+
+    return {
+        terms: {
+            accepted:
+                Boolean(termsAcceptedAt),
+
+            acceptedAt:
+                termsAcceptedAt,
+
+            version:
+                record.terms_version ?? null,
+        },
+
+        privacyPolicy: {
+            accepted:
+                Boolean(privacyAcceptedAt),
+
+            acceptedAt:
+                privacyAcceptedAt,
+
+            version:
+                record.privacy_policy_version
+                ?? null,
+        },
+    };
+}
+
+// ==================================================
+// GET ACTIVE CUSTOMER RECORD
+// ==================================================
+
+async function getActiveCustomerRecord(customerId) {
+    assertCustomerAuthenticationEnabled();
+
+    const id =
+        normalizeCustomerIdentifier(customerId);
+
+    const customer =
+        await findCustomerById(id);
+
+    return assertCustomerAvailable(customer);
+}
+
+// ==================================================
+// GET CUSTOMER PROFILE
+// ==================================================
+
+/**
+ * GET /api/v1/account/profile
+ */
+
+export async function getCustomerProfile(
+    customerId,
+) {
+    const customer =
+        await getActiveCustomerRecord(customerId);
+
+    return serializeCustomer(customer);
+}
+
+// ==================================================
+// UPDATE CUSTOMER PROFILE
+// ==================================================
+
+/**
+ * PATCH /api/v1/account/profile
+ *
+ * The customer identifier must originate from
+ * authenticated request context.
+ */
+
+export async function changeCustomerProfile(
+    customerId,
+    payload,
+) {
+    assertCustomerAuthenticationEnabled();
+
+    const id =
+        normalizeCustomerIdentifier(customerId);
+
+    const data = validateCustomerPayload(
+        'updateProfile',
+        payload,
+    );
+
+    const customer =
+        await updateCustomerProfile(
+            id,
+            data,
+        );
+
+    return serializeCustomer(
+        assertCustomerAvailable(customer),
+    );
+}
+
+// ==================================================
+// GET CUSTOMER PREFERENCES
+// ==================================================
+
+/**
+ * GET /api/v1/account/preferences
+ *
+ * This operation is also consumed by the
+ * authentication service when building session
+ * responses.
+ */
+
+export async function getCustomerPreferences(
+    customerId,
+) {
+    assertCustomerAuthenticationEnabled();
+
+    const id =
+        normalizeCustomerIdentifier(customerId);
+
+    const snapshot =
+        await findCustomerAccountSnapshot(id);
+
+    assertCustomerAvailable(
+        snapshot?.customer,
+    );
+
+    if (!snapshot.preferences) {
+        // Read operations do not silently create
+        // database records. Missing preferences
+        // are represented using documented defaults.
+
+        return serializePreferences(null);
+    }
+
+    return serializePreferences(
+        snapshot.preferences,
+    );
+}
+
+// ==================================================
+// INITIALIZE CUSTOMER ACCOUNT PREFERENCES
+// ==================================================
+
+/**
+ * Explicit initialization operation for internal
+ * account maintenance and legacy customer records.
+ */
+
+export async function ensureCustomerPreferences(
+    customerId,
+) {
+    assertCustomerAuthenticationEnabled();
+
+    const id =
+        normalizeCustomerIdentifier(customerId);
+
+    const preferences =
+        await initializeCustomerPreferences(id);
+
+    if (!preferences) {
+        throw ApiError.internal(
+            'Unable to initialize customer preferences.',
+            {
+                code:
+                    CUSTOMER_SERVICE_ERROR_CODES
+                        .PREFERENCES_UNAVAILABLE,
+            },
+        );
+    }
+
+    return serializePreferences(preferences);
+}
+
+// ==================================================
+// UPDATE CUSTOMER PREFERENCES
+// ==================================================
+
+/**
+ * PATCH /api/v1/account/preferences
+ *
+ * Account-dependent validation, including phone
+ * eligibility for SMS preferences, is enforced
+ * inside the repository transaction.
+ */
+
+export async function changeCustomerPreferences(
+    customerId,
+    payload,
+) {
+    assertCustomerAuthenticationEnabled();
+
+    const id =
+        normalizeCustomerIdentifier(customerId);
+
+    const data = validateCustomerPayload(
+        'updatePreferences',
+        payload,
+    );
+
+    const preferences =
+        await updateCustomerPreferences(
+            id,
+            data,
+        );
+
+    if (!preferences) {
+        throw ApiError.internal(
+            'Unable to retrieve customer preferences.',
+            {
+                code:
+                    CUSTOMER_SERVICE_ERROR_CODES
+                        .PREFERENCES_UNAVAILABLE,
+            },
+        );
+    }
+
+    return serializePreferences(preferences);
+}
+
+// ==================================================
+// RESTORE CUSTOMER PREFERENCE DEFAULTS
+// ==================================================
+
+/**
+ * Internal account operation.
+ *
+ * No public preference reset endpoint is introduced
+ * until the corresponding route is explicitly added.
+ */
+
+export async function restoreCustomerPreferences(
+    customerId,
+) {
+    assertCustomerAuthenticationEnabled();
+
+    const id =
+        normalizeCustomerIdentifier(customerId);
+
+    const preferences =
+        await resetCustomerPreferences(id);
+
+    return serializePreferences(preferences);
+}
+
+// ==================================================
+// GET CUSTOMER LEGAL CONSENT
+// ==================================================
+
+export async function getCustomerLegalConsent(
+    customerId,
+) {
+    const customer =
+        await getActiveCustomerRecord(customerId);
+
+    const consent =
+        await findCustomerLegalConsent(
+            customer.id,
+        );
+
+    if (!consent) {
+        throw ApiError.notFound(
+            'Customer legal consent record not found.',
+            CUSTOMER_SERVICE_ERROR_CODES
+                .CUSTOMER_NOT_FOUND,
+        );
+    }
+
+    return serializeLegalConsent(consent);
+}
+
+// ==================================================
+// GET COMPLETE CUSTOMER ACCOUNT
+// ==================================================
+
+/**
+ * Internal account aggregation operation.
+ *
+ * Customer and preference information is retrieved
+ * using a consistent repository snapshot.
+ */
+
+export async function getCustomerAccount(
+    customerId,
+) {
+    assertCustomerAuthenticationEnabled();
+
+    const id =
+        normalizeCustomerIdentifier(customerId);
+
+    const snapshot =
+        await findCustomerAccountSnapshot(id);
+
+    const customer =
+        assertCustomerAvailable(
+            snapshot?.customer,
+        );
+
+    return {
+        customer:
+            serializeCustomer(customer),
+
+        preferences:
+            serializePreferences(
+                snapshot.preferences,
+            ),
+
+        legalConsent:
+            serializeLegalConsent(customer),
+    };
+}
+
+// ==================================================
+// PASSWORD CREDENTIAL AVAILABILITY
+// ==================================================
+
+function assertPasswordCredentialsAvailable(
+    customer,
+) {
+    assertCustomerAvailable(customer);
+
+    if (
+        typeof customer.password_hash !== 'string'
+        || customer.password_hash.length === 0
+    ) {
+        throw ApiError.conflict(
+            'Password changes are unavailable for this account.',
+            CUSTOMER_SERVICE_ERROR_CODES
+                .PASSWORD_UNAVAILABLE,
+        );
+    }
+
+    const authVersion =
+        Number(customer.auth_version);
+
+    if (
+        !Number.isSafeInteger(authVersion)
+        || authVersion < 1
+        || authVersion > 4294967295
+    ) {
+        throw ApiError.internal(
+            'Unable to validate customer credentials.',
+            {
+                code:
+                    CUSTOMER_SERVICE_ERROR_CODES
+                        .INVALID_CUSTOMER_RECORD,
+            },
+        );
+    }
+
+    return {
+        passwordHash:
+            customer.password_hash,
+
+        authVersion,
+    };
+}
+
+// ==================================================
+// PASSWORD CHANGE RESULT HANDLING
+// ==================================================
+
+function assertPasswordChangeSucceeded(result) {
+    if (
+        result?.success === true
+        && result.status === AUTH_OPERATION_RESULTS.SUCCESS
+    ) {
+        return result;
+    }
+
+    switch (result?.status) {
+        case AUTH_OPERATION_RESULTS.NOT_FOUND:
+            throw ApiError.notFound(
+                'Customer account not found.',
+                CUSTOMER_SERVICE_ERROR_CODES
+                    .CUSTOMER_NOT_FOUND,
+            );
+
+        case AUTH_OPERATION_RESULTS.ACCOUNT_UNAVAILABLE:
+            throw ApiError.forbidden(
+                'This customer account is currently unavailable.',
+                CUSTOMER_SERVICE_ERROR_CODES
+                    .ACCOUNT_UNAVAILABLE,
+            );
+
+        case AUTH_OPERATION_RESULTS.CREDENTIALS_CHANGED:
+            throw ApiError.conflict(
+                'Your account credentials have changed. Sign in again before retrying.',
+                CUSTOMER_SERVICE_ERROR_CODES
+                    .CREDENTIALS_CHANGED,
+            );
+
+        default:
+            throw ApiError.internal(
+                'Unable to change the customer password.',
+                {
+                    code:
+                        CUSTOMER_SERVICE_ERROR_CODES
+                            .PASSWORD_CHANGE_FAILED,
+                },
+            );
+    }
+}
+
+// ==================================================
+// CHANGE CUSTOMER PASSWORD
+// ==================================================
+
+/**
+ * POST /api/v1/account/change-password
+ *
+ * Security requirements:
+ *
+ * 1. An authenticated customer is required.
+ * 2. The current password must be verified.
+ * 3. The new password must satisfy current policy.
+ * 4. The new password must differ from the old one.
+ * 5. Credential replacement must be transactional.
+ * 6. Concurrent credential changes must be rejected.
+ * 7. Existing sessions must become invalid.
+ *
+ * The controller remains responsible for destroying
+ * the current browser session and clearing its cookie.
+ */
+
+export async function changeCustomerPassword(
+    customerId,
+    payload,
+    {
+        expectedAuthVersion = null,
+    } = {},
+) {
+    assertCustomerAuthenticationEnabled();
+
+    const id =
+        normalizeCustomerIdentifier(customerId);
+
+    const data = validateCustomerPayload(
+        'changePassword',
+        payload,
+    );
+
+    const customer =
+        await findCustomerPasswordCredentials(id);
+
+    const credentials =
+        assertPasswordCredentialsAvailable(
+            customer,
+        );
+
+    if (
+        expectedAuthVersion !== null
+        && Number(expectedAuthVersion)
+        !== credentials.authVersion
+    ) {
+        throw ApiError.unauthorized(
+            'Your session is no longer valid. Please sign in again.',
+            'SESSION_REVOKED',
+        );
+    }
+
+    // Verify the supplied current password.
+
+    const currentPasswordMatches =
+        await verifyPassword(
+            data.currentPassword,
+            credentials.passwordHash,
+        );
+
+    if (!currentPasswordMatches) {
+        throw ApiError.badRequest(
+            'The current password is incorrect.',
+            CUSTOMER_SERVICE_ERROR_CODES
+                .INVALID_CURRENT_PASSWORD,
+        );
+    }
+
+    // Also compare against the stored hash rather
+    // than relying only on string equality.
+
+    const newPasswordMatches =
+        await verifyPassword(
+            data.newPassword,
+            credentials.passwordHash,
+        );
+
+    if (newPasswordMatches) {
+        throw ApiError.badRequest(
+            'Choose a password different from your current password.',
+            CUSTOMER_SERVICE_ERROR_CODES
+                .PASSWORD_UNCHANGED,
+        );
+    }
+
+    // Password hashing takes place outside the
+    // database transaction to minimize lock duration.
+
+    const passwordHash =
+        await hashPassword(
+            data.newPassword,
+        );
+
+    // The authentication repository rechecks both
+    // the version and previous password hash under
+    // a customer row lock before replacing credentials.
+
+    const result =
+        await updateCustomerPasswordCredentials(
+            id,
+            {
+                passwordHash,
+
+                expectedAuthVersion:
+                    credentials.authVersion,
+
+                expectedPasswordHash:
+                    credentials.passwordHash,
+            },
+        );
+
+    assertPasswordChangeSucceeded(result);
+
+    return {
+        changed: true,
+
+        passwordChanged: true,
+
+        requiresLogin: true,
+
+        sessionsInvalidated: true,
+
+        message:
+            'Your password has been changed successfully. Please sign in again.',
+    };
+}
+
+// ==================================================
+// CUSTOMER ACCOUNT CAPABILITIES
+// ==================================================
+
+/**
+ * Describes currently implemented account operations.
+ *
+ * These capabilities do not imply that unfinished
+ * communication or newsletter integrations are live.
+ */
+
+export async function getCustomerAccountCapabilities(
+    customerId,
+) {
+    const customer =
+        await getActiveCustomerRecord(customerId);
+
+    const credentials =
+        await findCustomerPasswordCredentials(
+            customer.id,
+        );
+
+    assertCustomerAvailable(credentials);
+
+    const hasPassword =
+        typeof credentials.password_hash === 'string'
+        && credentials.password_hash.length > 0;
+
+    return {
+        profile: {
+            read: true,
+
+            update: true,
+
+            emailChange: false,
+
+            phoneChange: true,
+
+            phoneRemoval: true,
+
+            phoneVerification: false,
+        },
+
+        preferences: {
+            read: true,
+
+            update: true,
+
+            reset: true,
+
+            newsletterSynchronization: false,
+
+            smsPreferenceEligible:
+                Boolean(customer.phone),
+        },
+
+        security: {
+            changePassword:
+                hasPassword,
+
+            emailVerificationEnabled:
+                authConfig.emailVerification.enabled,
+
+            passwordResetEnabled:
+                authConfig.passwordReset.enabled,
+
+            sessionManagement: true,
+        },
+
+        account: {
+            legalConsentRead: true,
+
+            deletion: false,
+
+            deactivation: false,
+        },
+    };
+}
+
+// ==================================================
+// CUSTOMER SERVICE INFORMATION
+// ==================================================
+
+export function getCustomerServiceInformation() {
+    return {
+        module: 'customers',
+
+        storage: 'mysql',
+
+        profileManagement: true,
+
+        preferenceManagement: true,
+
+        legalConsentManagement: {
+            read: true,
+
+            update: false,
+        },
+
+        passwordManagement: {
+            change: true,
+
+            currentPasswordRequired: true,
+
+            optimisticCredentialChecks: true,
+
+            authenticationVersionInvalidation: true,
+
+            hashingOutsideTransaction: true,
+        },
+
+        sessionManagement: {
+            delegatedToAuthenticationModule: true,
+
+            currentSessionCleanupByController: true,
+        },
+
+        serialization: {
+            explicitFields: true,
+
+            excludesPasswordHashes: true,
+
+            excludesAuthenticationVersions: true,
+
+            excludesLoginFailureCounters: true,
+
+            normalizesDates: true,
+
+            normalizesBooleanPreferences: true,
+        },
+
+        integrations: {
+            newsletterSynchronization: false,
+
+            emailChangeWorkflow: false,
+
+            phoneVerification: false,
+
+            accountDeletion: false,
+        },
+
+        directSqlQueries: false,
+    };
+}
+
+// ==================================================
+// CENTRAL CUSTOMER SERVICE EXPORT
+// ==================================================
+
+export const customersService = Object.freeze({
+    serializeCustomer,
+
+    serializePreferences,
+
+    serializeLegalConsent,
+
+    getCustomerProfile,
+
+    changeCustomerProfile,
+
+    getCustomerPreferences,
+
+    ensureCustomerPreferences,
+
+    changeCustomerPreferences,
+
+    restoreCustomerPreferences,
+
+    getCustomerLegalConsent,
+
+    getCustomerAccount,
+
+    changeCustomerPassword,
+
+    getCustomerAccountCapabilities,
+
+    getCustomerServiceInformation,
+});
+
+export default customersService;
+
+===== END OF REPORT =====

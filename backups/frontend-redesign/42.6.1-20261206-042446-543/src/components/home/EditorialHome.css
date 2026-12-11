@@ -1,0 +1,95 @@
+/* SUE V2 - editorial presentation, scoped to the reconstructed homepage. */
+.sue-v2-home {
+    --v2-ink: #252b34;
+    --v2-paper: #fdfbf7;
+    --v2-sand: #eee7dd;
+    --v2-blue: #344b60;
+    --v2-line: #d9d1c4;
+    --v2-space: clamp(24px, 5vw, 88px);
+    --v2-heading: var(--font-heading, Georgia, serif);
+    color: var(--v2-ink);
+    background: var(--v2-paper);
+    width: 100%;
+    min-width: 0;
+}
+.sue-v2-chapter { min-width: 0; scroll-margin-top: 110px; }
+.sue-v2-chapter:focus { outline: none; }
+.sue-v2-chapter:focus-visible { outline: 2px solid var(--v2-blue); outline-offset: -3px; }
+.sue-v2-chapter.sue-v2-arrived > section { animation: sue-v2-enter .7s cubic-bezier(.2,.75,.25,1) both; }
+@keyframes sue-v2-enter { from { opacity: .72; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+.sue-v2-chapters {
+    display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    padding: 20px var(--v2-space); border-bottom: 1px solid var(--v2-line); background: var(--v2-paper);
+}
+.sue-v2-chapter-title { font-family: var(--v2-heading); font-size: 23px; white-space: nowrap; }
+.sue-v2-chapter-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.sue-v2-chapter-links button { background: transparent; border: 0; border-bottom: 1px solid transparent; color: var(--v2-ink); font: inherit; font-size: 12px; min-height: 44px; cursor: pointer; transition: border-color .25s, color .25s; padding: 4px 0; white-space: nowrap; }
+.sue-v2-chapter-links button span { font-size: 10px; color: #58616b; margin-inline-end: 7px; }
+.sue-v2-chapter-links button:hover, .sue-v2-chapter-links button[aria-current] { border-color: var(--v2-blue); color: var(--v2-blue); }
+.sue-v2-chapter-links button:focus-visible { outline: 2px solid var(--v2-blue); outline-offset: 4px; }
+
+/* The book collection is now a left-hand editorial panel and a real, scrollable product shelf. */
+.sue-v2-home .sue-featured-books { padding: 0; background: var(--v2-paper); }
+.sue-v2-home .sue-v2-book-spread {
+    width: 100%; max-width: none; margin: 0; padding: 0; display: grid;
+    grid-template-columns: minmax(240px, 30%) minmax(0, 1fr); align-items: stretch; gap: 0;
+}
+.sue-v2-home .sue-v2-book-spread > .sue-v2-book-editorial {
+    min-width: 0; padding: clamp(38px, 5vw, 84px) clamp(22px, 3.5vw, 55px);
+    background: linear-gradient(0deg, rgba(37,43,52,.86), rgba(37,43,52,.62)), url('../../assets/images/editorial/books-collection.jpg') center / cover;
+    color: white; display: flex; flex-direction: column; justify-content: flex-end;
+}
+.sue-v2-home .sue-v2-book-editorial .sue-featured-books-intro { background: transparent; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 16px; color: white; }
+.sue-v2-home .sue-v2-book-editorial :is(.sue-featured-books-heading,.sue-featured-books-description,.sue-featured-books-eyebrow,.sue-featured-books-view-all) { color: white; text-align: left; }
+.sue-v2-home .sue-v2-book-editorial .sue-featured-books-heading { font: 400 clamp(36px,4vw,62px)/1.02 var(--v2-heading); }
+.sue-v2-home .sue-v2-book-editorial .sue-featured-books-view-all { background: transparent; border: 1px solid #fff; border-radius: 0; padding: 12px 18px; }
+.sue-v2-home .sue-v2-book-editorial .sue-featured-books-view-all:hover { background: white; color: var(--v2-ink); }
+.sue-v2-home .sue-v2-book-spread > .sue-featured-books-content { min-width: 0; padding: clamp(24px,4vw,64px) clamp(16px,3vw,48px); margin: 0; }
+.sue-v2-home .sue-featured-books-carousel { scroll-snap-type: x mandatory; }
+.sue-v2-home .sue-featured-book-item { scroll-snap-align: start; }
+.sue-v2-home .sue-featured-books-arrow { border-radius: 50%; min-width: 44px; min-height: 44px; }
+/* Wellness: a cinematic, generous photographic introduction above the live program grid. */
+.sue-v2-home .sue-wellness { padding: 0; background: var(--v2-sand); }
+.sue-v2-home .sue-v2-wellness-spread { max-width: none; width: 100%; padding: 0; margin: 0; display: block; }
+.sue-v2-home .sue-v2-wellness-stage { min-height: clamp(320px,40vw,540px); display: grid; align-items: end; padding: var(--v2-space); background: linear-gradient(90deg,rgba(27,34,44,.83),rgba(27,34,44,.48)),url('../../assets/images/editorial/wellness-interior.jpg') center/cover; }
+.sue-v2-home .sue-v2-wellness-stage .sue-wellness-intro { background: transparent; margin: 0; padding: 0; max-width: 620px; text-align: left; align-items: flex-start; }
+.sue-v2-home .sue-v2-wellness-stage :is(.sue-wellness-heading,.sue-wellness-description,.sue-wellness-eyebrow,.sue-wellness-view-all) { color: white; text-align: left; }
+.sue-v2-home .sue-v2-wellness-stage .sue-wellness-heading { font: 400 clamp(42px,6vw,82px)/1 var(--v2-heading); }
+.sue-v2-home .sue-v2-wellness-stage .sue-wellness-view-all { border: 1px solid white; background: transparent; border-radius: 0; }
+.sue-v2-home .sue-v2-wellness-stage .sue-wellness-view-all:hover { background: white; color: var(--v2-ink); }
+.sue-v2-home .sue-v2-wellness-spread > .sue-wellness-content { padding: clamp(24px,4vw,64px) var(--v2-space); margin: 0; }
+/* Journal: a magazine-style lead story; remaining stories stay in their real data order. */
+.sue-v2-home .sue-latest-blog { padding: clamp(48px,7vw,110px) var(--v2-space); background: var(--v2-paper); }
+.sue-v2-home .sue-latest-blog-container { max-width: none; padding: 0; width: 100%; }
+.sue-v2-home .sue-latest-blog-intro { text-align: left; align-items: flex-start; margin: 0 0 36px; }
+.sue-v2-home .sue-latest-blog-heading { font: 400 clamp(42px,5vw,74px)/1.05 var(--v2-heading); }
+.sue-v2-home .sue-v2-journal-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,2.5vw,40px); align-items: stretch; }
+.sue-v2-home .sue-v2-journal-grid > li:first-child:not(:only-child) { grid-column: span 2; }
+.sue-v2-home .sue-v2-journal-grid > li { min-width: 0; }
+.sue-v2-home .sue-v2-journal-grid > li > * { height: 100%; }
+.sue-v2-home .sue-about-preview { background: var(--v2-sand); }
+.sue-v2-home .sue-newsletter { border-top: 1px solid var(--v2-line); }
+@media(max-width: 780px) {
+    .sue-v2-chapters { display: block; padding-block: 14px; }
+    .sue-v2-chapter-links { flex-wrap: nowrap; overflow-x: auto; gap: 20px; }
+    .sue-v2-home .sue-v2-book-spread { grid-template-columns: minmax(0,1fr); }
+    .sue-v2-home .sue-v2-book-spread > .sue-v2-book-editorial { min-height: 280px; }
+    .sue-v2-home .sue-v2-journal-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width: 480px) {
+    .sue-v2-home .sue-v2-journal-grid { grid-template-columns: minmax(0,1fr); }
+    .sue-v2-home .sue-v2-journal-grid > li:first-child:not(:only-child) { grid-column: auto; }
+}
+@media(prefers-reduced-motion: reduce) {
+    .sue-v2-chapter.sue-v2-arrived > section { animation: none; }
+    .sue-v2-chapter-links button { transition: none; }
+    .sue-v2-home .sue-featured-books-carousel { scroll-behavior: auto; }
+}
+
+/* Old decorative pseudo elements must not sit over the new photographic panels. */
+.sue-v2-home .sue-v2-book-editorial .sue-featured-books-intro::before,
+.sue-v2-home .sue-v2-book-editorial .sue-featured-books-intro::after,
+.sue-v2-home .sue-v2-wellness-stage .sue-wellness-intro::before,
+.sue-v2-home .sue-v2-wellness-stage .sue-wellness-intro::after { content: none; }
+.sue-v2-home .sue-v2-book-spread,
+.sue-v2-home .sue-v2-wellness-spread { overflow: visible; }

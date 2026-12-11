@@ -1,0 +1,12 @@
+
+
+/* SUE LUXURY SHARED 40.2 */
+:where(.loading-spinner, .sue-loading-spinner) {
+    color: var(--sue-french-blue);
+}
+
+:where(.loading-spinner-text, .sue-loading-spinner-text) {
+    font-family: var(--font-body);
+    color: var(--color-text-secondary);
+    letter-spacing: .02em;
+}

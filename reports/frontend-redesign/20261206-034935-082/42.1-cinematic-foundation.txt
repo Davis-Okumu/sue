@@ -1,0 +1,14 @@
+﻿============================================================================
+SUE - STEP 42.1: CINEMATIC FOUNDATION AND HOMEPAGE
+============================================================================
+Report: C:\ved\sue\reports\frontend-redesign\20261206-034935-082\42.1-cinematic-foundation.txt
+[FAIL] Last committed Step 41.10 manifest exists.
+============================================================================
+Committed: False
+Build passed: False
+Rollback failures: 0
+Backend, admin, API services, hooks, database and dependencies: untouched.
+Browser visual approval: Pending
+Backup: C:\ved\sue\backups\frontend-redesign\42.1-20261206-034935-082
+Report: C:\ved\sue\reports\frontend-redesign\20261206-034935-082\42.1-cinematic-foundation.txt
+STEP 42.1: FAILED

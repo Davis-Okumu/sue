@@ -1,0 +1,1984 @@
+/* =========================================================
+   SUE — CUSTOMER ACCOUNT DASHBOARD
+   ========================================================= */
+
+.sue-account-page {
+    width: 100%;
+    min-height: 75vh;
+
+    padding: clamp(2rem, 5vw, 4.5rem) 0;
+
+    background:
+        var(--color-background, #f6f2e9);
+
+    color:
+        var(--color-text, #18201a);
+
+    font-family:
+        var(--font-body, 'DM Sans', Arial, sans-serif);
+}
+
+.sue-account-page *,
+.sue-account-page *::before,
+.sue-account-page *::after {
+    box-sizing: border-box;
+}
+
+.sue-account-container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin-inline: auto;
+
+    padding-inline:
+        var(--container-padding, 2rem);
+}
+
+/* =========================================================
+   PAGE HEADER
+   ========================================================= */
+
+.sue-account-home-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.5rem;
+
+    margin-bottom: 1.5rem;
+
+    color:
+        var(--color-primary, #3b592d);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.sue-account-home-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sue-account-page-header {
+    margin-bottom: 2rem;
+}
+
+.sue-account-eyebrow {
+    display: block;
+
+    margin-bottom: 0.65rem;
+
+    color:
+        var(--color-primary, #3b592d);
+
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    letter-spacing: 0.15em;
+
+    text-transform: uppercase;
+}
+
+.sue-account-page-header h1 {
+    margin: 0 0 0.75rem;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-family:
+        var(--font-heading, Georgia, serif);
+
+    font-size:
+        clamp(2rem, 4vw, 3.2rem);
+
+    font-weight: 400;
+
+    line-height: 1.25;
+}
+
+.sue-account-page-header p {
+    max-width: 700px;
+
+    margin: 0;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.95rem;
+
+    line-height: 1.75;
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.sue-account-layout {
+    display: grid;
+
+    grid-template-columns:
+        275px minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: 1.75rem;
+}
+
+.sue-account-main {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.5rem;
+
+    min-width: 0;
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+
+.sue-account-sidebar {
+    position: sticky;
+
+    top:
+        calc(var(--header-height, 88px) + 1.25rem);
+
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius: 14px;
+
+    background:
+        var(--color-surface, #ffffff);
+}
+
+.sue-account-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 2rem 1rem 1.5rem;
+
+    border-bottom: 1px solid var(--color-border-light, #e8e5dc);
+
+    text-align: center;
+}
+
+.sue-account-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 72px;
+    height: 72px;
+
+    margin-bottom: 1rem;
+
+    border-radius: 50%;
+
+    background:
+        var(--color-background-sage, #e8e9db);
+
+    color:
+        var(--color-primary, #3b592d);
+
+    font-family:
+        var(--font-heading, Georgia, serif);
+
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.sue-account-identity h2 {
+    max-width: 100%;
+
+    margin: 0 0 0.4rem;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-size: 1rem;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-account-identity p {
+    max-width: 100%;
+
+    margin: 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    font-size: 0.78rem;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   ACCOUNT NAVIGATION
+   ========================================================= */
+
+.sue-account-navigation {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.25rem;
+
+    padding: 0.85rem;
+}
+
+.sue-account-nav-item {
+    display: flex;
+    align-items: center;
+
+    gap: 0.75rem;
+
+    width: 100%;
+    min-height: 46px;
+
+    padding: 0.75rem;
+
+    border: 0;
+    border-radius: 7px;
+
+    background: transparent;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.sue-account-nav-item>svg {
+    flex-shrink: 0;
+}
+
+.sue-account-nav-item>span {
+    flex: 1;
+}
+
+.sue-account-nav-item:hover {
+    background: #f0f2eb;
+
+    color:
+        var(--color-primary, #3b592d);
+}
+
+.sue-account-nav-item.is-active {
+    background:
+        var(--color-background-sage, #e8e9db);
+
+    color:
+        var(--color-primary-dark, #1d3523);
+
+    font-weight: 600;
+}
+
+.sue-account-nav-chevron {
+    opacity: 0.55;
+}
+
+.sue-account-sidebar-footer {
+    padding: 0.85rem;
+
+    border-top: 1px solid var(--color-border-light, #e8e5dc);
+}
+
+.sue-account-nav-item--logout {
+    color: #a13e3e;
+}
+
+.sue-account-nav-item--logout:hover {
+    background: #fbecec;
+
+    color: #963535;
+}
+
+.sue-account-nav-item:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   WELCOME PANEL
+   ========================================================= */
+
+.sue-account-welcome {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 230px;
+
+    overflow: hidden;
+
+    padding:
+        clamp(1.75rem, 4vw, 3rem);
+
+    border-radius: 14px;
+
+    background:
+        linear-gradient(120deg,
+            #1d3523,
+            #3b592d);
+
+    color: #ffffff;
+}
+
+.sue-account-welcome-content {
+    position: relative;
+
+    z-index: 1;
+
+    max-width: 620px;
+}
+
+.sue-account-welcome-content>span {
+    display: block;
+
+    margin-bottom: 0.85rem;
+
+    color: #d4e0cf;
+
+    font-size: 0.7rem;
+    font-weight: 600;
+
+    letter-spacing: 0.14em;
+
+    text-transform: uppercase;
+}
+
+.sue-account-welcome h2 {
+    margin: 0 0 0.85rem;
+
+    color: #ffffff;
+
+    font-family:
+        var(--font-heading, Georgia, serif);
+
+    font-size:
+        clamp(1.65rem, 3vw, 2.5rem);
+
+    font-weight: 400;
+
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-account-welcome p {
+    max-width: 450px;
+
+    margin: 0;
+
+    color: #e8e9db;
+
+    font-size: 0.9rem;
+
+    line-height: 1.75;
+}
+
+.sue-account-welcome-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.6rem;
+
+    margin-top: 1.5rem;
+
+    padding: 0.8rem 1.15rem;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+
+    border-radius: 7px;
+
+    color: #ffffff;
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: background 180ms ease;
+}
+
+.sue-account-welcome-link:hover {
+    background:
+        rgba(255, 255, 255, 0.12);
+
+    color: #ffffff;
+}
+
+.sue-account-welcome-decoration {
+    position: absolute;
+
+    right: 2rem;
+    bottom: -1.5rem;
+
+    color: #ffffff;
+
+    opacity: 0.1;
+
+    transform: rotate(-12deg);
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   VERIFICATION NOTICE
+   ========================================================= */
+
+.sue-account-verification-notice {
+    display: flex;
+    align-items: center;
+
+    gap: 1rem;
+
+    padding: 1.25rem;
+
+    border: 1px solid #e4d6b9;
+
+    border-radius: 10px;
+
+    background: #faf3e5;
+
+    color: #765725;
+}
+
+.sue-account-verification-notice>svg {
+    flex-shrink: 0;
+}
+
+.sue-account-verification-notice>div {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.sue-account-verification-notice strong {
+    display: block;
+
+    margin-bottom: 0.35rem;
+
+    font-size: 0.9rem;
+}
+
+.sue-account-verification-notice p {
+    margin: 0;
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+}
+
+/* =========================================================
+   QUICK ACCESS GRID
+   ========================================================= */
+
+.sue-account-quick-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 1rem;
+}
+
+.sue-account-quick-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 0.8rem;
+
+    min-width: 0;
+    min-height: 195px;
+
+    padding: 1.35rem;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius: 12px;
+
+    background:
+        var(--color-surface, #ffffff);
+
+    color:
+        var(--color-text, #18201a);
+
+    font-family: inherit;
+
+    text-align: left;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.sue-account-quick-card:hover {
+    border-color: #a6b59e;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 22px rgba(29, 53, 35, 0.06);
+}
+
+.sue-account-quick-icon,
+.sue-account-panel-icon,
+.sue-account-session-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 10px;
+
+    background:
+        var(--color-background-sage, #e8e9db);
+
+    color:
+        var(--color-primary, #3b592d);
+}
+
+.sue-account-quick-card h3 {
+    margin: 0;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+
+    line-height: 1.4;
+}
+
+.sue-account-quick-card p {
+    margin: 0;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.8rem;
+
+    line-height: 1.65;
+}
+
+.sue-account-quick-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.45rem;
+
+    margin-top: auto;
+
+    padding-top: 0.3rem;
+
+    color:
+        var(--color-primary, #3b592d);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   SHARED ACCOUNT PANEL
+   ========================================================= */
+
+.sue-account-panel {
+    min-width: 0;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius: 12px;
+
+    background:
+        var(--color-surface, #ffffff);
+}
+
+.sue-account-panel-header {
+    display: flex;
+    align-items: center;
+
+    gap: 1rem;
+
+    padding: 1.5rem;
+
+    border-bottom: 1px solid var(--color-border-light, #e8e5dc);
+}
+
+.sue-account-panel-header>div:last-child {
+    min-width: 0;
+}
+
+.sue-account-panel-header h2 {
+    margin: 0 0 0.4rem;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-family:
+        var(--font-heading, Georgia, serif);
+
+    font-size:
+        clamp(1.1rem, 2vw, 1.4rem);
+
+    font-weight: 400;
+
+    line-height: 1.4;
+}
+
+.sue-account-panel-header p {
+    margin: 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    font-size: 0.8rem;
+
+    line-height: 1.6;
+}
+
+.sue-account-panel-body {
+    padding: 1.5rem;
+}
+
+.sue-account-muted {
+    margin: 0 0 1.25rem;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.875rem;
+
+    line-height: 1.75;
+}
+
+/* =========================================================
+   INFORMATION ROWS
+   ========================================================= */
+
+.sue-account-information {
+    margin: 0;
+}
+
+.sue-account-information-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1.25rem;
+
+    padding: 1rem 0;
+
+    border-bottom: 1px solid var(--color-border-light, #e8e5dc);
+}
+
+.sue-account-information-row:first-child {
+    padding-top: 0;
+}
+
+.sue-account-information-row:last-child {
+    border-bottom: 0;
+}
+
+.sue-account-information-row dt {
+    flex-shrink: 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    font-size: 0.85rem;
+}
+
+.sue-account-information-row dd {
+    min-width: 0;
+
+    margin: 0;
+
+    color:
+        var(--color-text, #18201a);
+
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-account-capitalize {
+    text-transform: capitalize;
+}
+
+/* =========================================================
+   STATUS LABELS
+   ========================================================= */
+
+.sue-account-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.35rem;
+
+    padding: 0.3rem 0.65rem;
+
+    border-radius: 20px;
+
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+.sue-account-status svg {
+    flex-shrink: 0;
+}
+
+.sue-account-status--verified {
+    background: #e7f2e9;
+
+    color: #32663e;
+}
+
+.sue-account-status--pending {
+    background: #f8eedc;
+
+    color: #805d29;
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+.sue-account-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.25rem;
+}
+
+.sue-account-form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 1.25rem;
+}
+
+.sue-account-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.55rem;
+
+    min-width: 0;
+}
+
+.sue-account-field>label {
+    color:
+        var(--color-text, #18201a);
+
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.sue-account-field>input {
+    width: 100%;
+    min-width: 0;
+    min-height: 49px;
+
+    padding: 0.8rem 0.95rem;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius: 8px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color:
+        var(--color-text, #18201a);
+
+    font: inherit;
+
+    font-size: 0.875rem;
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.sue-account-field>input:focus {
+    border-color:
+        var(--color-primary, #3b592d);
+
+    box-shadow:
+        0 0 0 3px rgba(59, 89, 45, 0.1);
+}
+
+.sue-account-field>input[readonly],
+.sue-account-field>input:disabled {
+    background: #f3f2ed;
+
+    color:
+        var(--color-text-secondary, #465044);
+}
+
+.sue-account-field>input[aria-invalid="true"] {
+    border-color: #b44242;
+}
+
+.sue-account-field-error {
+    color: #b44242;
+
+    font-size: 0.78rem;
+
+    line-height: 1.5;
+}
+
+.sue-account-field-hint {
+    margin: -0.5rem 0 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    font-size: 0.78rem;
+
+    line-height: 1.6;
+}
+
+.sue-account-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+
+    gap: 0.75rem;
+
+    margin-top: 1.25rem;
+}
+
+.sue-account-form>.sue-account-form-actions {
+    margin-top: 0.25rem;
+}
+
+/* =========================================================
+   PASSWORD INPUT
+   ========================================================= */
+
+.sue-account-password-wrapper {
+    display: flex;
+    align-items: center;
+
+    gap: 0.7rem;
+
+    min-height: 50px;
+
+    padding-inline: 0.85rem;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius: 8px;
+
+    background: #ffffff;
+}
+
+.sue-account-password-wrapper>svg {
+    flex-shrink: 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+}
+
+.sue-account-password-wrapper:focus-within {
+    border-color:
+        var(--color-primary, #3b592d);
+
+    box-shadow:
+        0 0 0 3px rgba(59, 89, 45, 0.1);
+}
+
+.sue-account-password-wrapper.has-error {
+    border-color: #b44242;
+}
+
+.sue-account-password-wrapper input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    padding: 0;
+
+    border: 0;
+    outline: none;
+
+    background: transparent;
+
+    color:
+        var(--color-text, #18201a);
+
+    font: inherit;
+
+    font-size: 0.875rem;
+}
+
+.sue-account-password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 6px;
+
+    background: transparent;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    cursor: pointer;
+}
+
+.sue-account-password-toggle:hover {
+    background: #f0f2eb;
+
+    color:
+        var(--color-primary, #3b592d);
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.sue-account-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.6rem;
+
+    min-height: 44px;
+
+    padding: 0.75rem 1.15rem;
+
+    border: 1px solid transparent;
+
+    border-radius:
+        var(--radius-button, 8px);
+
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+}
+
+.sue-account-button>svg {
+    flex-shrink: 0;
+}
+
+.sue-account-button--primary {
+    border-color:
+        var(--color-primary, #3b592d);
+
+    background:
+        var(--color-primary, #3b592d);
+
+    color: #ffffff;
+}
+
+.sue-account-button--primary:hover:not(:disabled) {
+    border-color:
+        var(--color-primary-hover, #304b25);
+
+    background:
+        var(--color-primary-hover, #304b25);
+
+    color: #ffffff;
+}
+
+.sue-account-button--secondary {
+    border-color: #c8d1c2;
+
+    background: #ffffff;
+
+    color:
+        var(--color-primary, #3b592d);
+}
+
+.sue-account-button--secondary:hover:not(:disabled) {
+    background: #edf1e9;
+}
+
+.sue-account-button--danger {
+    border-color: #b44242;
+
+    background: #b44242;
+
+    color: #ffffff;
+}
+
+.sue-account-button--danger:hover:not(:disabled) {
+    border-color: #963535;
+
+    background: #963535;
+}
+
+.sue-account-button:disabled {
+    opacity: 0.55;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   FEEDBACK MESSAGES
+   ========================================================= */
+
+.sue-account-feedback {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 0.7rem;
+
+    margin-bottom: 1.25rem;
+
+    padding: 0.95rem 1rem;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-size: 0.82rem;
+
+    line-height: 1.65;
+}
+
+.sue-account-feedback>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-account-feedback p {
+    margin: 0;
+
+    color: inherit;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-account-feedback--error {
+    border-color: #edc9c9;
+
+    background: #fbe9e9;
+
+    color: #963535;
+}
+
+.sue-account-feedback--success {
+    border-color: #c7ddcb;
+
+    background: #e7f2e9;
+
+    color: #32663e;
+}
+
+.sue-account-feedback--info {
+    border-color: #d4ddcf;
+
+    background: #edf1e9;
+
+    color: #465b3d;
+}
+
+/* =========================================================
+   INLINE NOTICE
+   ========================================================= */
+
+.sue-account-inline-notice {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 0.75rem;
+
+    margin-block: 1rem;
+
+    padding: 1rem;
+
+    border: 1px solid #dce2d5;
+
+    border-radius: 8px;
+
+    background: #f0f2eb;
+
+    color:
+        var(--color-primary, #3b592d);
+}
+
+.sue-account-inline-notice>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-account-inline-notice p {
+    margin: 0;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.8rem;
+
+    line-height: 1.7;
+}
+
+.sue-account-form>.sue-account-inline-notice {
+    margin-block: 0;
+}
+
+/* =========================================================
+   COMMUNICATION PREFERENCES
+   ========================================================= */
+
+.sue-account-preference-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.sue-account-preference {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1.5rem;
+
+    padding: 1.25rem 0;
+
+    border-bottom: 1px solid var(--color-border-light, #e8e5dc);
+
+    cursor: pointer;
+}
+
+.sue-account-preference:first-child {
+    padding-top: 0;
+}
+
+.sue-account-preference:last-child {
+    border-bottom: 0;
+}
+
+.sue-account-preference-copy {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.4rem;
+
+    min-width: 0;
+}
+
+.sue-account-preference-copy strong {
+    color:
+        var(--color-text, #18201a);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.sue-account-preference-copy>span {
+    color:
+        var(--color-text-muted, #72776d);
+
+    font-size: 0.8rem;
+
+    line-height: 1.65;
+}
+
+/* =========================================================
+   ACCESSIBLE TOGGLE SWITCH
+   ========================================================= */
+
+.sue-account-switch {
+    position: relative;
+
+    display: inline-flex;
+
+    flex-shrink: 0;
+
+    width: 46px;
+    height: 26px;
+}
+
+.sue-account-switch input {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 1;
+
+    width: 100%;
+    height: 100%;
+
+    margin: 0;
+
+    opacity: 0;
+
+    cursor: pointer;
+}
+
+.sue-account-switch-track {
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 20px;
+
+    background: #a9afa5;
+
+    transition: background 180ms ease;
+}
+
+.sue-account-switch-track::after {
+    position: absolute;
+
+    top: 3px;
+    left: 3px;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        0 1px 4px rgba(0, 0, 0, 0.15);
+
+    content: '';
+
+    transition: transform 180ms ease;
+}
+
+.sue-account-switch input:checked+.sue-account-switch-track {
+    background:
+        var(--color-primary, #3b592d);
+}
+
+.sue-account-switch input:checked+.sue-account-switch-track::after {
+    transform: translateX(20px);
+}
+
+.sue-account-switch input:focus-visible+.sue-account-switch-track {
+    outline: 2px solid var(--color-primary, #3b592d);
+
+    outline-offset: 4px;
+}
+
+.sue-account-switch input:disabled {
+    cursor: not-allowed;
+}
+
+.sue-account-switch input:disabled+.sue-account-switch-track {
+    opacity: 0.55;
+}
+
+/* =========================================================
+   SESSION MANAGEMENT
+   ========================================================= */
+
+.sue-account-session-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    margin-bottom: 1.25rem;
+}
+
+.sue-account-session-toolbar p {
+    margin: 0;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.85rem;
+}
+
+.sue-account-session-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1rem;
+}
+
+.sue-account-session {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 1rem;
+
+    padding: 1.25rem;
+
+    border: 1px solid var(--color-border-light, #e8e5dc);
+
+    border-radius: 10px;
+
+    background: #faf9f5;
+}
+
+.sue-account-session-details {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.sue-account-session-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 0.5rem;
+
+    margin-bottom: 0.75rem;
+}
+
+.sue-account-session-heading h3 {
+    margin: 0;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-account-session-details p {
+    margin: 0.35rem 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    font-size: 0.78rem;
+
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.sue-account-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 0.85rem;
+
+    padding: 2.5rem 1rem;
+
+    color:
+        var(--color-primary, #3b592d);
+
+    text-align: center;
+}
+
+.sue-account-empty h3 {
+    margin: 0;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.sue-account-empty p {
+    margin: 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    font-size: 0.85rem;
+}
+
+/* =========================================================
+   SUPPORT PANEL
+   ========================================================= */
+
+.sue-account-support {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1.5rem;
+
+    padding: 1.5rem;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius: 12px;
+
+    background:
+        var(--color-background-sage, #e8e9db);
+}
+
+.sue-account-support h3 {
+    margin: 0 0 0.5rem;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-family:
+        var(--font-heading, Georgia, serif);
+
+    font-size: 1.1rem;
+    font-weight: 400;
+}
+
+.sue-account-support p {
+    margin: 0;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.8rem;
+
+    line-height: 1.65;
+}
+
+.sue-account-support a {
+    display: inline-flex;
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 0.5rem;
+
+    color:
+        var(--color-primary, #3b592d);
+
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.sue-account-support a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================================================
+   CONFIRMATION DIALOG
+   ========================================================= */
+
+.sue-account-dialog {
+    width: min(440px,
+            calc(100% - 2rem));
+
+    max-height: calc(100% - 2rem);
+
+    margin: auto;
+    padding: 0;
+
+    overflow: auto;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    color:
+        var(--color-text, #18201a);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, 0.18);
+}
+
+.sue-account-dialog::backdrop {
+    background:
+        rgba(18, 29, 20, 0.55);
+
+    backdrop-filter: blur(3px);
+}
+
+.sue-account-dialog-content {
+    padding: 1.75rem;
+}
+
+.sue-account-dialog-content>.sue-account-panel-icon {
+    margin-bottom: 1.25rem;
+
+    background: #fbe9e9;
+
+    color: #963535;
+}
+
+.sue-account-dialog-content h2 {
+    margin: 0 0 0.75rem;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-family:
+        var(--font-heading, Georgia, serif);
+
+    font-size: 1.35rem;
+    font-weight: 400;
+
+    line-height: 1.4;
+}
+
+.sue-account-dialog-content p {
+    margin: 0;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.875rem;
+
+    line-height: 1.75;
+}
+
+/* =========================================================
+   UNAVAILABLE AND LOADING
+   ========================================================= */
+
+.sue-account-unavailable {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 480px;
+
+    padding: 2rem 1rem;
+
+    background:
+        var(--color-background, #f6f2e9);
+}
+
+.sue-account-unavailable-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 1.25rem;
+
+    width: 100%;
+    max-width: 440px;
+
+    padding: 2rem;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    color:
+        var(--color-primary, #3b592d);
+
+    text-align: center;
+}
+
+.sue-account-unavailable-card h1 {
+    margin: 0;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-family:
+        var(--font-heading, Georgia, serif);
+
+    font-size: 1.6rem;
+    font-weight: 400;
+}
+
+.sue-account-unavailable-card p {
+    margin: 0;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.875rem;
+
+    line-height: 1.75;
+}
+
+.sue-account-spinner {
+    animation:
+        sue-account-spin 0.85s linear infinite;
+}
+
+@keyframes sue-account-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-account-page button:focus-visible,
+.sue-account-page a:focus-visible,
+.sue-account-unavailable a:focus-visible {
+    outline: 2px solid var(--color-primary, #3b592d);
+
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   SMALL DESKTOP
+   ========================================================= */
+
+@media (max-width: 1200px) {
+    .sue-account-layout {
+        grid-template-columns:
+            245px minmax(0, 1fr);
+
+        gap: 1.25rem;
+    }
+
+    .sue-account-quick-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 900px) {
+    .sue-account-layout {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .sue-account-sidebar {
+        position: static;
+    }
+
+    .sue-account-identity {
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        justify-content: flex-start;
+
+        gap: 0.75rem;
+
+        padding: 1.25rem;
+
+        text-align: left;
+    }
+
+    .sue-account-avatar {
+        width: 48px;
+        height: 48px;
+
+        margin: 0;
+
+        font-size: 1.1rem;
+    }
+
+    .sue-account-identity h2,
+    .sue-account-identity p {
+        margin: 0;
+    }
+
+    .sue-account-navigation {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 0.5rem;
+    }
+
+    .sue-account-nav-chevron {
+        display: none;
+    }
+
+    .sue-account-sidebar-footer {
+        padding: 0.5rem 0.85rem;
+    }
+
+    .sue-account-sidebar-footer button {
+        width: auto;
+    }
+
+    .sue-account-quick-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+    .sue-account-page {
+        padding: 1.75rem 0 2.5rem;
+    }
+
+    .sue-account-container {
+        padding-inline: 1rem;
+    }
+
+    .sue-account-page-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .sue-account-page-header h1 {
+        font-size: 2rem;
+    }
+
+    .sue-account-page-header p {
+        font-size: 0.875rem;
+    }
+
+    .sue-account-navigation {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .sue-account-nav-item {
+        min-height: 44px;
+
+        padding: 0.65rem;
+
+        font-size: 0.8rem;
+    }
+
+    .sue-account-main {
+        gap: 1rem;
+    }
+
+    .sue-account-welcome {
+        min-height: 220px;
+
+        padding: 1.5rem;
+    }
+
+    .sue-account-welcome h2 {
+        font-size: 1.65rem;
+    }
+
+    .sue-account-welcome-decoration {
+        right: 0;
+    }
+
+    .sue-account-quick-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 0.75rem;
+    }
+
+    .sue-account-quick-card {
+        min-height: 185px;
+
+        padding: 1rem;
+    }
+
+    .sue-account-quick-card h3 {
+        font-size: 0.85rem;
+    }
+
+    .sue-account-quick-card p {
+        font-size: 0.75rem;
+    }
+
+    .sue-account-panel-header,
+    .sue-account-panel-body {
+        padding: 1.15rem;
+    }
+
+    .sue-account-panel-header {
+        align-items: flex-start;
+
+        gap: 0.75rem;
+    }
+
+    .sue-account-panel-icon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .sue-account-form-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .sue-account-field>input,
+    .sue-account-password-wrapper input {
+        font-size: 16px;
+    }
+
+    .sue-account-information-row {
+        align-items: flex-start;
+
+        gap: 0.75rem;
+    }
+
+    .sue-account-information-row dt,
+    .sue-account-information-row dd {
+        font-size: 0.8rem;
+    }
+
+    .sue-account-verification-notice {
+        align-items: flex-start;
+        flex-wrap: wrap;
+
+        padding: 1rem;
+    }
+
+    .sue-account-verification-notice>.sue-account-button {
+        margin-left: 2.5rem;
+    }
+
+    .sue-account-session {
+        flex-wrap: wrap;
+
+        padding: 1rem;
+    }
+
+    .sue-account-session>.sue-account-button {
+        margin-left: auto;
+    }
+
+    .sue-account-support {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 1rem;
+
+        padding: 1.25rem;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .sue-account-quick-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .sue-account-quick-card {
+        min-height: 160px;
+    }
+
+    .sue-account-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .sue-account-information-row {
+        flex-direction: column;
+    }
+
+    .sue-account-information-row dd {
+        text-align: left;
+    }
+
+    .sue-account-session-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .sue-account-identity {
+        flex-direction: column;
+
+        text-align: center;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-account-page *,
+    .sue-account-page *::before,
+    .sue-account-page *::after,
+    .sue-account-unavailable * {
+        animation: none !important;
+
+        transition: none !important;
+    }
+}
+
+/* SUE LUXURY COMMERCE 40.4R */
+.sue-account-button { font-family: var(--font-body); border-radius: var(--radius-button); }
+.sue-account-eyebrow { font-family: var(--font-body); font-weight: 700; letter-spacing: .12em; }
+.sue-account-field { font-family: var(--font-body); }
+.sue-account-layout { font-family: var(--font-body); }
+.sue-account-page { background-color: var(--sue-ivory); font-family: var(--font-body); }
+.sue-account-panel { border-radius: 8px; box-shadow: 0 8px 28px rgba(41,46,53,.055); }
+.sue-account-quick-card { border-radius: 8px; box-shadow: 0 8px 28px rgba(41,46,53,.055); }
+.sue-account-session-heading { font-family: var(--font-heading); font-weight: 500; letter-spacing: -.025em; }
+.sue-account-quick-card { border-radius: 8px; box-shadow: 0 6px 24px rgba(41,46,53,.055); }
+.sue-account-panel { border-radius: 8px; }

@@ -1,0 +1,68 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206035752
+Username: DESKTOP-DIE4PRU\USER
+RunAs User: DESKTOP-DIE4PRU\USER
+Configuration Name: 
+Machine: DESKTOP-DIE4PRU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Program Files\Microsoft VS Code\645f29cc31\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 20952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\ved\sue\reports\frontend-redesign\20261206-035752-015-recovery\42.2.2-cinematic-recovery.txt
+============================================================================
+SUE - STEP 42.2.2
+CONSOLIDATED CINEMATIC INSTALLER RECOVERY
+============================================================================
+
+1. RECOVER ORIGINAL INSTALLER
+[PASS] Original Step 42.2 installer recovered.
+History ID: 93
+Installer characters: 27938
+
+2. VALIDATE ORIGINAL SYNTAX
+[PASS] Original installer syntax verified.
+
+3. CORRECT RESERVED VARIABLE
+[PASS] Reserved HOME references located.
+Corrected references: 8
+
+4. VALIDATE CORRECTED SYNTAX
+[PASS] Corrected PowerShell syntax verified.
+[PASS] No reserved HOME references remain.
+[PASS] All reserved references replaced consistently.
+
+5. VERIFY ORIGINAL SAFEGUARDS
+[PASS] Preserved: 42.1.2-source-integrity-manifest.json
+[PASS] Preserved: 056FCC925B683F751A07323AD963FFD13B0DCA0C68829504C892F0C217DACF9D
+[PASS] Preserved: function Write-Source {
+[PASS] Preserved: CinematicHome.jsx
+[PASS] Preserved: CinematicHome.css
+[PASS] Preserved: CinematicHero.css
+[PASS] Preserved: HeroSection.jsx
+[PASS] Preserved: HomePage.jsx
+[PASS] Preserved: VERIFY PROTECTED SOURCE
+[PASS] Preserved: PRODUCTION BUILD
+[PASS] Preserved: COMMIT SOURCE MANIFEST
+[PASS] Preserved: ROLLBACK
+[PASS] Preserved: Start-Process
+
+6. SAVE CORRECTED INSTALLER
+[PASS] Corrected installer saved.
+[PASS] Saved installer content verified.
+Installer SHA256: A18C5D10B4C910FABC34A29740BBE22A38E22572CFCCF23EC2B1372E6A696242
+
+STEP 42.2.2: RECOVERY PASSED
+Installer: C:\ved\sue\reports\frontend-redesign\20261206-035752-015-recovery\42.2.2-corrected-installer.ps1
+Report: C:\ved\sue\reports\frontend-redesign\20261206-035752-015-recovery\42.2.2-cinematic-recovery.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261206035752
+**********************

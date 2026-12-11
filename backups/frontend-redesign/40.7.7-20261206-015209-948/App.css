@@ -1,0 +1,474 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Application Stylesheet
+   File: src/App.css
+   ========================================================= */
+
+/* =========================================================
+   APPLICATION ROOT
+   ========================================================= */
+
+.sue-app {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+/* =========================================================
+   MAIN WEBSITE LAYOUT
+   ========================================================= */
+
+.sue-app .main-layout {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.sue-app .main-layout>header,
+.sue-app .main-layout>footer {
+  flex-shrink: 0;
+}
+
+.sue-app .main-layout>main {
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+#main-content {
+  position: relative;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+
+  scroll-margin-top: var(--space-2);
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+#main-content:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+}
+
+/* =========================================================
+   ROUTE CONTENT
+   ========================================================= */
+
+.route-content {
+  display: flex;
+  flex-direction: column;
+
+  flex: 1;
+
+  width: 100%;
+  min-width: 0;
+}
+
+.route-content>* {
+  min-width: 0;
+}
+
+/* =========================================================
+   ROUTE LOADING STATE
+   ========================================================= */
+
+.route-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-4);
+
+  width: 100%;
+  min-height: 400px;
+
+  padding: var(--space-8);
+
+  color: var(--color-primary);
+  background-color: var(--color-background);
+
+  text-align: center;
+}
+
+.route-loading-spinner {
+  width: 36px;
+  height: 36px;
+
+  border: 3px solid var(--color-primary-light);
+  border-top-color: var(--color-primary);
+  border-radius: var(--radius-full);
+
+  animation: sue-route-spin 800ms linear infinite;
+}
+
+.route-loading-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+
+  color: var(--color-text-heading);
+}
+
+.route-loading-text {
+  max-width: 320px;
+
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-relaxed);
+
+  color: var(--color-text-secondary);
+}
+
+@keyframes sue-route-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================================
+   APPLICATION ERROR STATE
+   ========================================================= */
+
+.app-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-4);
+
+  width: 100%;
+  min-height: 60vh;
+
+  padding: var(--space-8);
+
+  text-align: center;
+}
+
+.app-error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 72px;
+  height: 72px;
+
+  margin-bottom: var(--space-2);
+
+  border-radius: var(--radius-full);
+
+  color: var(--color-error);
+  background-color: var(--color-error-light);
+}
+
+.app-error-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.app-error-title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-bold);
+
+  color: var(--color-text-heading);
+}
+
+.app-error-description {
+  max-width: 480px;
+
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-relaxed);
+
+  color: var(--color-text-secondary);
+}
+
+.app-error-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: var(--space-3);
+
+  margin-top: var(--space-4);
+}
+
+.app-error-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-2);
+
+  min-height: var(--button-height-md);
+
+  padding-inline: var(--button-padding-x-md);
+
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-button);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+
+  color: var(--color-text-inverse);
+  background-color: var(--color-primary);
+
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.app-error-button:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.app-error-button-secondary {
+  color: var(--color-primary);
+  background-color: transparent;
+}
+
+.app-error-button-secondary:hover {
+  color: var(--color-primary-dark);
+  background-color: var(--color-primary-light);
+  border-color: var(--color-primary);
+}
+
+/* =========================================================
+   APPLICATION PORTAL CONTAINERS
+   ========================================================= */
+
+#modal-root,
+#drawer-root,
+#toast-root {
+  position: relative;
+}
+
+#modal-root {
+  z-index: var(--z-modal);
+}
+
+#drawer-root {
+  z-index: var(--z-drawer);
+}
+
+#toast-root {
+  z-index: var(--z-toast);
+}
+
+/* =========================================================
+   OFFLINE NOTIFICATION
+   ========================================================= */
+
+.app-offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-2);
+
+  width: 100%;
+
+  padding: var(--space-3) var(--container-padding);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+
+  color: var(--color-warning);
+  background-color: var(--color-warning-light);
+
+  text-align: center;
+}
+
+.app-offline-banner svg {
+  flex-shrink: 0;
+
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .route-loading {
+    min-height: 360px;
+  }
+
+  .app-error {
+    padding: var(--space-6);
+  }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+  .route-loading {
+    min-height: 280px;
+    padding: var(--space-5);
+  }
+
+  .route-loading-spinner {
+    width: 30px;
+    height: 30px;
+  }
+
+  .route-loading-title {
+    font-size: var(--font-size-md);
+  }
+
+  .app-error {
+    min-height: 50vh;
+    padding: var(--space-6) var(--container-padding);
+  }
+
+  .app-error-title {
+    font-size: var(--font-size-2xl);
+  }
+
+  .app-error-description {
+    font-size: var(--font-size-sm);
+  }
+
+  .app-error-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .app-error-button {
+    width: 100%;
+  }
+
+  .app-offline-banner {
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loading-spinner {
+    animation: none;
+  }
+
+  .app-error-button {
+    transition: none;
+  }
+}
+
+/* =========================================================
+   PRINT STYLES
+   ========================================================= */
+
+@media print {
+
+  .sue-app,
+  .sue-app .main-layout,
+  #main-content {
+    display: block;
+
+    min-height: auto;
+
+    color: #000000;
+    background-color: #ffffff;
+  }
+
+  .skip-link,
+  .route-loading,
+  .app-offline-banner,
+  #modal-root,
+  #drawer-root,
+  #toast-root {
+    display: none !important;
+  }
+}
+
+/* =========================================================
+   SUE LUXURY FOUNDATION 40.1.2
+   Application-level visual refinement
+   ========================================================= */
+
+.sue-app {
+    background-color: var(--color-background);
+    color: var(--color-text);
+}
+
+.route-loading {
+    background-color: var(--sue-ivory);
+}
+
+.route-loading-spinner {
+    border-color: var(--sue-ice-blue);
+    border-top-color: var(--sue-french-blue);
+}
+
+.route-loading-title {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.015em;
+}
+
+.app-error-title {
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: -0.025em;
+}
+
+.app-error-button {
+    border-radius: var(--radius-button);
+}
+
+.app-error-button:not(.app-error-button-secondary) {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-text-inverse);
+}
+
+.app-error-button:not(.app-error-button-secondary):hover {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+}
+
+.app-error-button-secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+@media print {
+    .sue-app {
+        color: #000000;
+        background: #ffffff;
+    }
+}

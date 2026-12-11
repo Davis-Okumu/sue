@@ -1,0 +1,1323 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Book Catalogue Filters Stylesheet
+   File: src/components/books/BookFilters.css
+   ========================================================= */
+
+/* =========================================================
+   DESKTOP FILTER SIDEBAR
+   ========================================================= */
+
+.sue-book-filters {
+    width: 100%;
+    min-width: 0;
+    align-self: start;
+}
+
+.sue-book-filter-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    border: 1px solid var(--color-border-light,
+            #e8e5dc);
+
+    border-radius: var(--radius-card,
+            10px);
+
+    background: var(--color-surface-cream,
+            #f8f5ee);
+}
+
+/* =========================================================
+   FILTER HEADER
+   ========================================================= */
+
+.sue-book-filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.75rem;
+
+    padding: 1.25rem;
+
+    border-bottom: 1px solid var(--color-border-light,
+            #e8e5dc);
+}
+
+.sue-book-filter-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 0.625rem;
+
+    min-width: 0;
+
+    color: var(--color-primary-dark,
+            #1d3523);
+}
+
+.sue-book-filter-heading>svg {
+    flex: 0 0 auto;
+
+    width: 19px;
+    height: 19px;
+
+    stroke-width: 1.75;
+}
+
+.sue-book-filter-heading h2 {
+    margin: 0;
+
+    font-family: var(--font-heading);
+
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.sue-book-filter-header-actions {
+    display: flex;
+    align-items: center;
+
+    gap: 0.75rem;
+}
+
+/* =========================================================
+   ACTIVE FILTER COUNT
+   ========================================================= */
+
+.sue-book-filter-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 21px;
+    height: 21px;
+
+    padding-inline: 5px;
+
+    border-radius: 999px;
+
+    background: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+
+    font-family: var(--font-body);
+    font-size: 0.6875rem;
+    font-weight: 600;
+}
+
+/* =========================================================
+   RESET BUTTON
+   ========================================================= */
+
+.sue-book-filter-reset {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.375rem;
+
+    padding: 0.25rem 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-primary,
+            #3b592d);
+
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.sue-book-filter-reset svg {
+    width: 14px;
+    height: 14px;
+
+    stroke-width: 1.75;
+}
+
+.sue-book-filter-reset:not(:disabled):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sue-book-filter-reset:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* =========================================================
+   FILTER BODY
+   ========================================================= */
+
+.sue-book-filter-body {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    padding-inline: 1.25rem;
+}
+
+/* =========================================================
+   COLLAPSIBLE FILTER GROUP
+   ========================================================= */
+
+.sue-book-filter-group {
+    min-width: 0;
+
+    padding-block: 1.125rem;
+
+    border-bottom: 1px solid var(--color-border-light,
+            #e8e5dc);
+}
+
+.sue-book-filter-group:last-child {
+    border-bottom: 0;
+}
+
+.sue-book-filter-group-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 0.75rem;
+
+    width: 100%;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-heading,
+            #1d3523);
+
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.sue-book-filter-chevron {
+    flex: 0 0 auto;
+
+    width: 16px;
+    height: 16px;
+
+    color: var(--color-text-muted,
+            #72776d);
+
+    transition: transform 180ms ease;
+}
+
+.sue-book-filter-chevron--open {
+    transform: rotate(180deg);
+}
+
+.sue-book-filter-group-content {
+    min-width: 0;
+
+    margin-top: 0.875rem;
+}
+
+.sue-book-filter-group-content[hidden] {
+    display: none;
+}
+
+/* =========================================================
+   SEARCH FIELD
+   ========================================================= */
+
+.sue-book-filter-search {
+    display: flex;
+    align-items: center;
+
+    gap: 0.375rem;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+
+    padding-left: 0.625rem;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border-dark,
+            #b9c0b2);
+
+    border-radius: var(--radius-input,
+            8px);
+
+    background: var(--color-background-light,
+            #faf8f3);
+}
+
+.sue-book-filter-search:focus-within {
+    border-color: var(--color-primary,
+            #3b592d);
+
+    box-shadow: var(--focus-ring,
+            0 0 0 3px rgba(59, 89, 45, 0.12));
+}
+
+.sue-book-filter-search-icon {
+    flex: 0 0 auto;
+
+    width: 16px;
+    height: 16px;
+
+    color: var(--color-text-muted,
+            #72776d);
+}
+
+.sue-book-filter-search input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding: 0.5rem 0;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    color: var(--color-text);
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+}
+
+.sue-book-filter-search input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.sue-book-filter-search input::placeholder {
+    color: var(--color-text-muted,
+            #72776d);
+}
+
+.sue-book-filter-search-clear,
+.sue-book-filter-search-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    width: 28px;
+    min-height: 36px;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-text-muted);
+
+    cursor: pointer;
+}
+
+.sue-book-filter-search-clear svg,
+.sue-book-filter-search-submit svg {
+    width: 15px;
+    height: 15px;
+
+    stroke-width: 1.75;
+}
+
+.sue-book-filter-search-submit {
+    align-self: stretch;
+
+    width: 36px;
+
+    background: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+}
+
+.sue-book-filter-search-submit:hover {
+    background: var(--color-primary-hover,
+            #304b25);
+}
+
+/* =========================================================
+   FILTER OPTIONS
+   ========================================================= */
+
+.sue-book-filter-options,
+.sue-book-filter-checkboxes {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.375rem;
+}
+
+.sue-book-filter-option,
+.sue-book-filter-checkbox-option {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    gap: 0.625rem;
+
+    min-width: 0;
+    min-height: 30px;
+
+    padding-block: 0.25rem;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+.sue-book-filter-option input,
+.sue-book-filter-checkbox-option input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+}
+
+.sue-book-filter-option-label {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-book-filter-option--selected {
+    color: var(--color-primary-dark,
+            #1d3523);
+
+    font-weight: 600;
+}
+
+.sue-book-filter-option:hover,
+.sue-book-filter-checkbox-option:hover {
+    color: var(--color-primary,
+            #3b592d);
+}
+
+/* =========================================================
+   CUSTOM RADIO AND CHECKBOX
+   ========================================================= */
+
+.sue-book-filter-radio,
+.sue-book-filter-checkbox {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 auto;
+
+    width: 17px;
+    height: 17px;
+
+    border: 1px solid var(--color-border-dark,
+            #b9c0b2);
+
+    background: var(--color-background-light,
+            #faf8f3);
+
+    color: #ffffff;
+
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease;
+}
+
+.sue-book-filter-radio {
+    border-radius: 50%;
+}
+
+.sue-book-filter-checkbox {
+    border-radius: 4px;
+}
+
+.sue-book-filter-option input:checked+.sue-book-filter-radio,
+
+.sue-book-filter-checkbox-option input:checked+.sue-book-filter-checkbox {
+    border-color: var(--color-primary,
+            #3b592d);
+
+    background: var(--color-primary,
+            #3b592d);
+}
+
+.sue-book-filter-radio svg,
+.sue-book-filter-checkbox svg {
+    width: 12px;
+    height: 12px;
+
+    stroke-width: 2.5;
+}
+
+.sue-book-filter-option input:focus-visible+.sue-book-filter-radio,
+
+.sue-book-filter-checkbox-option input:focus-visible+.sue-book-filter-checkbox {
+    outline: 2px solid var(--color-primary,
+            #3b592d);
+
+    outline-offset: 3px;
+}
+
+.sue-book-filter-option:has(input:disabled),
+.sue-book-filter-checkbox-option:has(input:disabled) {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   OPTION COUNTS
+   ========================================================= */
+
+.sue-book-filter-option-count {
+    flex: 0 0 auto;
+
+    margin-left: auto;
+
+    color: var(--color-text-muted,
+            #72776d);
+
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   PRICE FILTER
+   ========================================================= */
+
+.sue-book-filter-price {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.875rem;
+
+    min-width: 0;
+}
+
+.sue-book-filter-price-bounds {
+    margin: 0;
+
+    color: var(--color-text-muted,
+            #72776d);
+
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.sue-book-filter-price-fields {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) auto minmax(0, 1fr);
+
+    align-items: end;
+
+    gap: 0.375rem;
+}
+
+.sue-book-filter-price-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.375rem;
+
+    min-width: 0;
+}
+
+.sue-book-filter-price-field>label {
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-size: 0.6875rem;
+    font-weight: 500;
+}
+
+.sue-book-filter-price-input {
+    display: flex;
+    align-items: center;
+
+    gap: 0.25rem;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding-inline: 0.375rem;
+
+    border: 1px solid var(--color-border-dark,
+            #b9c0b2);
+
+    border-radius: var(--radius-input,
+            8px);
+
+    background: var(--color-background-light,
+            #faf8f3);
+}
+
+.sue-book-filter-price-input:focus-within {
+    border-color: var(--color-primary);
+
+    box-shadow:
+        0 0 0 2px rgba(59, 89, 45, 0.12);
+}
+
+.sue-book-filter-price-input>span {
+    flex: 0 0 auto;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.625rem;
+}
+
+.sue-book-filter-price-input input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 0.5rem 0;
+
+    border: 0;
+    outline: 0;
+
+    background: transparent;
+
+    color: var(--color-text);
+
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+
+    appearance: textfield;
+}
+
+.sue-book-filter-price-input input::-webkit-inner-spin-button,
+
+.sue-book-filter-price-input input::-webkit-outer-spin-button {
+    margin: 0;
+
+    appearance: none;
+}
+
+.sue-book-filter-price-divider {
+    padding-bottom: 0.625rem;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.875rem;
+}
+
+/* =========================================================
+   APPLY FILTER BUTTON
+   ========================================================= */
+
+.sue-book-filter-apply {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 40px;
+
+    padding: 0.625rem 1rem;
+
+    border: 1px solid var(--color-primary,
+            #3b592d);
+
+    border-radius: var(--radius-button,
+            8px);
+
+    background: var(--color-primary,
+            #3b592d);
+
+    color: #ffffff;
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+.sue-book-filter-apply:not(:disabled):hover {
+    background: var(--color-primary-hover,
+            #304b25);
+
+    border-color: var(--color-primary-hover,
+            #304b25);
+}
+
+.sue-book-filter-apply:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   VALIDATION ERROR
+   ========================================================= */
+
+.sue-book-filter-error {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 0.375rem;
+
+    margin: 0;
+
+    color: var(--color-error,
+            #b44242);
+
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.sue-book-filter-error svg {
+    flex: 0 0 auto;
+
+    width: 15px;
+    height: 15px;
+
+    margin-top: 1px;
+}
+
+/* =========================================================
+   SELECT FIELDS
+   ========================================================= */
+
+.sue-book-filter-select-field {
+    width: 100%;
+    min-width: 0;
+}
+
+.sue-book-filter-select-wrapper {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.sue-book-filter-select-wrapper select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+
+    padding:
+        0.625rem 2rem 0.625rem 0.75rem;
+
+    border: 1px solid var(--color-border-dark,
+            #b9c0b2);
+
+    border-radius: var(--radius-input,
+            8px);
+
+    background: var(--color-background-light,
+            #faf8f3);
+
+    color: var(--color-text,
+            #18201a);
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+
+    appearance: none;
+
+    cursor: pointer;
+}
+
+.sue-book-filter-select-wrapper>svg {
+    position: absolute;
+
+    top: 50%;
+    right: 0.75rem;
+
+    width: 15px;
+    height: 15px;
+
+    color: var(--color-text-muted);
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   FILTER OPTIONS LOADING
+   ========================================================= */
+
+.sue-book-filter-loading {
+    margin: 0;
+
+    padding-block: 1rem;
+
+    color: var(--color-text-muted);
+
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.sue-book-filter-options-error {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 0.5rem;
+
+    margin-top: 0.75rem;
+
+    padding: 0.875rem;
+
+    border-radius: var(--radius-md);
+
+    background: var(--color-error-light,
+            #fbe9e9);
+
+    color: var(--color-error,
+            #b44242);
+
+    font-size: 0.75rem;
+}
+
+.sue-book-filter-options-error>svg {
+    width: 18px;
+    height: 18px;
+}
+
+.sue-book-filter-options-error p {
+    margin: 0;
+}
+
+.sue-book-filter-options-error button {
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    font: inherit;
+    font-weight: 600;
+
+    text-decoration: underline;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   ACTIVE FILTER CHIPS
+   ========================================================= */
+
+.sue-book-active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 0.5rem;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 1.25rem;
+}
+
+.sue-book-filter-chip {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.5rem;
+
+    max-width: 100%;
+    min-height: 32px;
+
+    padding: 0.375rem 0.75rem;
+
+    border: 1px solid var(--color-border-dark,
+            #b9c0b2);
+
+    border-radius: 999px;
+
+    background: var(--color-primary-light,
+            #dce5d4);
+
+    color: var(--color-primary-dark,
+            #1d3523);
+
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.sue-book-filter-chip>span {
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-book-filter-chip>svg {
+    flex: 0 0 auto;
+
+    width: 13px;
+    height: 13px;
+
+    stroke-width: 1.75;
+}
+
+.sue-book-filter-chip:not(:disabled):hover {
+    border-color: var(--color-primary);
+}
+
+.sue-book-filter-clear-all {
+    padding: 0.375rem;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-primary,
+            #3b592d);
+
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    cursor: pointer;
+}
+
+/* =========================================================
+   CATALOGUE TOOLBAR
+   ========================================================= */
+
+.sue-book-filters-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 1rem;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-bottom: 1.25rem;
+}
+
+.sue-book-filters-toolbar-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 0.875rem;
+}
+
+.sue-book-filters-results {
+    margin: 0;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.sue-book-filters-sort {
+    display: flex;
+    align-items: center;
+
+    gap: 0.625rem;
+
+    min-width: 0;
+}
+
+.sue-book-filters-sort>label {
+    flex: 0 0 auto;
+
+    color: var(--color-text-secondary);
+
+    font-size: 0.8125rem;
+    font-weight: 500;
+
+    white-space: nowrap;
+}
+
+.sue-book-filters-sort .sue-book-filter-select-wrapper {
+    min-width: 180px;
+}
+
+/* =========================================================
+   MOBILE FILTER TRIGGER
+   ========================================================= */
+
+.sue-book-filters-mobile-trigger {
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.5rem;
+
+    min-height: 40px;
+
+    padding: 0.625rem 0.875rem;
+
+    border: 1px solid var(--color-border-dark,
+            #b9c0b2);
+
+    border-radius: var(--radius-button,
+            8px);
+
+    background: var(--color-background-light,
+            #faf8f3);
+
+    color: var(--color-primary-dark,
+            #1d3523);
+
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.sue-book-filters-mobile-trigger>svg {
+    width: 17px;
+    height: 17px;
+
+    stroke-width: 1.75;
+}
+
+/* =========================================================
+   MOBILE FILTER DIALOG
+   ========================================================= */
+
+.sue-book-filter-dialog {
+    position: fixed;
+
+    inset: 0 auto 0 0;
+
+    width: min(100%, 380px);
+    max-width: 100%;
+
+    height: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    overflow: hidden;
+
+    border: 0;
+
+    background: var(--color-surface-cream,
+            #f8f5ee);
+
+    color: var(--color-text);
+}
+
+.sue-book-filter-dialog:not([open]) {
+    display: none;
+}
+
+.sue-book-filter-dialog[open] {
+    display: block;
+
+    animation:
+        sue-book-filter-slide-in 220ms ease-out;
+}
+
+.sue-book-filter-dialog::backdrop {
+    background: rgba(24,
+            32,
+            26,
+            0.5);
+}
+
+@keyframes sue-book-filter-slide-in {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+.sue-book-filter-dialog-inner {
+    width: 100%;
+    height: 100%;
+}
+
+.sue-book-filter-dialog .sue-book-filter-panel {
+    height: 100%;
+
+    border: 0;
+    border-radius: 0;
+}
+
+.sue-book-filter-dialog .sue-book-filter-header {
+    flex: 0 0 auto;
+}
+
+.sue-book-filter-dialog .sue-book-filter-body {
+    flex: 1;
+
+    min-height: 0;
+
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+}
+
+/* =========================================================
+   MOBILE CLOSE BUTTON
+   ========================================================= */
+
+.sue-book-filter-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: 1px solid var(--color-border-light,
+            #e8e5dc);
+
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--color-primary-dark);
+
+    cursor: pointer;
+}
+
+.sue-book-filter-close svg {
+    width: 18px;
+    height: 18px;
+
+    stroke-width: 1.75;
+}
+
+/* =========================================================
+   MOBILE FILTER FOOTER
+   ========================================================= */
+
+.sue-book-filter-mobile-footer {
+    flex: 0 0 auto;
+
+    padding:
+        1rem 1.25rem calc(1rem + env(safe-area-inset-bottom, 0px));
+
+    border-top: 1px solid var(--color-border-light,
+            #e8e5dc);
+
+    background: var(--color-surface-cream,
+            #f8f5ee);
+}
+
+.sue-book-filter-mobile-footer .sue-book-filter-apply {
+    min-height: 46px;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-book-filter-panel button:focus-visible,
+.sue-book-filter-chip:focus-visible,
+.sue-book-filter-clear-all:focus-visible,
+.sue-book-filters-mobile-trigger:focus-visible,
+.sue-book-filter-select-wrapper select:focus-visible {
+    outline: 2px solid var(--color-primary,
+            #3b592d);
+
+    outline-offset: 3px;
+}
+
+.sue-book-filter-panel button:disabled,
+.sue-book-filter-chip:disabled,
+.sue-book-filter-clear-all:disabled,
+.sue-book-filters-mobile-trigger:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-book-filters {
+        display: none;
+    }
+
+    .sue-book-filters-mobile-trigger {
+        display: inline-flex;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-book-filters-toolbar {
+        gap: 0.75rem;
+    }
+
+    .sue-book-filters-results {
+        font-size: 0.75rem;
+    }
+
+    .sue-book-filters-sort {
+        gap: 0.375rem;
+    }
+
+    .sue-book-filters-sort .sue-book-filter-select-wrapper {
+        min-width: 150px;
+    }
+
+    .sue-book-filters-sort>label {
+        font-size: 0.75rem;
+    }
+
+    .sue-book-filter-option,
+    .sue-book-filter-checkbox-option {
+        min-height: 36px;
+    }
+
+    .sue-book-filter-search input,
+    .sue-book-filter-price-input input,
+    .sue-book-filter-select-wrapper select {
+        font-size: 1rem;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .sue-book-filters-toolbar {
+        align-items: stretch;
+    }
+
+    .sue-book-filters-toolbar-left {
+        justify-content: space-between;
+
+        width: 100%;
+    }
+
+    .sue-book-filters-sort {
+        width: 100%;
+    }
+
+    .sue-book-filters-sort .sue-book-filter-select-wrapper {
+        flex: 1;
+
+        min-width: 0;
+    }
+
+    .sue-book-filter-dialog {
+        width: min(100%, 360px);
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-book-filter-dialog[open] {
+        animation: none;
+    }
+
+    .sue-book-filter-chevron,
+    .sue-book-filter-radio,
+    .sue-book-filter-checkbox,
+    .sue-book-filter-apply {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+
+    .sue-book-filters,
+    .sue-book-filter-dialog,
+    .sue-book-active-filters,
+    .sue-book-filters-toolbar {
+        display: none;
+    }
+}
+
+/* SUE LUXURY PUBLIC WEBSITE 40.3B */
+
+.sue-book-filter-heading {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+
+.sue-book-filter-panel {
+    border-radius: 8px;
+    border-color: var(--color-border);
+}
+
+.sue-book-filter-price {
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-book-filter-price-input {
+    font-family: var(--font-body);
+    border-radius: 5px;
+}
+

@@ -1,0 +1,23 @@
+.audience-preview__metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: .75rem;
+}
+
+.audience-preview__metrics article {
+    display: grid;
+    gap: .6rem;
+    padding: 1rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 8px;
+}
+
+.audience-preview__metrics strong {
+    font-size: 1.5rem;
+}
+
+.audience-preview__metrics span,
+.audience-preview p {
+    font-size: .85rem;
+    color: var(--color-text-secondary, #66736b);
+}

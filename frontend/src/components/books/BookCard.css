@@ -1,0 +1,895 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Reusable Book Card Stylesheet
+   File: src/components/books/BookCard.css
+   ========================================================= */
+
+/* =========================================================
+   CARD FOUNDATION
+   ========================================================= */
+
+.sue-book-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+
+    background-color: transparent;
+
+    border-radius: var(--radius-card, 10px);
+}
+
+/* =========================================================
+   BOOK MEDIA
+   ========================================================= */
+
+.sue-book-media {
+    position: relative;
+
+    width: 100%;
+
+    aspect-ratio: 4 / 5;
+
+    overflow: hidden;
+
+    background-color: var(--color-background-beige,
+            #e9dfd0);
+
+    border-radius: var(--radius-image, 8px);
+}
+
+/* =========================================================
+   BOOK IMAGE LINK
+   ========================================================= */
+
+.sue-book-image-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 16% 14%;
+
+    overflow: hidden;
+
+    text-decoration: none;
+}
+
+.sue-book-image-link:focus-visible {
+    outline: 2px solid var(--color-primary, #3b592d);
+    outline-offset: -4px;
+}
+
+/* =========================================================
+   BOOK COVER IMAGE
+   ========================================================= */
+
+.sue-book-cover-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    filter: drop-shadow(5px 8px 7px rgba(24, 32, 26, 0.18));
+
+    transition: transform 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-book-image-link:hover .sue-book-cover-image {
+        transform: scale(1.055);
+    }
+}
+
+/* =========================================================
+   FALLBACK BOOK COVER
+   ========================================================= */
+
+.sue-book-cover-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 15px;
+
+    overflow: hidden;
+
+    text-align: center;
+
+    background: linear-gradient(145deg,
+            #526b46,
+            #1d3523);
+
+    border-left: 5px solid rgba(0, 0, 0, 0.15);
+    border-radius: 2px 5px 5px 2px;
+
+    box-shadow: 5px 8px 12px rgba(24, 32, 26, 0.2);
+
+    color: #f6f2e9;
+}
+
+.sue-book-cover-fallback>svg {
+    width: 32px;
+    height: 32px;
+
+    flex-shrink: 0;
+
+    stroke-width: 1.25;
+}
+
+.sue-book-fallback-title {
+    display: -webkit-box;
+
+    overflow: hidden;
+
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: clamp(0.75rem, 1.3vw, 1.125rem);
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-book-fallback-author {
+    font-size: 0.625rem;
+
+    line-height: 1.5;
+
+    opacity: 0.85;
+}
+
+/* =========================================================
+   BOOK BADGES
+   ========================================================= */
+
+.sue-book-badge {
+    position: absolute;
+
+    top: 12px;
+    left: 12px;
+
+    z-index: 2;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 24px;
+
+    padding: 4px 9px;
+
+    border-radius: 4px;
+
+    font-size: 0.6875rem;
+    font-weight: 600;
+
+    line-height: 1.3;
+
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+.sue-book-badge--discount {
+    color: #ffffff;
+    background-color: #a45143;
+}
+
+.sue-book-badge--new {
+    color: #ffffff;
+    background-color: var(--color-primary, #3b592d);
+}
+
+.sue-book-badge--bestseller {
+    color: #594321;
+    background-color: #e9d7ae;
+}
+
+.sue-book-badge--sold-out {
+    color: #ffffff;
+    background-color: #72776d;
+}
+
+/* =========================================================
+   WISHLIST BUTTON
+   ========================================================= */
+
+.sue-book-wishlist {
+    position: absolute;
+
+    top: 10px;
+    right: 10px;
+
+    z-index: 3;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    padding: 0;
+
+    border: 1px solid rgba(59, 89, 45, 0.08);
+    border-radius: 50%;
+
+    background-color: rgba(250, 248, 243, 0.95);
+
+    color: var(--color-primary-dark, #1d3523);
+
+    cursor: pointer;
+
+    transition:
+        color 180ms ease,
+        background-color 180ms ease,
+        transform 180ms ease;
+}
+
+.sue-book-wishlist>svg {
+    width: 18px;
+    height: 18px;
+
+    stroke-width: 1.65;
+}
+
+.sue-book-wishlist:hover:not(:disabled) {
+    color: #a45143;
+    background-color: #ffffff;
+
+    transform: scale(1.06);
+}
+
+.sue-book-wishlist--active {
+    color: #a45143;
+}
+
+.sue-book-wishlist--active>svg:not(.sue-book-spinner) {
+    fill: currentColor;
+}
+
+.sue-book-wishlist:disabled {
+    cursor: wait;
+}
+
+/* =========================================================
+   BOOK INFORMATION
+   ========================================================= */
+
+.sue-book-information {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    padding-top: var(--space-3, 0.75rem);
+}
+
+/* =========================================================
+   CATEGORY
+   ========================================================= */
+
+.sue-book-category {
+    display: block;
+
+    margin-bottom: 5px;
+
+    overflow: hidden;
+
+    font-size: 0.6875rem;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    color: var(--color-secondary-dark, #526b46);
+
+    text-transform: uppercase;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    letter-spacing: 0.05em;
+}
+
+/* =========================================================
+   BOOK TITLE
+   ========================================================= */
+
+.sue-book-title {
+    margin: 0;
+
+    font-family: var(--font-heading, Georgia, serif);
+    font-size: 0.9375rem;
+    font-weight: 700;
+
+    line-height: 1.5;
+
+    color: var(--color-primary-dark, #1d3523);
+}
+
+.sue-book-title>a {
+    display: -webkit-box;
+
+    overflow: hidden;
+
+    color: inherit;
+
+    text-decoration: none;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-book-title>a:hover {
+    color: var(--color-primary, #3b592d);
+
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================================================
+   BOOK AUTHOR
+   ========================================================= */
+
+.sue-book-author {
+    margin: 5px 0 0;
+
+    overflow: hidden;
+
+    font-size: 0.8125rem;
+    font-weight: 400;
+
+    line-height: 1.5;
+
+    color: var(--color-text-muted, #72776d);
+
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   BOOK PRICING
+   ========================================================= */
+
+.sue-book-pricing {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+
+    gap: 5px 9px;
+
+    margin-top: auto;
+
+    padding-top: var(--space-3, 0.75rem);
+}
+
+.sue-book-price {
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 0.9375rem;
+    font-weight: 700;
+
+    line-height: 1.4;
+
+    color: var(--color-primary-dark, #1d3523);
+}
+
+.sue-book-price--discounted {
+    color: #a45143;
+}
+
+.sue-book-original-price {
+    font-size: 0.75rem;
+    font-weight: 400;
+
+    color: var(--color-text-muted, #72776d);
+
+    text-decoration: line-through;
+}
+
+/* =========================================================
+   BOOK ACTIONS
+   ========================================================= */
+
+.sue-book-actions {
+    width: 100%;
+
+    margin-top: var(--space-3, 0.75rem);
+}
+
+/* =========================================================
+   ADD TO CART BUTTON
+   ========================================================= */
+
+.sue-book-cart-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+    min-height: 42px;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--color-primary, #3b592d);
+    border-radius: var(--radius-button, 8px);
+
+    background-color: var(--color-primary, #3b592d);
+
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    text-align: center;
+    text-decoration: none;
+
+    color: #ffffff;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.sue-book-cart-button>svg {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    stroke-width: 1.75;
+}
+
+.sue-book-cart-button:hover:not(:disabled) {
+    background-color: var(--color-primary-hover,
+            #304b25);
+
+    border-color: var(--color-primary-hover,
+            #304b25);
+
+    color: #ffffff;
+}
+
+.sue-book-cart-button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+.sue-book-cart-button--added {
+    background-color: var(--color-success, #39734b);
+    border-color: var(--color-success, #39734b);
+}
+
+.sue-book-cart-button:disabled {
+    background-color: var(--color-disabled-background,
+            #eceee8);
+
+    border-color: var(--color-border, #dcdcd1);
+
+    color: var(--color-text-muted, #72776d);
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   FOCUS STATES
+   ========================================================= */
+
+.sue-book-wishlist:focus-visible,
+.sue-book-cart-button:focus-visible,
+.sue-book-title>a:focus-visible {
+    outline: 2px solid var(--color-primary, #3b592d);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   UNAVAILABLE BOOK
+   ========================================================= */
+
+.sue-book-card--unavailable .sue-book-cover-image {
+    opacity: 0.65;
+}
+
+/* =========================================================
+   ACTION ERROR
+   ========================================================= */
+
+.sue-book-action-error {
+    margin: 8px 0 0;
+
+    font-size: 0.75rem;
+
+    line-height: 1.5;
+
+    color: var(--color-error, #b44242);
+}
+
+/* =========================================================
+   LOADING ANIMATION
+   ========================================================= */
+
+.sue-book-spinner {
+    animation: sue-book-spin 800ms linear infinite;
+}
+
+@keyframes sue-book-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1440px) {
+    .sue-book-title {
+        font-size: 1rem;
+    }
+
+    .sue-book-author {
+        font-size: 0.875rem;
+    }
+
+    .sue-book-price {
+        font-size: 1rem;
+    }
+
+    .sue-book-cart-button {
+        min-height: 44px;
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-book-image-link {
+        padding: 15% 12%;
+    }
+
+    .sue-book-title {
+        font-size: 0.875rem;
+    }
+
+    .sue-book-wishlist {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-book-media {
+        aspect-ratio: 4 / 5;
+
+        border-radius: 6px;
+    }
+
+    .sue-book-image-link {
+        padding: 16% 12%;
+    }
+
+    .sue-book-information {
+        padding-top: 10px;
+    }
+
+    .sue-book-title {
+        font-size: 0.8125rem;
+    }
+
+    .sue-book-author {
+        font-size: 0.75rem;
+    }
+
+    .sue-book-price {
+        font-size: 0.875rem;
+    }
+
+    .sue-book-original-price {
+        font-size: 0.6875rem;
+    }
+
+    .sue-book-badge {
+        top: 8px;
+        left: 8px;
+
+        padding: 3px 6px;
+
+        font-size: 0.625rem;
+    }
+
+    .sue-book-wishlist {
+        top: 6px;
+        right: 6px;
+
+        width: 44px;
+        height: 44px;
+    }
+
+    .sue-book-wishlist>svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .sue-book-cart-button {
+        min-height: 44px;
+
+        gap: 5px;
+
+        padding-inline: 8px;
+
+        font-size: 0.75rem;
+    }
+
+    .sue-book-cart-button>svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .sue-book-cart-button {
+        font-size: 0.6875rem;
+    }
+
+    .sue-book-fallback-title {
+        font-size: 0.6875rem;
+    }
+
+    .sue-book-cover-fallback {
+        gap: 8px;
+
+        padding: 8px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-book-cover-image,
+    .sue-book-wishlist,
+    .sue-book-cart-button {
+        transition: none;
+    }
+
+    .sue-book-spinner {
+        animation: none;
+    }
+
+    .sue-book-image-link:hover .sue-book-cover-image,
+    .sue-book-wishlist:hover,
+    .sue-book-cart-button:active {
+        transform: none;
+    }
+}
+
+/* =========================================================
+   PRINT STYLES
+   ========================================================= */
+
+@media print {
+    .sue-book-card {
+        break-inside: avoid;
+    }
+
+    .sue-book-wishlist,
+    .sue-book-actions,
+    .sue-book-action-error {
+        display: none;
+    }
+}
+
+/* SUE LUXURY PUBLIC WEBSITE 40.3B */
+
+.sue-book-card {
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(41, 46, 53, .055);
+}
+
+.sue-book-cart-button {
+    font-family: var(--font-body);
+    border-radius: 5px;
+    letter-spacing: .015em;
+}
+
+.sue-book-cover-image {
+    border-radius: 5px;
+}
+
+.sue-book-original-price {
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-book-price {
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-book-title {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+}
+
+
+
+
+/* SUE LUXURY CATALOGUE 40.7.3 */
+
+.sue-book-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E8E5DF;
+    border-radius: 6px;
+    box-shadow: 0 4px 18px rgba(41,46,53,0.035);
+    transition:
+        box-shadow 280ms ease,
+        border-color 280ms ease;
+}
+
+.sue-book-media {
+    background-color: #F4F0EA;
+    background-image:
+        radial-gradient(
+            ellipse at 50% 35%,
+            #FFFFFF,
+            #EEE7DD
+        );
+    border-radius: 5px 5px 0 0;
+}
+
+.sue-book-image-link {
+    overflow: hidden;
+}
+
+.sue-book-cover-image {
+    object-fit: contain;
+    filter: drop-shadow(
+        5px 10px 9px rgba(41,46,53,0.16)
+    );
+    transition: transform 450ms ease;
+}
+
+.sue-book-cover-fallback {
+    background-image:
+        linear-gradient(
+            145deg,
+            #344B60,
+            #292E35
+        );
+    color: #FDFBF7;
+    border-radius: 3px;
+    box-shadow: 5px 10px 22px rgba(41,46,53,0.16);
+}
+
+.sue-book-fallback-title {
+    font-family: var(--font-heading);
+    color: #FDFBF7;
+}
+
+.sue-book-fallback-author {
+    color: #DCE7EF;
+}
+
+.sue-book-information {
+    padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.sue-book-category {
+    color: #536F86;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.sue-book-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: #292E35;
+}
+
+.sue-book-title a {
+    color: inherit;
+}
+
+.sue-book-author {
+    font-size: 0.85rem;
+    color: #626D78;
+    line-height: 1.6;
+}
+
+.sue-book-price {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-book-cart-button {
+    border-radius: 4px;
+    min-height: 44px;
+    font-family: var(--font-body);
+    font-weight: 600;
+}
+
+.sue-book-wishlist {
+    border-radius: 50%;
+    box-shadow: 0 3px 12px rgba(41,46,53,0.08);
+}
+
+@media (hover: hover) {
+    .sue-book-card:hover {
+        border-color: #C4D7E4;
+        box-shadow: 0 14px 34px rgba(41,46,53,0.09);
+    }
+
+    .sue-book-card:hover .sue-book-cover-image {
+        transform: scale(1.035);
+    }
+}
+
+@media (max-width: 600px) {
+    .sue-book-information {
+        padding: 0.85rem;
+    }
+
+    .sue-book-title {
+        font-size: 1.35rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-book-card,
+    .sue-book-cover-image {
+        transition: none;
+    }
+
+    .sue-book-card:hover .sue-book-cover-image {
+        transform: none;
+    }
+}

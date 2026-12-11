@@ -1,0 +1,154 @@
+.marketing-directory {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.marketing-directory__header,
+.marketing-directory__toolbar,
+.marketing-directory__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.marketing-directory h2 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.marketing-directory p {
+    color: var(--color-text-secondary, #66736b);
+    line-height: 1.6;
+}
+
+.marketing-directory button,
+.marketing-workspace button {
+    padding: .7rem 1rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 7px;
+    background: var(--color-surface, #fff);
+    color: var(--color-text, #24332b);
+    font: inherit;
+    cursor: pointer;
+}
+
+.marketing-directory__header > button,
+.marketing-workspace button[data-primary="true"] {
+    background: #315c45;
+    border-color: #315c45;
+    color: #fff;
+}
+
+.marketing-directory button:disabled,
+.marketing-workspace button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.marketing-directory input,
+.marketing-workspace input:not([type="checkbox"]):not([type="color"]),
+.marketing-workspace textarea,
+.marketing-workspace select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: .75rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 7px;
+    background: var(--color-surface, #fff);
+    color: var(--color-text, #24332b);
+    font: inherit;
+}
+
+.marketing-directory__toolbar input {
+    flex: 1 1 220px;
+}
+
+.marketing-directory__table {
+    overflow-x: auto;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 10px;
+}
+
+.marketing-directory table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.marketing-directory th,
+.marketing-directory td {
+    padding: 1rem;
+    border-bottom: 1px solid var(--color-border, #dce5df);
+    white-space: nowrap;
+}
+
+.marketing-directory th {
+    background: var(--color-background, #f4f6f4);
+    font-size: .8rem;
+}
+
+.marketing-workspace {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+}
+
+.marketing-workspace__panel {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 12px;
+    background: var(--color-surface, #fff);
+    min-width: 0;
+}
+
+.marketing-workspace__panel h2,
+.marketing-workspace__panel h3 {
+    margin: 0;
+}
+
+.marketing-workspace label {
+    display: grid;
+    gap: .45rem;
+    font-size: .875rem;
+}
+
+.marketing-workspace__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    align-items: center;
+}
+
+.marketing-workspace__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.marketing-workspace [role="alert"] {
+    padding: .85rem;
+    border: 1px solid #e5bfc1;
+    border-radius: 7px;
+    color: var(--color-danger, #a52c35);
+    overflow-wrap: anywhere;
+}
+
+.marketing-workspace button:focus-visible,
+.marketing-workspace input:focus-visible,
+.marketing-workspace select:focus-visible,
+.marketing-workspace textarea:focus-visible {
+    outline: 2px solid #315c45;
+    outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+    .marketing-workspace__grid {
+        grid-template-columns: 1fr;
+    }
+}

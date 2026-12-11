@@ -1,0 +1,10 @@
+[33m
+[1m(!)[22m outDir [37m[2mC:\ved\sue\reports\frontend-redesign\20261206-042446-543\build-baseline[22m[33m is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/pages/newsletter/NewsletterActionPage.jsx is dynamically imported by src/routes/AppRoutes.jsx but also statically imported by src/pages/newsletter/NewsletterConfirmPage.jsx, src/pages/newsletter/NewsletterUnsubscribePage.jsx, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/pages/newsletter/NewsletterConfirmPage.jsx is dynamically imported by src/routes/AppRoutes.jsx but also statically imported by src/routes/AppRoutes.jsx, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/pages/newsletter/NewsletterUnsubscribePage.jsx is dynamically imported by src/routes/AppRoutes.jsx but also statically imported by src/routes/AppRoutes.jsx, dynamic import will not move module into another chunk.
+[39m

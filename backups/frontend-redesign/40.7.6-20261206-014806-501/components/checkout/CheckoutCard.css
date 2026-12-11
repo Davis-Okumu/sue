@@ -1,0 +1,569 @@
+/* =========================================================
+   SUE — CARD PAYMENT
+   ========================================================= */
+
+.sue-card-payment {
+    --card-primary: var(--color-primary, #3b592d);
+    --card-heading: #1d3523;
+    --card-text: #18201a;
+    --card-muted: #72776d;
+    --card-border: #e0e2d8;
+    --card-cream: #f6f2e9;
+    --card-sage: #e8e9db;
+
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    color: var(--card-text);
+    box-shadow: 0 5px 24px rgb(29 53 35 / 4%);
+}
+
+.sue-card-payment *,
+.sue-card-payment *::before,
+.sue-card-payment *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.sue-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 30px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.sue-card-header>div:first-child {
+    flex: 1;
+    min-width: 0;
+}
+
+.sue-card-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+    color: var(--card-primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.sue-card-header h2 {
+    margin: 0;
+    color: var(--card-heading);
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: clamp(21px, 3vw, 27px);
+    line-height: 1.5;
+}
+
+.sue-card-header p {
+    margin: 10px 0 0;
+    color: var(--card-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.sue-card-header-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 62px;
+    background: var(--card-sage);
+    border-radius: 10px;
+    color: var(--card-primary);
+}
+
+/* =========================================================
+   BODY
+   ========================================================= */
+
+.sue-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 30px;
+}
+
+/* =========================================================
+   NOTICES
+   ========================================================= */
+
+.sue-card-notice,
+.sue-card-warning,
+.sue-card-security {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 15px;
+    border: 1px solid #dce3d4;
+    border-radius: 8px;
+    background: #f5f7f1;
+    color: #53664b;
+}
+
+.sue-card-notice>svg,
+.sue-card-warning>svg,
+.sue-card-security>svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.sue-card-notice strong,
+.sue-card-security strong {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sue-card-notice p,
+.sue-card-security p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sue-card-warning {
+    border-color: #eadfc5;
+    background: #fcf8ee;
+    color: #84652e;
+}
+
+.sue-card-warning p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   ORDER AMOUNT
+   ========================================================= */
+
+.sue-card-amount {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 22px;
+    border: 1px solid #dce3d4;
+    border-radius: 10px;
+    background: #f3f6ef;
+}
+
+.sue-card-amount>div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.sue-card-amount span {
+    color: var(--card-heading);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sue-card-amount small {
+    color: var(--card-muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.sue-card-amount>strong {
+    color: var(--card-heading);
+    font-size: clamp(20px, 3vw, 27px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   CARD NETWORKS
+   ========================================================= */
+
+.sue-card-networks {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sue-card-networks>span {
+    color: var(--card-heading);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sue-card-network-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.sue-card-network {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 10px 16px;
+    border: 1px solid var(--card-border);
+    border-radius: 7px;
+    background: #ffffff;
+    color: var(--card-heading);
+}
+
+.sue-card-network strong {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================================
+   HOSTED CHECKOUT
+   ========================================================= */
+
+.sue-card-hosted {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    padding: 30px 22px;
+    border: 1px dashed #cbd5c5;
+    border-radius: 11px;
+    background: #fafbf7;
+    text-align: center;
+}
+
+.sue-card-hosted-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--card-sage);
+    color: var(--card-primary);
+}
+
+.sue-card-hosted h3 {
+    margin: 0;
+    color: var(--card-heading);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sue-card-hosted p {
+    max-width: 340px;
+    margin: 0;
+    color: var(--card-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sue-card-hosted-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--card-primary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   INSTRUCTIONS
+   ========================================================= */
+
+.sue-card-instructions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 21px;
+    border: 1px solid var(--card-border);
+    border-radius: 9px;
+    background: #faf9f5;
+}
+
+.sue-card-instructions h3 {
+    margin: 0 0 3px;
+    color: var(--card-heading);
+    font-size: 14px;
+}
+
+.sue-card-instructions>div {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.sue-card-instructions>div>span {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background: var(--card-sage);
+    color: var(--card-primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.sue-card-instructions p {
+    margin: 2px 0 0;
+    color: #596253;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.sue-card-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 49px;
+    padding: 13px 20px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 160ms ease,
+        opacity 160ms ease;
+}
+
+.sue-card-button--primary {
+    width: 100%;
+    border-color: var(--card-primary);
+    background: var(--card-primary);
+    color: #ffffff;
+}
+
+.sue-card-button--primary:hover:not(:disabled) {
+    background: #304b25;
+}
+
+.sue-card-button--secondary {
+    border-color: #d2dacf;
+    background: #ffffff;
+    color: var(--card-primary);
+}
+
+.sue-card-button--secondary:hover:not(:disabled) {
+    background: #f1f5ed;
+}
+
+.sue-card-button:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   PAYMENT STATUS
+   ========================================================= */
+
+.sue-card-status {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 28px 22px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: #fafbf7;
+    color: var(--card-primary);
+    text-align: center;
+}
+
+.sue-card-status--warning {
+    border-color: #e5dcc3;
+    background: #fdfaf2;
+    color: #927132;
+}
+
+.sue-card-status-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: rgb(120 145 107 / 14%);
+}
+
+.sue-card-status h3 {
+    margin: 0;
+    font-family: 'Libre Baskerville', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.sue-card-status p {
+    margin: 0;
+    color: var(--card-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sue-card-reference {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.sue-card-reference span {
+    color: var(--card-muted);
+    font-size: 11px;
+}
+
+.sue-card-reference strong {
+    color: var(--card-heading);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.sue-card-footer {
+    padding-top: 20px;
+    border-top: 1px solid var(--card-border);
+}
+
+.sue-card-footer button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0;
+    border: 0;
+    background: transparent;
+    color: var(--card-primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.sue-card-footer button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sue-card-payment button:focus-visible {
+    outline: 2px solid var(--card-primary);
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   ANIMATION
+   ========================================================= */
+
+.sue-card-spinner {
+    animation: sue-card-spin 800ms linear infinite;
+}
+
+@keyframes sue-card-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+    .sue-card-header,
+    .sue-card-body {
+        padding: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .sue-card-payment {
+        border-radius: 11px;
+    }
+
+    .sue-card-header,
+    .sue-card-body {
+        padding: 20px 17px;
+    }
+
+    .sue-card-body {
+        gap: 20px;
+    }
+
+    .sue-card-header {
+        gap: 14px;
+    }
+
+    .sue-card-header-icon {
+        width: 52px;
+        height: 52px;
+    }
+
+    .sue-card-header h2 {
+        font-size: 20px;
+    }
+
+    .sue-card-amount {
+        padding: 17px;
+    }
+
+    .sue-card-instructions {
+        padding: 17px;
+    }
+
+    .sue-card-hosted {
+        padding: 24px 16px;
+    }
+}
+
+@media (max-width: 360px) {
+
+    .sue-card-header,
+    .sue-card-body {
+        padding: 17px 13px;
+    }
+
+    .sue-card-amount {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-card-payment *,
+    .sue-card-payment *::before,
+    .sue-card-payment *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* SUE LUXURY COMMERCE 40.4R */
+.sue-card-amount { font-variant-numeric: tabular-nums; }
+.sue-card-button { font-family: var(--font-body); border-radius: var(--radius-button); }
+.sue-card-eyebrow { font-family: var(--font-body); font-weight: 700; letter-spacing: .12em; }

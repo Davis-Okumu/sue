@@ -1,0 +1,96 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206035914
+Username: DESKTOP-DIE4PRU\USER
+RunAs User: DESKTOP-DIE4PRU\USER
+Configuration Name: 
+Machine: DESKTOP-DIE4PRU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Program Files\Microsoft VS Code\645f29cc31\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 20952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\ved\sue\reports\frontend-redesign\20261206-035914-252-final-cinematic-recovery\42.2.3-final-cinematic-recovery.txt
+============================================================================
+SUE - STEP 42.2.3
+FINAL CINEMATIC INSTALLATION CORRECTION
+============================================================================
+
+1. RECOVER SAVED INSTALLER
+[PASS] Previously corrected installer located.
+Recovered: C:\ved\sue\reports\frontend-redesign\20261206-035752-015-recovery\42.2.2-corrected-installer.ps1
+[PASS] Previous HOME variable correction preserved.
+
+2. VERIFY AUTHORITATIVE SOURCE BASELINE
+[PASS] Authoritative baseline exists.
+[PASS] Authoritative manifest hash verified.
+[PASS] Original inventory remains 213 files.
+[PASS] All original source hashes verified.
+
+3. VERIFY ACTUAL HERO IMPLEMENTATION
+[PASS] Existing hero contract: function HeroImage(
+[PASS] Existing hero contract: const useOriginal = Boolean(source) && !imageFailed
+[PASS] Existing hero contract: src={useOriginal ? source : editorialReading}
+[PASS] Existing hero contract: alt={useOriginal ? alt : ''}
+[PASS] Existing hero contract: onError={useOriginal ? () => setImageFailed(true) : undefined}
+[PASS] Existing hero contract: function HeroAction(
+[PASS] Existing local photography import verified.
+[PASS] Local hero fallback image exists.
+[PASS] Existing image fallback will be preserved.
+
+4. REMOVE UNNECESSARY HERO REPLACEMENT
+[PASS] Obsolete hero replacement boundaries located.
+[PASS] Exact failed integration block identified.
+[PASS] Unnecessary image-source replacement identified.
+[PASS] Failed image-source assertion removed.
+[PASS] Unnecessary image-source replacement removed.
+
+5. VALIDATE HOMEPAGE WRAPPER CONTRACT
+[PASS] Existing homepage wrapper verified.
+[PASS] Opening and closing JSX tags handled.
+
+6. VALIDATE POWERSHELL 5.1 SYNTAX
+[PASS] Corrected installer syntax verified.
+[PASS] No reserved HOME references remain.
+
+7. VERIFY INSTALLATION SAFEGUARDS
+[PASS] Preserved: 056FCC925B683F751A07323AD963FFD13B0DCA0C68829504C892F0C217DACF9D
+[PASS] Preserved: function Write-Source {
+[PASS] Preserved: CinematicHome.jsx
+[PASS] Preserved: CinematicHome.css
+[PASS] Preserved: CinematicHero.css
+[PASS] Preserved: HeroSection.jsx
+[PASS] Preserved: HomePage.jsx
+[PASS] Preserved: VERIFY PROTECTED SOURCE
+[PASS] Preserved: PRODUCTION BUILD
+[PASS] Preserved: COMMIT SOURCE MANIFEST
+[PASS] Preserved: ROLLBACK
+[PASS] Preserved: Start-Process
+
+8. SAVE FINAL CORRECTED INSTALLER
+[PASS] Saved installer content verified.
+Installer SHA256: CF9ECCF9A28CF04E4636CFA1CB3E787491E316D4F83325521D22C53AFA199666
+
+9. RECOVERY SUMMARY
+Original source inventory: 213
+Original source modifications: 0
+Existing hero fallback: Preserved
+Cinematic homepage: Preserved
+Cinematic hero styling: Preserved
+Dynamic homepage functionality: Preserved by design
+Backup and rollback: Preserved
+Production build validation: Preserved
+Installer: C:\ved\sue\reports\frontend-redesign\20261206-035914-252-final-cinematic-recovery\42.2.3-final-cinematic-installer.ps1
+Report: C:\ved\sue\reports\frontend-redesign\20261206-035914-252-final-cinematic-recovery\42.2.3-final-cinematic-recovery.txt
+
+STEP 42.2.3: RECOVERY PASSED
+**********************
+Windows PowerShell transcript end
+End time: 20261206035915
+**********************

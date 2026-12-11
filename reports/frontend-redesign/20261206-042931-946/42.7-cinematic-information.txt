@@ -1,0 +1,864 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206042931
+Username: DESKTOP-DIE4PRU\USER
+RunAs User: DESKTOP-DIE4PRU\USER
+Configuration Name: 
+Machine: DESKTOP-DIE4PRU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Program Files\Microsoft VS Code\645f29cc31\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 20952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\ved\sue\reports\frontend-redesign\20261206-042931-946\42.7-cinematic-information.txt
+============================================================================
+SUE - STEP 42.7
+CINEMATIC INFORMATIONAL PAGES
+============================================================================
+
+1. VERIFY COMMITTED BASELINE
+[PASS] Committed Step 42.6.1 manifest exists.
+[PASS] Authoritative manifest SHA256 verified.
+[PASS] Previous installation committed and compiled.
+[PASS] Original source inventory: 226 files.
+[PASS] All 226 original source hashes verified.
+[PASS] Local Vite compiler exists.
+
+2. DISCOVER INFORMATIONAL PAGE ARCHITECTURE
+[PASS] Unique page located: AboutPage
+[PASS] Existing presentation classes discovered: AboutPage
+Page: pages\about\AboutPage.jsx
+Discovered classes: 61
+  .sue-about-actions
+  .sue-about-breadcrumb
+  .sue-about-button
+  .sue-about-button-primary
+  .sue-about-button-secondary
+  .sue-about-container
+  .sue-about-cta
+  .sue-about-cta-inner
+  .sue-about-eyebrow
+  .sue-about-fallback-title
+  .sue-about-founder
+  .sue-about-founder-content
+  .sue-about-founder-grid
+  .sue-about-founder-image
+  .sue-about-founder-name
+  .sue-about-founder-qualifications
+  .sue-about-founder-role
+  .sue-about-heading-centered
+  .sue-about-hero
+  .sue-about-hero-content
+  .sue-about-hero-grid
+  .sue-about-hero-image
+  .sue-about-icon
+  .sue-about-image
+  .sue-about-image-circle
+  .sue-about-image-placeholder
+  .sue-about-offering-card
+  .sue-about-offering-content
+  .sue-about-offering-image
+  .sue-about-offerings
+  .sue-about-offerings-grid
+  .sue-about-page
+  .sue-about-preview-notice
+  .sue-about-purpose
+  .sue-about-purpose-card
+  .sue-about-purpose-grid
+  .sue-about-refresh-status
+  .sue-about-section
+  .sue-about-section-heading
+  .sue-about-single-column
+  .sue-about-spinner
+  .sue-about-state
+  .sue-about-story
+  .sue-about-story-content
+  .sue-about-story-grid
+  .sue-about-story-image
+  .sue-about-story-paragraphs
+  .sue-about-team
+  .sue-about-team-card
+  .sue-about-team-content
+  .sue-about-team-grid
+  .sue-about-team-image
+  .sue-about-team-role
+  .sue-about-value-card
+  .sue-about-values
+  .sue-about-values-grid
+  .sue-v2-about
+  .sue-v2-about-chapter
+  .sue-v2-about-chapters
+  .sue-v2-chapter-caption
+  .sue-v2-info
+[PASS] Unique page located: ContactPage
+[PASS] Existing presentation classes discovered: ContactPage
+Page: pages\contact\ContactPage.jsx
+Discovered classes: 62
+  .sue-contact-breadcrumb
+  .sue-contact-button
+  .sue-contact-button-primary
+  .sue-contact-button-secondary
+  .sue-contact-character-count
+  .sue-contact-checkbox-label
+  .sue-contact-container
+  .sue-contact-cta
+  .sue-contact-cta-inner
+  .sue-contact-detail
+  .sue-contact-detail-content
+  .sue-contact-details-list
+  .sue-contact-empty
+  .sue-contact-eyebrow
+  .sue-contact-fallback-title
+  .sue-contact-feedback
+  .sue-contact-field
+  .sue-contact-field-error
+  .sue-contact-field-footer
+  .sue-contact-field-full
+  .sue-contact-form
+  .sue-contact-form-actions
+  .sue-contact-form-grid
+  .sue-contact-form-panel
+  .sue-contact-heading-centered
+  .sue-contact-hero
+  .sue-contact-hero-icon
+  .sue-contact-hero-inner
+  .sue-contact-honeypot
+  .sue-contact-hours
+  .sue-contact-hours-note
+  .sue-contact-hours-row
+  .sue-contact-icon
+  .sue-contact-inline-state
+  .sue-contact-main
+  .sue-contact-main-form-first
+  .sue-contact-main-grid
+  .sue-contact-main-single
+  .sue-contact-optional
+  .sue-contact-page
+  .sue-contact-panel
+  .sue-contact-panel-title
+  .sue-contact-preview-banner
+  .sue-contact-preview-note
+  .sue-contact-privacy
+  .sue-contact-privacy-link
+  .sue-contact-quick-card
+  .sue-contact-quick-grid
+  .sue-contact-quick-links
+  .sue-contact-refresh-status
+  .sue-contact-required
+  .sue-contact-section-heading
+  .sue-contact-sidebar
+  .sue-contact-spinner
+  .sue-contact-state
+  .sue-contact-text-button
+  .sue-contact-timezone
+  .sue-v2-contact
+  .sue-v2-info
+  .sue-v2-info-contact-photo
+  .sue-v2-info-hero-copy
+  .sue-v2-info-photo-hero
+[PASS] Unique page located: SupportPage
+[PASS] Existing presentation classes discovered: SupportPage
+Page: pages\support\SupportPage.jsx
+Discovered classes: 65
+  .sue-support-article
+  .sue-support-article-answer
+  .sue-support-article-chevron
+  .sue-support-article-group
+  .sue-support-article-group-heading
+  .sue-support-article-link
+  .sue-support-article-list
+  .sue-support-article-question
+  .sue-support-articles-layout
+  .sue-support-articles-section
+  .sue-support-breadcrumb
+  .sue-support-button
+  .sue-support-button-primary
+  .sue-support-button-secondary
+  .sue-support-categories
+  .sue-support-category-card
+  .sue-support-category-content
+  .sue-support-category-footer
+  .sue-support-category-grid
+  .sue-support-category-icon
+  .sue-support-clear-search
+  .sue-support-contact
+  .sue-support-contact-card
+  .sue-support-contact-grid
+  .sue-support-contact-icon
+  .sue-support-container
+  .sue-support-content-status
+  .sue-support-empty
+  .sue-support-empty-icon
+  .sue-support-eyebrow
+  .sue-support-filter-list
+  .sue-support-hero
+  .sue-support-hero-icon
+  .sue-support-hero-inner
+  .sue-support-highlight-card
+  .sue-support-highlight-content
+  .sue-support-highlighted
+  .sue-support-highlight-grid
+  .sue-support-highlight-icon
+  .sue-support-inline-state
+  .sue-support-page
+  .sue-support-pagination
+  .sue-support-query-label
+  .sue-support-quick-card
+  .sue-support-quick-content
+  .sue-support-quick-grid
+  .sue-support-quick-icon
+  .sue-support-quick-links
+  .sue-support-recovery
+  .sue-support-results
+  .sue-support-results-toolbar
+  .sue-support-search
+  .sue-support-search-input
+  .sue-support-section-heading
+  .sue-support-sidebar
+  .sue-support-sidebar-count
+  .sue-support-spinner
+  .sue-support-state
+  .sue-support-state-icon
+  .sue-v2-info
+  .sue-v2-info-contact-photo
+  .sue-v2-info-hero-copy
+  .sue-v2-info-index
+  .sue-v2-info-photo-hero
+  .sue-v2-support
+[PASS] Unique page located: FAQPage
+[PASS] Existing presentation classes discovered: FAQPage
+Page: pages\information\FAQPage.jsx
+Discovered classes: 58
+  .sue-faq-actions
+  .sue-faq-answer
+  .sue-faq-answer-inner
+  .sue-faq-answer-link
+  .sue-faq-breadcrumb
+  .sue-faq-button
+  .sue-faq-button-primary
+  .sue-faq-button-secondary
+  .sue-faq-category-active
+  .sue-faq-category-button
+  .sue-faq-category-count
+  .sue-faq-category-list
+  .sue-faq-category-name
+  .sue-faq-category-panel
+  .sue-faq-container
+  .sue-faq-empty
+  .sue-faq-empty-icon
+  .sue-faq-expand-controls
+  .sue-faq-eyebrow
+  .sue-faq-group-heading
+  .sue-faq-group-icon
+  .sue-faq-groups
+  .sue-faq-hero
+  .sue-faq-hero-icon
+  .sue-faq-hero-inner
+  .sue-faq-main
+  .sue-faq-main-grid
+  .sue-faq-main-grid-full
+  .sue-faq-page
+  .sue-faq-preview-notice
+  .sue-faq-question
+  .sue-faq-question-expanded
+  .sue-faq-question-group
+  .sue-faq-question-heading
+  .sue-faq-question-icon
+  .sue-faq-question-list
+  .sue-faq-question-trigger
+  .sue-faq-refresh-notice
+  .sue-faq-results
+  .sue-faq-results-information
+  .sue-faq-results-toolbar
+  .sue-faq-search
+  .sue-faq-search-clear
+  .sue-faq-searching
+  .sue-faq-sidebar
+  .sue-faq-sidebar-help
+  .sue-faq-spinner
+  .sue-faq-sr-only
+  .sue-faq-state
+  .sue-faq-support
+  .sue-faq-support-inner
+  .sue-v2-chapter-caption
+  .sue-v2-faq
+  .sue-v2-info
+  .sue-v2-info-document-hero
+  .sue-v2-info-hero-copy
+  .sue-v2-info-index
+  .sue-v2-info-search-panel
+[PASS] Unique page located: DeliveryReturnsPage
+[PASS] Existing presentation classes discovered: DeliveryReturnsPage
+Page: pages\information\DeliveryReturnsPage.jsx
+Discovered classes: 70
+  .sue-dr-actions
+  .sue-dr-breadcrumb
+  .sue-dr-button
+  .sue-dr-button-primary
+  .sue-dr-button-secondary
+  .sue-dr-card-grid
+  .sue-dr-card-icon
+  .sue-dr-container
+  .sue-dr-content
+  .sue-dr-coverage-card
+  .sue-dr-coverage-heading
+  .sue-dr-empty
+  .sue-dr-eyebrow
+  .sue-dr-heading-content
+  .sue-dr-hero
+  .sue-dr-hero-icon
+  .sue-dr-hero-inner
+  .sue-dr-highlight
+  .sue-dr-inline-link
+  .sue-dr-main
+  .sue-dr-main-grid
+  .sue-dr-main-single
+  .sue-dr-method-card
+  .sue-dr-method-details
+  .sue-dr-method-top
+  .sue-dr-navigation
+  .sue-dr-navigation-panel
+  .sue-dr-note
+  .sue-dr-note-warning
+  .sue-dr-page
+  .sue-dr-panel
+  .sue-dr-panel-actions
+  .sue-dr-policy-card
+  .sue-dr-policy-grid
+  .sue-dr-policy-heading
+  .sue-dr-policy-heading-excluded
+  .sue-dr-preview-notice
+  .sue-dr-process
+  .sue-dr-process-step
+  .sue-dr-question
+  .sue-dr-question-answer
+  .sue-dr-question-expanded
+  .sue-dr-question-list
+  .sue-dr-refund-group
+  .sue-dr-section-heading
+  .sue-dr-section-icon
+  .sue-dr-sidebar
+  .sue-dr-sidebar-support
+  .sue-dr-spinner
+  .sue-dr-sr-only
+  .sue-dr-state
+  .sue-dr-status
+  .sue-dr-status-available
+  .sue-dr-status-unavailable
+  .sue-dr-step-content
+  .sue-dr-step-heading
+  .sue-dr-step-number
+  .sue-dr-support
+  .sue-dr-support-inner
+  .sue-dr-table
+  .sue-dr-table-price
+  .sue-dr-table-wrapper
+  .sue-dr-text-list
+  .sue-dr-text-list-excluded
+  .sue-dr-updated
+  .sue-v2-document
+  .sue-v2-info
+  .sue-v2-info-document-hero
+  .sue-v2-info-hero-copy
+  .sue-v2-info-index
+[PASS] Unique page located: PrivacyPolicyPage
+[PASS] Existing presentation classes discovered: PrivacyPolicyPage
+Page: pages\information\PrivacyPolicyPage.jsx
+Discovered classes: 54
+  .sue-privacy-actions
+  .sue-privacy-breadcrumb
+  .sue-privacy-button
+  .sue-privacy-button-primary
+  .sue-privacy-button-secondary
+  .sue-privacy-container
+  .sue-privacy-content
+  .sue-privacy-document
+  .sue-privacy-draft
+  .sue-privacy-empty
+  .sue-privacy-eyebrow
+  .sue-privacy-hero
+  .sue-privacy-hero-icon
+  .sue-privacy-hero-inner
+  .sue-privacy-list
+  .sue-privacy-main
+  .sue-privacy-main-grid
+  .sue-privacy-main-single
+  .sue-privacy-metadata
+  .sue-privacy-navigation
+  .sue-privacy-navigation-panel
+  .sue-privacy-nav-label
+  .sue-privacy-nav-number
+  .sue-privacy-notice
+  .sue-privacy-notice-preview
+  .sue-privacy-page
+  .sue-privacy-page-preview
+  .sue-privacy-paragraphs
+  .sue-privacy-print-button
+  .sue-privacy-related
+  .sue-privacy-related-links
+  .sue-privacy-section
+  .sue-privacy-section-actions
+  .sue-privacy-section-body
+  .sue-privacy-section-count
+  .sue-privacy-section-heading
+  .sue-privacy-section-icon
+  .sue-privacy-section-note
+  .sue-privacy-section-number
+  .sue-privacy-sidebar
+  .sue-privacy-sidebar-help
+  .sue-privacy-spinner
+  .sue-privacy-state
+  .sue-privacy-subsection
+  .sue-privacy-subsections
+  .sue-privacy-support
+  .sue-privacy-support-inner
+  .sue-privacy-toolbar
+  .sue-v2-document
+  .sue-v2-info
+  .sue-v2-info-document-hero
+  .sue-v2-info-document-meta
+  .sue-v2-info-hero-copy
+  .sue-v2-info-index
+[PASS] Unique page located: TermsPage
+[PASS] Existing presentation classes discovered: TermsPage
+Page: pages\information\TermsPage.jsx
+Discovered classes: 52
+  .sue-terms-actions
+  .sue-terms-breadcrumb
+  .sue-terms-button
+  .sue-terms-button-primary
+  .sue-terms-button-secondary
+  .sue-terms-container
+  .sue-terms-content
+  .sue-terms-document
+  .sue-terms-draft
+  .sue-terms-empty
+  .sue-terms-eyebrow
+  .sue-terms-hero
+  .sue-terms-hero-icon
+  .sue-terms-hero-inner
+  .sue-terms-list
+  .sue-terms-main
+  .sue-terms-main-grid
+  .sue-terms-main-single
+  .sue-terms-metadata
+  .sue-terms-navigation
+  .sue-terms-navigation-panel
+  .sue-terms-nav-label
+  .sue-terms-nav-number
+  .sue-terms-notice
+  .sue-terms-notice-preview
+  .sue-terms-page
+  .sue-terms-page-preview
+  .sue-terms-paragraphs
+  .sue-terms-print-button
+  .sue-terms-related
+  .sue-terms-related-links
+  .sue-terms-section
+  .sue-terms-section-actions
+  .sue-terms-section-body
+  .sue-terms-section-heading
+  .sue-terms-section-icon
+  .sue-terms-section-note
+  .sue-terms-section-number
+  .sue-terms-sidebar
+  .sue-terms-sidebar-help
+  .sue-terms-spinner
+  .sue-terms-state
+  .sue-terms-subsection
+  .sue-terms-subsections
+  .sue-terms-support
+  .sue-terms-support-inner
+  .sue-v2-document
+  .sue-v2-info
+  .sue-v2-info-document-hero
+  .sue-v2-info-document-meta
+  .sue-v2-info-hero-copy
+  .sue-v2-info-index
+[PASS] Unique page located: NewsletterActionPage
+[PASS] Existing presentation classes discovered: NewsletterActionPage
+Page: pages\newsletter\NewsletterActionPage.jsx
+Discovered classes: 19
+  .sue-newsletter-action
+  .sue-newsletter-action-button
+  .sue-newsletter-action-card
+  .sue-newsletter-action-description
+  .sue-newsletter-action-error
+  .sue-newsletter-action-eyebrow
+  .sue-newsletter-action-form
+  .sue-newsletter-action-icon
+  .sue-newsletter-action-links
+  .sue-newsletter-action-loading
+  .sue-newsletter-action-note
+  .sue-newsletter-action-notice
+  .sue-newsletter-action-privacy
+  .sue-newsletter-action-result
+  .sue-newsletter-action-spinner
+  .sue-newsletter-action-text-button
+  .sue-v2-letter
+  .sue-v2-letter-photo
+  .sue-v2-letter-spread
+[PASS] Unique page located: NotFoundPage
+[PASS] Existing presentation classes discovered: NotFoundPage
+Page: pages\errors\NotFoundPage.jsx
+Discovered classes: 46
+  .sue-not-found-actions
+  .sue-not-found-button
+  .sue-not-found-button-primary
+  .sue-not-found-button-secondary
+  .sue-not-found-code
+  .sue-not-found-container
+  .sue-not-found-decoration
+  .sue-not-found-decoration-book
+  .sue-not-found-decoration-compass
+  .sue-not-found-decoration-search
+  .sue-not-found-destination-action
+  .sue-not-found-destination-card
+  .sue-not-found-destination-icon
+  .sue-not-found-destinations
+  .sue-not-found-eyebrow
+  .sue-not-found-hero
+  .sue-not-found-hero-description
+  .sue-not-found-hero-inner
+  .sue-not-found-illustration
+  .sue-not-found-location-icon
+  .sue-not-found-navigation-section
+  .sue-not-found-orbit
+  .sue-not-found-orbit-inner
+  .sue-not-found-orbit-outer
+  .sue-not-found-page
+  .sue-not-found-recovery
+  .sue-not-found-retry
+  .sue-not-found-search-error
+  .sue-not-found-search-form
+  .sue-not-found-search-heading
+  .sue-not-found-search-icon
+  .sue-not-found-search-input-wrapper
+  .sue-not-found-search-panel
+  .sue-not-found-search-section
+  .sue-not-found-section-heading
+  .sue-not-found-sr-only
+  .sue-not-found-status
+  .sue-not-found-support
+  .sue-not-found-support-actions
+  .sue-not-found-support-content
+  .sue-not-found-support-icon
+  .sue-not-found-support-inner
+  .sue-v2-recovery
+  .sue-v2-recovery-copy
+  .sue-v2-recovery-photo
+  .sue-v2-recovery-split
+
+3. VERIFY EXISTING PRESENTATION AND ASSETS
+[PASS] Existing layout contract: sue-cinematic-layout
+[PASS] Existing layout contract: <CinematicMotion
+[PASS] Existing layout contract: <CinematicJournalMotion
+[PASS] Existing layout contract: <Header
+[PASS] Existing layout contract: <Footer
+[PASS] Existing layout contract: <CartDrawer
+[PASS] Existing layout contract: <RouteLifecycle
+[PASS] Existing layout contract: <GlobalPortalRoots
+[PASS] Existing informational presentation located.
+[PASS] Local image available: assets\images\editorial\about-story.jpg
+[PASS] Local image available: assets\images\editorial\contact-interior.jpg
+[PASS] Local image available: assets\images\editorial\home-reading.jpg
+
+4. CREATE COMPLETE PROTECTED BACKUP
+[PASS] Complete 226-file backup verified.
+
+5. PREPARE DISCOVERED PAGE SELECTORS
+[PASS] Page-specific selector manifest prepared.
+
+6. PREPARE CINEMATIC INFORMATIONAL STYLES
+
+7. PREPARE SHARED INFORMATIONAL INTERACTION ENGINE
+[PASS] Discovered selectors integrated into motion engine.
+
+8. GENERATE PAGE-SPECIFIC STATIC PRESENTATION
+
+9. INTEGRATE WITH EXISTING GLOBAL LAYOUT
+[PASS] Information motion engine not previously registered.
+[PASS] Exact journal integration point located.
+[PASS] Global layout contract preserved: <Header
+[PASS] Global layout contract preserved: <Footer
+[PASS] Global layout contract preserved: <CartDrawer
+[PASS] Global layout contract preserved: <RouteLifecycle
+[PASS] Global layout contract preserved: <GlobalPortalRoots
+[PASS] Global layout contract preserved: <CinematicMotion
+[PASS] Global layout contract preserved: <CinematicJournalMotion
+[PASS] Global layout contract preserved: <CinematicInformationMotion
+[PASS] Global layout contract preserved: id="main-content"
+[PASS] New target available: components\layout\CinematicInformation.css
+[PASS] New target available: components\layout\CinematicInformationMotion.jsx
+
+10. INSTALL CINEMATIC INFORMATIONAL EXPERIENCE
+[PASS] Installed: components\layout\CinematicInformation.css
+[PASS] Installed: components\layout\CinematicInformationMotion.jsx
+[PASS] Installed: components\layout\MainLayout.jsx
+
+11. VERIFY PROTECTED SOURCE
+[PASS] All 225 protected original files unchanged.
+[PASS] Original page registered: AboutPage
+[PASS] Original page source preserved: AboutPage
+[PASS] Original page registered: ContactPage
+[PASS] Original page source preserved: ContactPage
+[PASS] Original page registered: SupportPage
+[PASS] Original page source preserved: SupportPage
+[PASS] Original page registered: FAQPage
+[PASS] Original page source preserved: FAQPage
+[PASS] Original page registered: DeliveryReturnsPage
+[PASS] Original page source preserved: DeliveryReturnsPage
+[PASS] Original page registered: PrivacyPolicyPage
+[PASS] Original page source preserved: PrivacyPolicyPage
+[PASS] Original page registered: TermsPage
+[PASS] Original page source preserved: TermsPage
+[PASS] Original page registered: NewsletterActionPage
+[PASS] Original page source preserved: NewsletterActionPage
+[PASS] Original page registered: NotFoundPage
+[PASS] Original page source preserved: NotFoundPage
+[PASS] No duplicate interactive interface introduced.
+[PASS] Expected final source inventory: 228 files.
+
+12. PRODUCTION BUILD
+
+VITE BUILD
+EXIT CODE: 0
+
+STANDARD OUTPUT
+
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2389 modules transformed.
+rendering chunks...
+computing gzip size...
+../reports/frontend-redesign/20261206-042931-946/build-validation/index.html                                                        0.97 kB │ gzip:  0.42 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-300-normal-WGwOtXxi.woff2                7.18 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-400-normal-BtiwyxMk.woff2                7.36 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-600-normal-4vooXBpG.woff2                7.42 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-500-normal-BJfUCQsA.woff2                7.43 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-700-normal-CJIcxD6K.woff2                7.45 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-400-italic-BpitL8Uu.woff2                8.12 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-300-normal-COYJju1g.woff                 9.94 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-400-normal-BjWJ59Pq.woff                 9.97 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-700-normal-BLI3TTWz.woff                10.01 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-600-normal-DRtaDpgU.woff                10.02 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-500-normal-DR84L5F-.woff                10.06 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-ext-400-italic-2EvOpbQN.woff                10.97 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/hero-CLDdwZDr.png                                         13.05 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-300-normal-C46oWILc.woff2                   13.70 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-600-normal-Aqo67rzb.woff2                   14.14 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-400-normal-CW0RaeGs.woff2                   14.20 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-500-normal-B9HHJjqV.woff2                   14.30 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-700-normal-DvUfVpUG.woff2                   14.34 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-400-italic-DRLHr0TN.woff2                   15.14 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-300-normal-CsNfKS1n.woff                    17.84 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-600-normal-BmdmIIQ2.woff                    18.32 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-400-normal-BwCSEQnW.woff                    18.35 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-700-normal-CUSSCpQX.woff                    18.50 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-500-normal-Dr3UlScf.woff                    18.52 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/dm-sans-latin-400-italic-i6QPgQBE.woff                    19.60 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-400-normal-C42RasBZ.woff2         20.10 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-700-normal-CLGq6Yj4.woff2         20.43 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-ext-400-normal-DehDhP4C.woff2     21.27 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-400-italic-Dx5Rrf3o.woff2         21.56 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-ext-700-normal-URU-TBJY.woff2     21.70 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-ext-400-italic-BgvGgHFw.woff2     23.03 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-400-normal-BTm3cn9P.woff          24.30 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-700-normal-D1DCMXWx.woff          24.94 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-400-italic-DvfstiAl.woff          26.38 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-ext-400-normal-BWURas-n.woff      29.22 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-ext-700-normal-CL-pJSzx.woff      29.54 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/libre-baskerville-latin-ext-400-italic-DZExQWkT.woff      31.58 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/home-reading-Dc-QMI-y.jpg                                162.38 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/Manrope-DIRNzeTG.ttf                                     164.70 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/about-story-Bfwe3_3q.jpg                                 177.51 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/contact-interior-2-WfBsb5.jpg                            306.38 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/journal-editorial-D2hnJ0_R.jpg                           426.33 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/wellness-interior-CSxsyf9G.jpg                           486.89 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/books-collection-BHnT1BfS.jpg                            498.75 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/CormorantGaramond-CENw2G75.ttf                         1,195.56 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/CinematicWellness-BUepLnWW.css                             4.07 kB │ gzip:  1.24 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramCard-BCo2UdUh.css                                   8.49 kB │ gzip:  2.09 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/EditorialInformation-14RRaoWh.css                          9.88 kB │ gzip:  2.40 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BlogGrid-DIhqo6ku.css                                     11.79 kB │ gzip:  2.36 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/CartItem-vKE-GPyz.css                                     12.67 kB │ gzip:  2.46 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramGrid-Bw2zoyXB.css                                  13.04 kB │ gzip:  2.59 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/EditorialCustomer-axiHu8ha.css                            14.28 kB │ gzip:  2.97 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/NotFoundPage-CG_V6fXY.css                                 14.52 kB │ gzip:  3.09 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/EditorialCommerce-CmAWJwuN.css                            15.06 kB │ gzip:  2.95 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ForgotPasswordPage-DdpiOK_7.css                           15.23 kB │ gzip:  3.36 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/LoginPage-NW7Efn6a.css                                    15.47 kB │ gzip:  3.45 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ResetPasswordPage-zbMJ3J38.css                            15.53 kB │ gzip:  3.47 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/wellness-interior-CT2xruC3.css                            16.03 kB │ gzip:  3.21 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/OrderSuccessPage-BQCtxyIe.css                             16.24 kB │ gzip:  3.16 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/RegisterPage-DYfnr66o.css                                 17.05 kB │ gzip:  3.64 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/FAQPage-Bg9HAfw0.css                                      18.48 kB │ gzip:  3.94 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/OrdersPage-DV9UyZhZ.css                                   20.05 kB │ gzip:  3.81 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BookDetailsPage-CY0BCSJ-.css                              21.05 kB │ gzip:  4.05 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/TermsPage-BnWnbSLD.css                                    21.20 kB │ gzip:  4.15 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/books-BAvgO5Nr.css                                        21.30 kB │ gzip:  4.93 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/AboutPage-5vGeCk2o.css                                    21.35 kB │ gzip:  4.05 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ContactPage-DomtUAze.css                                  21.90 kB │ gzip:  4.29 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/DeliveryReturnsPage-CDnsqoMI.css                          22.06 kB │ gzip:  4.43 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramDetailsPage-3WbZfSr7.css                           22.26 kB │ gzip:  4.00 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/PrivacyPolicyPage-CDsX0V__.css                            22.47 kB │ gzip:  4.26 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/MyProgramsPage-BVCPQgG3.css                               22.77 kB │ gzip:  4.17 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/OrderDetailsPage-CmyjPnlY.css                             22.86 kB │ gzip:  3.99 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/CartPage-CkYSd9V2.css                                     23.30 kB │ gzip:  4.40 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramsPage-CeZrrxp0.css                                 23.68 kB │ gzip:  4.40 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/blog-BMzkVx-7.css                                         24.40 kB │ gzip:  4.71 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramRegistrationPage-CTjiD7tR.css                      25.37 kB │ gzip:  4.30 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BookGrid-DfRIeSKW.css                                     25.87 kB │ gzip:  4.84 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BlogPage-B3T7Lpf4.css                                     26.23 kB │ gzip:  4.81 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ArticlePage-CiCRor4Z.css                                  27.52 kB │ gzip:  5.04 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/AccountPage-C915HPJy.css                                  28.11 kB │ gzip:  5.03 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BooksPage-CAIk243M.css                                    29.63 kB │ gzip:  5.07 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/SupportPage-BLp1tOx0.css                                  38.39 kB │ gzip:  6.42 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/index-BAna7yqp.css                                        78.25 kB │ gzip: 14.84 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/CheckoutPage-CFMSX9dN.css                                 87.94 kB │ gzip: 11.98 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/MainLayout-aAyXsjaf.css                                   94.10 kB │ gzip: 15.38 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/HomePage-BPfNs1nf.css                                    105.02 kB │ gzip: 15.01 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/wellness-interior-26_2SRIB.js                              0.06 kB │ gzip:  0.08 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/check-CEOmV97r.js                                          0.16 kB │ gzip:  0.16 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/chevron-down-COUofoRC.js                                   0.16 kB │ gzip:  0.16 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/chevron-left-B6frgxrW.js                                   0.17 kB │ gzip:  0.17 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/chevron-right-Dsq-ZRKL.js                                  0.17 kB │ gzip:  0.16 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/x-ByhUHDe0.js                                              0.19 kB │ gzip:  0.17 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/arrow-left-pfQhr3BA.js                                     0.20 kB │ gzip:  0.18 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/loader-circle-DLgdMjwE.js                                  0.20 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/clock-3-rDVk9_GY.js                                        0.20 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/clock-DgEhWuT1.js                                          0.20 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/search-D8kwrOAh.js                                         0.21 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/smartphone-CVMVpZnf.js                                     0.23 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/rotate-ccw-KNUoy0e6.js                                     0.24 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/user-round-D_coeVGC.js                                     0.24 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/info-ii_fUgl5.js                                           0.24 kB │ gzip:  0.20 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/lock-C3NxnMir.js                                           0.24 kB │ gzip:  0.22 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/circle-check-B88yGUz8.js                                   0.25 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/circle-x-BfWHCAry.js                                       0.26 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/headphones-Dh8fXnAu.js                                     0.27 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/message-circle-DgPCsJDa.js                                 0.28 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/globe-BrlAkC3t.js                                          0.28 kB │ gzip:  0.22 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/plus-DYNuhES8.js                                           0.28 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/credit-card-1jmVrsgg.js                                    0.28 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/grid-2x2-DNstpKhO.js                                       0.28 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/compass-DhnB7xOV.js                                        0.29 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/eye-caPvyqKY.js                                            0.29 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/heart-CCfpf8F7.js                                          0.29 kB │ gzip:  0.24 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/useCart-Aux3zSZk.js                                        0.29 kB │ gzip:  0.22 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/map-pin-fbs03YRD.js                                        0.29 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/monitor-ISLbIxP0.js                                        0.29 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/circle-question-mark-BGPDQFRS.js                           0.32 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/wallet-D-vR85C_.js                                         0.32 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/leaf-CbbvxGTD.js                                           0.34 kB │ gzip:  0.26 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/circle-exclamation-point-0V5dXXLr.js                       0.34 kB │ gzip:  0.24 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/list-D3NE44DU.js                                           0.34 kB │ gzip:  0.22 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/users-E8WkrA14.js                                          0.34 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/printer-3NTJ8m2e.js                                        0.35 kB │ gzip:  0.26 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/phone-CGRIXKgv.js                                          0.36 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/tag-CdlwVn--.js                                            0.36 kB │ gzip:  0.27 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/graduation-cap-l41qC0Bl.js                                 0.37 kB │ gzip:  0.27 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/shopping-bag-CZTg4ydt.js                                   0.38 kB │ gzip:  0.27 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/key-round-Bl27VZ4b.js                                      0.39 kB │ gzip:  0.28 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/layout-list-BhfAxOLl.js                                    0.40 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/package-CjbohtMS.js                                        0.41 kB │ gzip:  0.28 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/file-text-D_sjgVRD.js                                      0.42 kB │ gzip:  0.28 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/truck-DWZOVxTy.js                                          0.44 kB │ gzip:  0.29 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/sliders-horizontal-B1s3HMVB.js                             0.46 kB │ gzip:  0.26 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/eye-off-zsJEfRiZ.js                                        0.47 kB │ gzip:  0.30 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/heart-handshake-DxkJy4WK.js                                0.49 kB │ gzip:  0.32 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/calendar-days-B1sbkjOV.js                                  0.53 kB │ gzip:  0.29 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/log-out-Db6UloM5.js                                        0.53 kB │ gzip:  0.34 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/receipt-CTR8qjHX.js                                        0.69 kB │ gzip:  0.31 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/store-C6CR_Xzg.js                                          0.92 kB │ gzip:  0.46 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/CinematicWellness-vsLQtvBa.js                              3.23 kB │ gzip:  1.40 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/csrf.service-m1kcT_HS.js                                   4.09 kB │ gzip:  1.64 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramCard-BL0j6aEf.js                                    4.64 kB │ gzip:  1.82 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/CartItem-BUHXNGs5.js                                       9.87 kB │ gzip:  3.42 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BlogGrid-CjKCYCyD.js                                      12.02 kB │ gzip:  4.03 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramGrid-BkN1cloP.js                                   12.76 kB │ gzip:  3.65 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ForgotPasswordPage-CANuyn_G.js                            13.43 kB │ gzip:  4.55 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/NotFoundPage-BGDOFHPS.js                                  13.51 kB │ gzip:  4.36 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/usePageContent-DJrATyZ2.js                                13.59 kB │ gzip:  5.10 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BookGrid-DqziiZ8G.js                                      13.65 kB │ gzip:  4.52 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/books.service-CNZF1PWa.js                                 14.02 kB │ gzip:  4.74 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/LoginPage-Bsvmozgh.js                                     15.01 kB │ gzip:  4.88 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/FAQPage-BTTtm_TE.js                                       15.25 kB │ gzip:  4.55 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/AboutPage-BoxgKJPh.js                                     15.52 kB │ gzip:  4.28 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ResetPasswordPage-DLv0hxzq.js                             16.17 kB │ gzip:  5.32 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/orders.service-BOmmJcDJ.js                                16.37 kB │ gzip:  5.81 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/OrderSuccessPage-DNkY5kxA.js                              16.63 kB │ gzip:  5.02 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/TermsPage-C1iMe1ab.js                                     17.69 kB │ gzip:  5.47 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/PrivacyPolicyPage-DovUm3Cu.js                             18.15 kB │ gzip:  5.61 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/RegisterPage-CrTRWOQ4.js                                  18.42 kB │ gzip:  5.92 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BookDetailsPage-BaVw1lkG.js                               19.32 kB │ gzip:  5.80 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/programs.service-DnrN2qAY.js                              20.03 kB │ gzip:  6.50 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/SupportPage-DeWW9w88.js                                   21.95 kB │ gzip:  6.45 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/CartPage-BYQK9Vkq.js                                      22.26 kB │ gzip:  6.16 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/DeliveryReturnsPage-cUhIfY3i.js                           22.47 kB │ gzip:  5.82 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/MyProgramsPage-D6a-ZJ0K.js                                22.53 kB │ gzip:  6.63 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/OrdersPage-Bc2ALlPC.js                                    22.77 kB │ gzip:  6.75 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramDetailsPage-DViHDrD5.js                            23.96 kB │ gzip:  6.62 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramsPage-BRkY7ZF7.js                                  24.27 kB │ gzip:  7.33 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ContactPage-Cz_Z-yXg.js                                   24.42 kB │ gzip:  7.41 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ArticlePage-Cla7UtDS.js                                   25.55 kB │ gzip:  7.96 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/OrderDetailsPage-Cg8rHS4v.js                              26.21 kB │ gzip:  7.23 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BooksPage-gNhk6VZb.js                                     27.24 kB │ gzip:  7.58 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/BlogPage-B7BgmKG7.js                                      27.95 kB │ gzip:  8.20 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/ProgramRegistrationPage-SiMcZN7v.js                       28.63 kB │ gzip:  7.80 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/content.service-BfT-zLlq.js                               36.19 kB │ gzip:  9.95 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/AccountPage-D3qwoTrZ.js                                   37.29 kB │ gzip: 10.54 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/blog.service-DUJnb2fH.js                                  39.89 kB │ gzip: 13.13 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/useSupport-CspDB6io.js                                    48.04 kB │ gzip: 14.20 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/MainLayout-CtZLnCLe.js                                    55.56 kB │ gzip: 16.78 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/HomePage-Urouoi6O.js                                      75.96 kB │ gzip: 19.32 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/createLucideIcon-DrQxlNGq.js                             121.52 kB │ gzip: 43.53 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/CheckoutPage-bgQK_oxh.js                                 127.44 kB │ gzip: 33.21 kB
+../reports/frontend-redesign/20261206-042931-946/build-validation/assets/index-DbtGxhyK.js                                        312.40 kB │ gzip: 95.69 kB
+
+[32m✓ built in 2.89s[39m
+
+
+STANDARD ERROR
+
+[33m
+[1m(!)[22m outDir [37m[2mC:\ved\sue\reports\frontend-redesign\20261206-042931-946\build-validation[22m[33m is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/pages/newsletter/NewsletterActionPage.jsx is dynamically imported by src/routes/AppRoutes.jsx but also statically imported by src/pages/newsletter/NewsletterConfirmPage.jsx, src/pages/newsletter/NewsletterUnsubscribePage.jsx, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/pages/newsletter/NewsletterConfirmPage.jsx is dynamically imported by src/routes/AppRoutes.jsx but also statically imported by src/routes/AppRoutes.jsx, dynamic import will not move module into another chunk.
+[39m
+[33m[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/pages/newsletter/NewsletterUnsubscribePage.jsx is dynamically imported by src/routes/AppRoutes.jsx but also statically imported by src/routes/AppRoutes.jsx, dynamic import will not move module into another chunk.
+[39m
+[PASS] Production build completed.
+
+13. COMMIT AUTHORITATIVE SOURCE MANIFEST
+[PASS] Committed source manifest verified.
+Manifest: C:\ved\sue\reports\frontend-redesign\20261206-042931-946\42.7-source-integrity-manifest.json
+Manifest SHA256: 8D101730293639F3108E3856812D935B4663C8F9E26686E9DBB0C9D688875708
+
+============================================================================
+Committed: True
+Build passed: True
+Rollback failures: 0
+Browser visual approval: Pending
+Original informational page JSX: Untouched
+Existing forms and handlers: Untouched
+Existing API integrations: Untouched
+Backend, admin and database: Untouched
+Backup: C:\ved\sue\backups\frontend-redesign\42.7-20261206-042931-946
+Build log: C:\ved\sue\reports\frontend-redesign\20261206-042931-946\vite-build.log
+Report: C:\ved\sue\reports\frontend-redesign\20261206-042931-946\42.7-cinematic-information.txt
+STEP 42.7: PASSED
+============================================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261206042954
+**********************

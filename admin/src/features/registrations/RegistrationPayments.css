@@ -1,0 +1,9 @@
+.reg-payment-history {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+}
+
+.reg-payment-history h2 {
+    font-size: var(--font-lg);
+}

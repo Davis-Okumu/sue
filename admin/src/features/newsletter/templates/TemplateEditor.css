@@ -1,0 +1,17 @@
+.template-editor fieldset {
+    display: grid;
+    gap: 1rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    min-width: 0;
+}
+
+.template-editor textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.template-editor .marketing-workspace__grid {
+    align-items: start;
+}

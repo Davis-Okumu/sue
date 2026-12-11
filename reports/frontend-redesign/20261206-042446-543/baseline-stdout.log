@@ -1,0 +1,191 @@
+[36mvite v8.3.8 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 2385 modules transformed.
+rendering chunks...
+computing gzip size...
+../reports/frontend-redesign/20261206-042446-543/build-baseline/index.html                                                        0.97 kB │ gzip:  0.42 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-300-normal-WGwOtXxi.woff2                7.18 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-400-normal-BtiwyxMk.woff2                7.36 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-600-normal-4vooXBpG.woff2                7.42 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-500-normal-BJfUCQsA.woff2                7.43 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-700-normal-CJIcxD6K.woff2                7.45 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-400-italic-BpitL8Uu.woff2                8.12 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-300-normal-COYJju1g.woff                 9.94 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-400-normal-BjWJ59Pq.woff                 9.97 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-700-normal-BLI3TTWz.woff                10.01 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-600-normal-DRtaDpgU.woff                10.02 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-500-normal-DR84L5F-.woff                10.06 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-ext-400-italic-2EvOpbQN.woff                10.97 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/hero-CLDdwZDr.png                                         13.05 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-300-normal-C46oWILc.woff2                   13.70 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-600-normal-Aqo67rzb.woff2                   14.14 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-400-normal-CW0RaeGs.woff2                   14.20 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-500-normal-B9HHJjqV.woff2                   14.30 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-700-normal-DvUfVpUG.woff2                   14.34 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-400-italic-DRLHr0TN.woff2                   15.14 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-300-normal-CsNfKS1n.woff                    17.84 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-600-normal-BmdmIIQ2.woff                    18.32 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-400-normal-BwCSEQnW.woff                    18.35 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-700-normal-CUSSCpQX.woff                    18.50 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-500-normal-Dr3UlScf.woff                    18.52 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/dm-sans-latin-400-italic-i6QPgQBE.woff                    19.60 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-400-normal-C42RasBZ.woff2         20.10 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-700-normal-CLGq6Yj4.woff2         20.43 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-ext-400-normal-DehDhP4C.woff2     21.27 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-400-italic-Dx5Rrf3o.woff2         21.56 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-ext-700-normal-URU-TBJY.woff2     21.70 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-ext-400-italic-BgvGgHFw.woff2     23.03 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-400-normal-BTm3cn9P.woff          24.30 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-700-normal-D1DCMXWx.woff          24.94 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-400-italic-DvfstiAl.woff          26.38 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-ext-400-normal-BWURas-n.woff      29.22 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-ext-700-normal-CL-pJSzx.woff      29.54 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/libre-baskerville-latin-ext-400-italic-DZExQWkT.woff      31.58 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/home-reading-Dc-QMI-y.jpg                                162.38 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/Manrope-DIRNzeTG.ttf                                     164.70 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/about-story-Bfwe3_3q.jpg                                 177.51 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/contact-interior-2-WfBsb5.jpg                            306.38 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/journal-editorial-D2hnJ0_R.jpg                           426.33 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/wellness-interior-CSxsyf9G.jpg                           486.89 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/books-collection-BHnT1BfS.jpg                            498.75 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/CormorantGaramond-CENw2G75.ttf                         1,195.56 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/CinematicWellness-BUepLnWW.css                             4.07 kB │ gzip:  1.24 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramCard-BCo2UdUh.css                                   8.49 kB │ gzip:  2.09 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/EditorialInformation-14RRaoWh.css                          9.88 kB │ gzip:  2.40 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BlogGrid-DIhqo6ku.css                                     11.79 kB │ gzip:  2.36 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/CartItem-vKE-GPyz.css                                     12.67 kB │ gzip:  2.46 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramGrid-Bw2zoyXB.css                                  13.04 kB │ gzip:  2.59 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/EditorialCustomer-axiHu8ha.css                            14.28 kB │ gzip:  2.97 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/NotFoundPage-CG_V6fXY.css                                 14.52 kB │ gzip:  3.09 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/EditorialCommerce-CmAWJwuN.css                            15.06 kB │ gzip:  2.95 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ForgotPasswordPage-DdpiOK_7.css                           15.23 kB │ gzip:  3.36 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/LoginPage-NW7Efn6a.css                                    15.47 kB │ gzip:  3.45 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ResetPasswordPage-zbMJ3J38.css                            15.53 kB │ gzip:  3.47 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/wellness-interior-CT2xruC3.css                            16.03 kB │ gzip:  3.21 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/OrderSuccessPage-BQCtxyIe.css                             16.24 kB │ gzip:  3.16 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/RegisterPage-DYfnr66o.css                                 17.05 kB │ gzip:  3.64 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/FAQPage-Bg9HAfw0.css                                      18.48 kB │ gzip:  3.94 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/OrdersPage-DV9UyZhZ.css                                   20.05 kB │ gzip:  3.81 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BookDetailsPage-CY0BCSJ-.css                              21.05 kB │ gzip:  4.05 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/TermsPage-BnWnbSLD.css                                    21.20 kB │ gzip:  4.15 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/books-BAvgO5Nr.css                                        21.30 kB │ gzip:  4.93 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/AboutPage-5vGeCk2o.css                                    21.35 kB │ gzip:  4.05 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ContactPage-DomtUAze.css                                  21.90 kB │ gzip:  4.29 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/DeliveryReturnsPage-CDnsqoMI.css                          22.06 kB │ gzip:  4.43 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramDetailsPage-3WbZfSr7.css                           22.26 kB │ gzip:  4.00 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/PrivacyPolicyPage-CDsX0V__.css                            22.47 kB │ gzip:  4.26 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/MyProgramsPage-BVCPQgG3.css                               22.77 kB │ gzip:  4.17 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/OrderDetailsPage-CmyjPnlY.css                             22.86 kB │ gzip:  3.99 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/CartPage-CkYSd9V2.css                                     23.30 kB │ gzip:  4.40 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramsPage-CeZrrxp0.css                                 23.68 kB │ gzip:  4.40 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/blog-BMzkVx-7.css                                         24.40 kB │ gzip:  4.71 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramRegistrationPage-CTjiD7tR.css                      25.37 kB │ gzip:  4.30 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BookGrid-DfRIeSKW.css                                     25.87 kB │ gzip:  4.84 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BlogPage-B3T7Lpf4.css                                     26.23 kB │ gzip:  4.81 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ArticlePage-CiCRor4Z.css                                  27.52 kB │ gzip:  5.04 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/AccountPage-C915HPJy.css                                  28.11 kB │ gzip:  5.03 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BooksPage-CAIk243M.css                                    29.63 kB │ gzip:  5.07 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/SupportPage-BLp1tOx0.css                                  38.39 kB │ gzip:  6.42 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/MainLayout-DTnOnA2k.css                                   77.03 kB │ gzip: 13.14 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/index-BAna7yqp.css                                        78.25 kB │ gzip: 14.84 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/CheckoutPage-CFMSX9dN.css                                 87.94 kB │ gzip: 11.98 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/HomePage-BPfNs1nf.css                                    105.02 kB │ gzip: 15.01 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/wellness-interior-26_2SRIB.js                              0.06 kB │ gzip:  0.08 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/check-CEOmV97r.js                                          0.16 kB │ gzip:  0.16 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/chevron-down-COUofoRC.js                                   0.16 kB │ gzip:  0.16 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/chevron-left-B6frgxrW.js                                   0.17 kB │ gzip:  0.17 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/chevron-right-Dsq-ZRKL.js                                  0.17 kB │ gzip:  0.16 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/x-ByhUHDe0.js                                              0.19 kB │ gzip:  0.17 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/arrow-left-pfQhr3BA.js                                     0.20 kB │ gzip:  0.18 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/loader-circle-DLgdMjwE.js                                  0.20 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/clock-3-rDVk9_GY.js                                        0.20 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/clock-DgEhWuT1.js                                          0.20 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/search-D8kwrOAh.js                                         0.21 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/smartphone-CVMVpZnf.js                                     0.23 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/rotate-ccw-KNUoy0e6.js                                     0.24 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/user-round-D_coeVGC.js                                     0.24 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/info-ii_fUgl5.js                                           0.24 kB │ gzip:  0.20 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/lock-C3NxnMir.js                                           0.24 kB │ gzip:  0.22 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/circle-check-B88yGUz8.js                                   0.25 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/circle-x-BfWHCAry.js                                       0.26 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/headphones-Dh8fXnAu.js                                     0.27 kB │ gzip:  0.21 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/message-circle-DgPCsJDa.js                                 0.28 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/globe-BrlAkC3t.js                                          0.28 kB │ gzip:  0.22 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/plus-DYNuhES8.js                                           0.28 kB │ gzip:  0.19 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/credit-card-1jmVrsgg.js                                    0.28 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/grid-2x2-DNstpKhO.js                                       0.28 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/compass-DhnB7xOV.js                                        0.29 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/eye-caPvyqKY.js                                            0.29 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/heart-CCfpf8F7.js                                          0.29 kB │ gzip:  0.24 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/useCart-DI2jsZKt.js                                        0.29 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/map-pin-fbs03YRD.js                                        0.29 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/monitor-ISLbIxP0.js                                        0.29 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/circle-question-mark-BGPDQFRS.js                           0.32 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/wallet-D-vR85C_.js                                         0.32 kB │ gzip:  0.23 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/leaf-CbbvxGTD.js                                           0.34 kB │ gzip:  0.26 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/circle-exclamation-point-0V5dXXLr.js                       0.34 kB │ gzip:  0.24 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/list-D3NE44DU.js                                           0.34 kB │ gzip:  0.22 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/users-E8WkrA14.js                                          0.34 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/printer-3NTJ8m2e.js                                        0.35 kB │ gzip:  0.26 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/phone-CGRIXKgv.js                                          0.36 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/tag-CdlwVn--.js                                            0.36 kB │ gzip:  0.27 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/graduation-cap-l41qC0Bl.js                                 0.37 kB │ gzip:  0.27 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/shopping-bag-CZTg4ydt.js                                   0.38 kB │ gzip:  0.27 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/key-round-Bl27VZ4b.js                                      0.39 kB │ gzip:  0.28 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/layout-list-BhfAxOLl.js                                    0.40 kB │ gzip:  0.25 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/package-CjbohtMS.js                                        0.41 kB │ gzip:  0.28 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/file-text-D_sjgVRD.js                                      0.42 kB │ gzip:  0.28 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/truck-DWZOVxTy.js                                          0.44 kB │ gzip:  0.29 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/sliders-horizontal-B1s3HMVB.js                             0.46 kB │ gzip:  0.26 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/eye-off-zsJEfRiZ.js                                        0.47 kB │ gzip:  0.30 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/heart-handshake-DxkJy4WK.js                                0.49 kB │ gzip:  0.32 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/calendar-days-B1sbkjOV.js                                  0.53 kB │ gzip:  0.29 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/log-out-Db6UloM5.js                                        0.53 kB │ gzip:  0.34 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/receipt-CTR8qjHX.js                                        0.69 kB │ gzip:  0.31 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/store-C6CR_Xzg.js                                          0.92 kB │ gzip:  0.46 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/CinematicWellness-vsLQtvBa.js                              3.23 kB │ gzip:  1.40 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/csrf.service-m1kcT_HS.js                                   4.09 kB │ gzip:  1.64 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramCard-CIRmB3Wb.js                                    4.64 kB │ gzip:  1.82 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/CartItem-Crgf2MzT.js                                       9.87 kB │ gzip:  3.42 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BlogGrid-blrCfqUx.js                                      12.02 kB │ gzip:  4.03 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramGrid-Bbe5JJEY.js                                   12.76 kB │ gzip:  3.65 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ForgotPasswordPage-6UII1BO3.js                            13.43 kB │ gzip:  4.55 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/NotFoundPage-C8Ct7yVy.js                                  13.51 kB │ gzip:  4.36 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/usePageContent-DJrATyZ2.js                                13.59 kB │ gzip:  5.10 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BookGrid-BTQqLvtX.js                                      13.65 kB │ gzip:  4.52 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/books.service-BBz71Upx.js                                 14.02 kB │ gzip:  4.74 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/LoginPage-VBrjfnRx.js                                     15.01 kB │ gzip:  4.88 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/FAQPage-1T66Uy58.js                                       15.25 kB │ gzip:  4.56 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/AboutPage-BBdNV5pB.js                                     15.52 kB │ gzip:  4.28 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ResetPasswordPage-CXmgOTSJ.js                             16.17 kB │ gzip:  5.32 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/orders.service-BOmmJcDJ.js                                16.37 kB │ gzip:  5.81 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/OrderSuccessPage-CQsRA7QA.js                              16.63 kB │ gzip:  5.02 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/TermsPage-DffuUcOJ.js                                     17.69 kB │ gzip:  5.47 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/PrivacyPolicyPage-Cxm0BU1N.js                             18.15 kB │ gzip:  5.61 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/RegisterPage-CxdxUZ0z.js                                  18.42 kB │ gzip:  5.92 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BookDetailsPage-C8Yc48NV.js                               19.32 kB │ gzip:  5.80 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/programs.service-DnrN2qAY.js                              20.03 kB │ gzip:  6.50 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/SupportPage-D_zQgnU6.js                                   21.95 kB │ gzip:  6.45 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/CartPage-Cw-OyLoC.js                                      22.26 kB │ gzip:  6.16 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/DeliveryReturnsPage-C38x25u6.js                           22.47 kB │ gzip:  5.82 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/MyProgramsPage-cXzNwGKd.js                                22.53 kB │ gzip:  6.63 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/OrdersPage-DYXtlWgv.js                                    22.77 kB │ gzip:  6.75 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramDetailsPage-CH3_zIvq.js                            23.96 kB │ gzip:  6.62 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramsPage-BTUlsXsK.js                                  24.27 kB │ gzip:  7.33 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ContactPage-Dc2tb6hn.js                                   24.42 kB │ gzip:  7.41 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ArticlePage-7pr4ival.js                                   25.55 kB │ gzip:  7.96 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/OrderDetailsPage-BDhmDXn-.js                              26.21 kB │ gzip:  7.23 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BooksPage-BA49CJ_X.js                                     27.24 kB │ gzip:  7.58 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/BlogPage-BAtVaetj.js                                      27.95 kB │ gzip:  8.20 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/ProgramRegistrationPage-6K9X_O3y.js                       28.63 kB │ gzip:  7.80 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/content.service-BfT-zLlq.js                               36.19 kB │ gzip:  9.95 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/AccountPage-D5peO_Wc.js                                   37.29 kB │ gzip: 10.54 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/blog.service-CrY2Ca_K.js                                  39.89 kB │ gzip: 13.13 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/MainLayout-BpY7B9c1.js                                    47.46 kB │ gzip: 14.71 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/useSupport-CspDB6io.js                                    48.04 kB │ gzip: 14.20 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/HomePage-BnIGPukS.js                                      75.96 kB │ gzip: 19.32 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/createLucideIcon-DrQxlNGq.js                             121.52 kB │ gzip: 43.53 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/CheckoutPage-Ckxc_wbX.js                                 127.44 kB │ gzip: 33.21 kB
+../reports/frontend-redesign/20261206-042446-543/build-baseline/assets/index-DR5DvSyu.js                                        312.40 kB │ gzip: 95.68 kB
+
+[32m✓ built in 3.19s[39m

@@ -1,0 +1,1501 @@
+/* =========================================================
+   SUE — CUSTOMER REGISTRATION PAGE
+   ========================================================= */
+
+.sue-register-page {
+    width: 100%;
+    min-height: 720px;
+
+    padding: clamp(2rem, 5vw, 4.5rem) 0;
+
+    background: var(--color-background, #f6f2e9);
+
+    color: var(--color-text, #18201a);
+
+    font-family:
+        var(--font-body, 'DM Sans', Arial, sans-serif);
+}
+
+.sue-register-page *,
+.sue-register-page *::before,
+.sue-register-page *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   CONTAINER
+   ========================================================= */
+
+.sue-register-container {
+    width: 100%;
+    max-width: 1240px;
+
+    margin-inline: auto;
+
+    padding-inline:
+        var(--container-padding, 2rem);
+}
+
+.sue-register-home-link {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 0.55rem;
+
+    margin-bottom: 1.5rem;
+
+    color: var(--color-primary, #3b592d);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition: color 180ms ease;
+}
+
+.sue-register-home-link:hover {
+    color: var(--color-primary-dark, #1d3523);
+}
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.sue-register-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 0.9fr) minmax(0, 1.1fr);
+
+    min-height: 760px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius: 20px;
+
+    background: var(--color-surface, #ffffff);
+
+    box-shadow:
+        0 16px 45px rgba(29, 53, 35, 0.06);
+}
+
+.sue-register-layout--single {
+    grid-template-columns: minmax(0, 1fr);
+
+    max-width: 680px;
+
+    margin-inline: auto;
+}
+
+/* =========================================================
+   BRAND PANEL
+   ========================================================= */
+
+.sue-register-brand {
+    position: relative;
+
+    display: flex;
+    align-items: flex-end;
+
+    min-width: 0;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(145deg,
+            #526b46,
+            #1d3523);
+
+    color: #ffffff;
+}
+
+.sue-register-brand-image {
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.sue-register-brand-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    background:
+        linear-gradient(180deg,
+            rgba(29, 53, 35, 0.12) 0%,
+            rgba(29, 53, 35, 0.65) 45%,
+            rgba(20, 38, 25, 0.97) 100%);
+}
+
+.sue-register-brand-content {
+    width: 100%;
+
+    padding: clamp(2rem, 4vw, 3.5rem);
+}
+
+.sue-register-brand-icon {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 1.5rem;
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.1);
+}
+
+.sue-register-brand-icon svg:last-child {
+    position: absolute;
+
+    top: 8px;
+    right: 7px;
+}
+
+.sue-register-brand-eyebrow {
+    display: block;
+
+    margin-bottom: 1rem;
+
+    color: #e8e9db;
+
+    font-size: 0.72rem;
+    font-weight: 600;
+
+    letter-spacing: 0.15em;
+
+    text-transform: uppercase;
+}
+
+.sue-register-brand-content h2 {
+    max-width: 440px;
+
+    margin: 0 0 1.25rem;
+
+    color: #ffffff;
+
+    font-family:
+        var(--font-heading, Georgia, serif);
+
+    font-size:
+        clamp(2rem, 3.5vw, 3.15rem);
+
+    font-weight: 400;
+
+    line-height: 1.25;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-register-brand-content>p {
+    max-width: 420px;
+
+    margin: 0;
+
+    color: #edf0e9;
+
+    font-size: 0.95rem;
+
+    line-height: 1.85;
+}
+
+/* =========================================================
+   BRAND BENEFITS
+   ========================================================= */
+
+.sue-register-benefits {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1rem;
+
+    margin: 2rem 0 0;
+
+    padding: 1.75rem 0 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+    list-style: none;
+}
+
+.sue-register-benefits li {
+    display: flex;
+    align-items: center;
+
+    gap: 0.75rem;
+
+    color: #f0f2ec;
+
+    font-size: 0.875rem;
+
+    line-height: 1.5;
+}
+
+.sue-register-benefits svg {
+    flex-shrink: 0;
+
+    color: #c9ddbf;
+}
+
+/* =========================================================
+   REGISTRATION MAIN PANEL
+   ========================================================= */
+
+.sue-register-main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: clamp(2rem, 4vw, 3.75rem);
+
+    background:
+        var(--color-background-light, #faf8f3);
+}
+
+.sue-register-card {
+    width: 100%;
+    max-width: 490px;
+
+    margin-inline: auto;
+}
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.sue-register-heading {
+    margin-bottom: 2rem;
+}
+
+.sue-register-eyebrow {
+    display: block;
+
+    margin-bottom: 0.85rem;
+
+    color:
+        var(--color-primary, #3b592d);
+
+    font-size: 0.72rem;
+    font-weight: 700;
+
+    letter-spacing: 0.14em;
+
+    text-transform: uppercase;
+}
+
+.sue-register-heading h1,
+.sue-register-completion h1 {
+    margin: 0 0 0.9rem;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-family:
+        var(--font-heading, Georgia, serif);
+
+    font-size:
+        clamp(1.65rem, 2.8vw, 2.35rem);
+
+    font-weight: 400;
+
+    line-height: 1.35;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-register-heading p,
+.sue-register-completion>p {
+    margin: 0;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.9rem;
+
+    line-height: 1.75;
+}
+
+/* =========================================================
+   FORM STRUCTURE
+   ========================================================= */
+
+.sue-register-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.75rem;
+}
+
+.sue-register-form-section {
+    display: flex;
+    flex-direction: column;
+
+    gap: 1.15rem;
+
+    min-width: 0;
+}
+
+.sue-register-form-section h2 {
+    margin: 0;
+
+    padding-bottom: 0.8rem;
+
+    border-bottom: 1px solid var(--color-border-light, #e8e5dc);
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-family:
+        var(--font-body, 'DM Sans', Arial, sans-serif);
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.sue-register-name-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 1rem;
+}
+
+.sue-register-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.5rem;
+
+    min-width: 0;
+}
+
+.sue-register-field>label {
+    color:
+        var(--color-text, #18201a);
+
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.sue-register-required {
+    color:
+        var(--color-primary, #3b592d);
+}
+
+/* =========================================================
+   INPUTS
+   ========================================================= */
+
+.sue-register-input-wrapper {
+    display: flex;
+    align-items: center;
+
+    gap: 0.65rem;
+
+    width: 100%;
+    min-height: 50px;
+
+    padding-inline: 0.85rem;
+
+    border: 1px solid var(--color-border, #dcdcd1);
+
+    border-radius:
+        var(--radius-input, 8px);
+
+    background: #ffffff;
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.sue-register-input-wrapper>svg {
+    flex-shrink: 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+}
+
+.sue-register-input-wrapper:focus-within {
+    border-color:
+        var(--color-primary, #3b592d);
+
+    box-shadow:
+        0 0 0 3px rgba(59, 89, 45, 0.1);
+}
+
+.sue-register-input-wrapper input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+    outline: none;
+
+    background: transparent;
+
+    color:
+        var(--color-text, #18201a);
+
+    font: inherit;
+
+    font-size: 0.875rem;
+}
+
+.sue-register-input-wrapper input::placeholder {
+    color: #777d73;
+
+    opacity: 1;
+}
+
+.sue-register-input-wrapper:has(input:disabled) {
+    background: #efede7;
+
+    opacity: 0.85;
+}
+
+.sue-register-input-wrapper input:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   VALIDATION
+   ========================================================= */
+
+.sue-register-input-wrapper.has-error {
+    border-color:
+        var(--color-error, #b44242);
+}
+
+.sue-register-input-wrapper.has-error:focus-within {
+    box-shadow:
+        0 0 0 3px rgba(180, 66, 66, 0.1);
+}
+
+.sue-register-field-error {
+    display: block;
+
+    color:
+        var(--color-error, #b44242);
+
+    font-size: 0.76rem;
+
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   PASSWORD VISIBILITY
+   ========================================================= */
+
+.sue-register-password-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 32px;
+    height: 34px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 5px;
+
+    background: transparent;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.sue-register-password-toggle:hover:not(:disabled) {
+    background: #f0f2ec;
+
+    color:
+        var(--color-primary, #3b592d);
+}
+
+/* =========================================================
+   PASSWORD REQUIREMENTS
+   ========================================================= */
+
+.sue-register-password-requirements {
+    margin-top: -0.35rem;
+
+    padding: 0.9rem 1rem;
+
+    border: 1px solid #e0e5da;
+
+    border-radius: 8px;
+
+    background: #f0f2eb;
+}
+
+.sue-register-password-requirements>p {
+    margin: 0 0 0.7rem;
+
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+.sue-register-password-requirements ul {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 0.6rem 0.75rem;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.sue-register-password-requirements li {
+    display: flex;
+    align-items: center;
+
+    gap: 0.45rem;
+
+    color: #62695e;
+
+    font-size: 0.72rem;
+
+    line-height: 1.5;
+}
+
+.sue-register-requirement-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 15px;
+    height: 15px;
+
+    border: 1px solid #a9b2a3;
+
+    border-radius: 50%;
+}
+
+.sue-register-password-requirements li.is-met {
+    color: #32663e;
+}
+
+.sue-register-password-requirements li.is-met .sue-register-requirement-icon {
+    border-color: #3b592d;
+
+    background: #3b592d;
+
+    color: #ffffff;
+}
+
+.sue-register-password-match {
+    display: flex;
+    align-items: center;
+
+    gap: 0.4rem;
+
+    margin-top: -0.5rem;
+
+    color: #32663e;
+
+    font-size: 0.76rem;
+}
+
+/* =========================================================
+   CONSENT FIELDS
+   ========================================================= */
+
+.sue-register-consents {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.95rem;
+
+    padding-top: 1.25rem;
+
+    border-top: 1px solid var(--color-border-light, #e8e5dc);
+}
+
+.sue-register-consent-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.35rem;
+}
+
+.sue-register-consent-row {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 0.7rem;
+}
+
+.sue-register-consent-row input {
+    flex-shrink: 0;
+
+    width: 17px;
+    height: 17px;
+
+    margin: 2px 0 0;
+
+    accent-color:
+        var(--color-primary, #3b592d);
+
+    cursor: pointer;
+}
+
+.sue-register-consent-row input:disabled {
+    cursor: not-allowed;
+}
+
+.sue-register-consent-row label {
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.8rem;
+
+    line-height: 1.65;
+
+    cursor: pointer;
+}
+
+.sue-register-consent-row a {
+    color:
+        var(--color-primary, #3b592d);
+
+    font-weight: 600;
+
+    text-decoration: underline;
+
+    text-underline-offset: 2px;
+}
+
+.sue-register-consent-field .sue-register-field-error {
+    padding-left: 1.75rem;
+}
+
+/* =========================================================
+   PRIMARY BUTTON
+   ========================================================= */
+
+.sue-register-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.75rem;
+
+    width: 100%;
+    min-height: 52px;
+
+    padding: 0.85rem 1.25rem;
+
+    border: 1px solid var(--color-primary, #3b592d);
+
+    border-radius:
+        var(--radius-button, 8px);
+
+    background:
+        var(--color-primary, #3b592d);
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+}
+
+.sue-register-submit:hover:not(:disabled) {
+    border-color:
+        var(--color-primary-hover, #304b25);
+
+    background:
+        var(--color-primary-hover, #304b25);
+
+    color: #ffffff;
+
+    transform: translateY(-1px);
+}
+
+.sue-register-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.sue-register-submit:disabled {
+    border-color: #a9b2a3;
+
+    background: #a9b2a3;
+
+    color: #ffffff;
+
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   EXISTING ACCOUNT SECTION
+   ========================================================= */
+
+.sue-register-login {
+    margin-top: 1.75rem;
+}
+
+.sue-register-divider {
+    display: flex;
+    align-items: center;
+
+    gap: 1rem;
+
+    margin-bottom: 1.25rem;
+}
+
+.sue-register-divider span {
+    flex: 1;
+
+    height: 1px;
+
+    background:
+        var(--color-border, #dcdcd1);
+}
+
+.sue-register-divider p {
+    margin: 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    font-size: 0.8rem;
+
+    text-align: center;
+}
+
+.sue-register-login-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.75rem;
+
+    width: 100%;
+    min-height: 49px;
+
+    padding: 0.75rem 1rem;
+
+    border: 1px solid var(--color-primary, #3b592d);
+
+    border-radius:
+        var(--radius-button, 8px);
+
+    background: transparent;
+
+    color:
+        var(--color-primary, #3b592d);
+
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        background 180ms ease,
+        color 180ms ease;
+}
+
+.sue-register-login-button:hover {
+    background: #e8e9db;
+
+    color: #1d3523;
+}
+
+/* =========================================================
+   FEEDBACK MESSAGES
+   ========================================================= */
+
+.sue-register-feedback {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 0.7rem;
+
+    margin-bottom: 1.25rem;
+
+    padding: 0.9rem 1rem;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    font-size: 0.82rem;
+
+    line-height: 1.6;
+}
+
+.sue-register-feedback>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-register-feedback p {
+    margin: 0;
+
+    color: inherit;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-register-feedback--error {
+    border-color: #edc9c9;
+
+    background: #fbe9e9;
+
+    color: #963535;
+}
+
+.sue-register-feedback--success {
+    border-color: #c7ddcb;
+
+    background: #e7f2e9;
+
+    color: #32663e;
+}
+
+.sue-register-feedback--info {
+    border-color: #d4ddcf;
+
+    background: #edf1e9;
+
+    color: #465b3d;
+}
+
+/* =========================================================
+   REGISTRATION COMPLETION
+   ========================================================= */
+
+.sue-register-completion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 1rem;
+
+    padding-block: 2rem;
+
+    text-align: center;
+}
+
+.sue-register-completion-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 76px;
+    height: 76px;
+
+    margin-bottom: 0.5rem;
+
+    border-radius: 50%;
+
+    background:
+        var(--color-background-sage, #e8e9db);
+
+    color:
+        var(--color-primary, #3b592d);
+}
+
+.sue-register-completion .sue-register-eyebrow {
+    margin-bottom: 0;
+}
+
+.sue-register-completion h1 {
+    margin-bottom: 0;
+}
+
+.sue-register-verification-email {
+    color:
+        var(--color-text-heading, #1d3523);
+
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-register-completion .sue-register-submit {
+    margin-top: 1rem;
+}
+
+.sue-register-completion .sue-register-home-link {
+    margin: 0.5rem 0 0;
+}
+
+/* =========================================================
+   SECURITY NOTICE
+   ========================================================= */
+
+.sue-register-security {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 0.65rem;
+
+    margin-top: 1.75rem;
+
+    padding-top: 1.5rem;
+
+    border-top: 1px solid var(--color-border-light, #e8e5dc);
+
+    color:
+        var(--color-text-muted, #72776d);
+}
+
+.sue-register-security>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    color:
+        var(--color-secondary-dark, #526b46);
+}
+
+.sue-register-security p {
+    margin: 0;
+
+    font-size: 0.75rem;
+
+    line-height: 1.7;
+}
+
+.sue-register-security a {
+    color:
+        var(--color-primary, #3b592d);
+
+    text-decoration: underline;
+
+    text-underline-offset: 2px;
+}
+
+/* =========================================================
+   LOADING STATE
+   ========================================================= */
+
+.sue-register-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 1rem;
+
+    min-height: 350px;
+
+    color:
+        var(--color-primary, #3b592d);
+
+    text-align: center;
+}
+
+.sue-register-loading p {
+    margin: 0;
+
+    color:
+        var(--color-text-secondary, #465044);
+
+    font-size: 0.9rem;
+}
+
+.sue-register-spinner {
+    flex-shrink: 0;
+
+    animation:
+        sue-register-spin 0.85s linear infinite;
+}
+
+@keyframes sue-register-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   FOOTER NOTE
+   ========================================================= */
+
+.sue-register-footer-note {
+    margin: 1.75rem 0 0;
+
+    color:
+        var(--color-text-muted, #72776d);
+
+    font-size: 0.75rem;
+
+    letter-spacing: 0.12em;
+
+    text-align: center;
+
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-register-page button:focus-visible,
+.sue-register-page a:focus-visible,
+.sue-register-page input[type='checkbox']:focus-visible {
+    outline: 2px solid var(--color-primary, #3b592d);
+
+    outline-offset: 4px;
+}
+
+.sue-register-page button:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-register-layout {
+        grid-template-columns:
+            minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .sue-register-layout--single {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .sue-register-brand-content {
+        padding: 2rem;
+    }
+
+    .sue-register-main {
+        padding: 2rem;
+    }
+
+    .sue-register-brand-content h2 {
+        font-size: 2.2rem;
+    }
+
+    .sue-register-name-grid {
+        gap: 0.75rem;
+    }
+
+    .sue-register-name-grid .sue-register-input-wrapper>svg {
+        display: none;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-register-page {
+        min-height: auto;
+
+        padding: 1.75rem 0 2.5rem;
+    }
+
+    .sue-register-container {
+        max-width: 580px;
+
+        padding-inline: 1rem;
+    }
+
+    .sue-register-home-link {
+        margin-bottom: 1.15rem;
+    }
+
+    .sue-register-layout {
+        grid-template-columns:
+            minmax(0, 1fr);
+
+        min-height: auto;
+
+        border-radius: 14px;
+    }
+
+    .sue-register-brand {
+        min-height: 240px;
+    }
+
+    .sue-register-brand-content {
+        padding: 1.75rem;
+    }
+
+    .sue-register-brand-icon {
+        display: none;
+    }
+
+    .sue-register-brand-eyebrow {
+        margin-bottom: 0.7rem;
+
+        font-size: 0.65rem;
+    }
+
+    .sue-register-brand-content h2 {
+        max-width: 340px;
+
+        margin-bottom: 0.75rem;
+
+        font-size: 1.85rem;
+    }
+
+    .sue-register-brand-content>p {
+        font-size: 0.82rem;
+
+        line-height: 1.6;
+    }
+
+    .sue-register-benefits {
+        display: none;
+    }
+
+    .sue-register-main {
+        padding: 2rem 1.5rem;
+    }
+
+    .sue-register-heading {
+        margin-bottom: 1.75rem;
+    }
+
+    .sue-register-heading h1,
+    .sue-register-completion h1 {
+        font-size: 1.75rem;
+    }
+
+    .sue-register-input-wrapper input {
+        font-size: 16px;
+    }
+
+    .sue-register-footer-note {
+        margin-top: 1.25rem;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 420px) {
+    .sue-register-main {
+        padding: 1.5rem 1rem;
+    }
+
+    .sue-register-brand-content {
+        padding: 1.5rem;
+    }
+
+    .sue-register-brand-content h2 {
+        font-size: 1.6rem;
+    }
+
+    .sue-register-heading h1,
+    .sue-register-completion h1 {
+        font-size: 1.5rem;
+    }
+
+    .sue-register-name-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .sue-register-name-grid .sue-register-input-wrapper>svg {
+        display: block;
+    }
+
+    .sue-register-password-requirements ul {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .sue-register-divider {
+        gap: 0.65rem;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-register-page *,
+    .sue-register-page *::before,
+    .sue-register-page *::after {
+        transition: none !important;
+
+        animation: none !important;
+    }
+}
+
+/* SUE LUXURY COMMERCE 40.4R */
+.sue-register-card { border-radius: 8px; box-shadow: 0 8px 28px rgba(41,46,53,.055); }
+.sue-register-eyebrow { font-family: var(--font-body); font-weight: 700; letter-spacing: .12em; }
+.sue-register-field { font-family: var(--font-body); }
+.sue-register-heading { font-family: var(--font-heading); font-weight: 500; letter-spacing: -.025em; }
+.sue-register-layout { font-family: var(--font-body); }
+.sue-register-login-button { font-family: var(--font-body); border-radius: var(--radius-button); }
+.sue-register-page { background-color: var(--sue-ivory); font-family: var(--font-body); }
+.sue-register-submit { font-family: var(--font-body); border-radius: var(--radius-button); }
+.sue-register-page { background-color: var(--sue-ivory); }
+.sue-register-heading { font-family: var(--font-heading); font-weight: 500; letter-spacing: -.035em; }
+.sue-register-layout { border-radius: 12px; box-shadow: 0 20px 60px rgba(41,46,53,.08); }
+.sue-register-card { border-radius: 8px; }
+
+
+/* SUE LUXURY CUSTOMER EXPERIENCE 40.7.6 */
+
+.sue-register-page {
+    background-color: #FDFBF7;
+    background-image:
+        radial-gradient(
+            ellipse at top left,
+            #DCE7EF 0%,
+            transparent 48%
+        );
+    color: #292E35;
+    font-family: var(--font-body);
+}
+
+.sue-register-container {
+    max-width: 1500px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 3rem);
+}
+
+.sue-register-layout {
+    border: 1px solid #E8E5DF;
+    border-radius: 8px;
+    box-shadow: 0 24px 70px rgba(41,46,53,0.10);
+    background-color: #FFFFFF;
+}
+
+.sue-register-brand {
+    position: relative;
+    background-color: #344B60;
+    background-image:
+        url('../../assets/images/editorial/wellness-interior.jpg');
+    background-position: center;
+    background-size: cover;
+    isolation: isolate;
+}
+
+.sue-register-brand-image {
+    object-fit: cover;
+    object-position: center;
+}
+
+.sue-register-brand-overlay {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(41,46,53,0.12) 0%,
+            rgba(41,46,53,0.48) 42%,
+            rgba(41,46,53,0.92) 100%
+        );
+}
+
+.sue-register-brand-content {
+    color: #FFFFFF;
+    padding: clamp(1.75rem, 4vw, 4rem);
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+.sue-register-brand-content h1,
+.sue-register-brand-content h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 4.2vw, 4.75rem);
+    font-weight: 500;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    color: #FFFFFF;
+    text-wrap: balance;
+}
+
+.sue-register-brand-content p {
+    color: #FFFFFF;
+    line-height: 1.85;
+}
+
+.sue-register-brand-eyebrow {
+    color: #EEE7DD;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.sue-register-brand-icon {
+    background-color: rgba(255,255,255,0.15);
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.4);
+}
+
+.sue-register-main {
+    min-width: 0;
+    background-color: #FFFFFF;
+}
+
+.sue-register-card {
+    max-width: 540px;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 3.75rem);
+    border-radius: 6px;
+}
+
+.sue-register-heading h1,
+.sue-register-heading h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    color: #292E35;
+}
+
+.sue-register-heading p {
+    color: #465563;
+    line-height: 1.8;
+}
+
+.sue-register-eyebrow {
+    color: #536F86;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.sue-register-form {
+    gap: 1.25rem;
+}
+
+.sue-register-field {
+    min-width: 0;
+}
+
+.sue-register-field label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.sue-register-input-wrapper {
+    border-radius: 4px;
+}
+
+.sue-register-input-wrapper input {
+    min-height: 50px;
+    font-family: var(--font-body);
+}
+
+.sue-register-submit {
+    min-height: 52px;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: 0.025em;
+}
+
+.sue-register-security {
+    border-radius: 5px;
+    line-height: 1.75;
+}
+
+.sue-register-footer-note {
+    color: #626D78;
+    line-height: 1.75;
+}
+
+@media (max-width: 767px) {
+    .sue-register-page {
+        background-image: none;
+    }
+
+    .sue-register-container {
+        padding-inline: 0.875rem;
+    }
+
+    .sue-register-card {
+        padding: 1.25rem;
+    }
+
+    .sue-register-heading h1,
+    .sue-register-heading h2 {
+        font-size: clamp(2.2rem, 8vw, 3.1rem);
+    }
+
+    .sue-register-input-wrapper input {
+        font-size: 16px;
+    }
+}
+
+@media (forced-colors: active), print {
+    .sue-register-brand,
+    .sue-register-brand-overlay,
+    .sue-register-page {
+        background-image: none;
+    }
+}
+

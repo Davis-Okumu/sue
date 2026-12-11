@@ -1,0 +1,336 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206042102
+Username: DESKTOP-DIE4PRU\USER
+RunAs User: DESKTOP-DIE4PRU\USER
+Configuration Name: 
+Machine: DESKTOP-DIE4PRU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Program Files\Microsoft VS Code\645f29cc31\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 20952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\ved\sue\reports\frontend-redesign\20261206-042102-018\42.6-cinematic-journal.txt
+============================================================================
+SUE - STEP 42.6
+CINEMATIC JOURNAL AND IMMERSIVE READING
+============================================================================
+
+1. VERIFY COMMITTED BASELINE
+[PASS] Committed Step 42.5 manifest exists.
+[PASS] Authoritative manifest SHA256 verified.
+[PASS] Previous installation committed and compiled.
+[PASS] Original inventory: 224 files.
+[PASS] All 224 original source hashes verified.
+[PASS] Local Vite compiler exists.
+
+2. DISCOVER EXISTING JOURNAL ARCHITECTURE
+[PASS] Existing source: pages\blog\BlogPage.jsx
+[PASS] Existing source: pages\blog\BlogPage.css
+[PASS] Existing source: pages\blog\ArticlePage.jsx
+[PASS] Existing source: pages\blog\ArticlePage.css
+[PASS] Existing source: components\blog\BlogCard.jsx
+[PASS] Existing source: components\blog\BlogCard.css
+[PASS] Existing source: components\blog\BlogGrid.jsx
+[PASS] Existing source: components\blog\BlogGrid.css
+[PASS] Existing source: components\blog\BlogFilters.jsx
+[PASS] Existing source: components\blog\BlogFilters.css
+[PASS] Existing source: components\blog\EditorialJournal.css
+[PASS] Existing source: assets\images\editorial\journal-editorial.jpg
+[PASS] Actual journal classes discovered.
+  .sue-article
+  .sue-article-author-avatar
+  .sue-article-author-avatar--large
+  .sue-article-author-bio
+  .sue-article-author-bio-content
+  .sue-article-author-meta
+  .sue-article-author-role
+  .sue-article-back-link
+  .sue-article-bottom-navigation
+  .sue-article-breadcrumbs
+  .sue-article-callout
+  .sue-article-category
+  .sue-article-community
+  .sue-article-community-actions
+  .sue-article-community-icon
+  .sue-article-community-inner
+  .sue-article-container
+  .sue-article-content-unavailable
+  .sue-article-educational-notice
+  .sue-article-error
+  .sue-article-error-actions
+  .sue-article-error-icon
+  .sue-article-excerpt
+  .sue-article-eyebrow
+  .sue-article-header
+  .sue-article-image
+  .sue-article-image-fallback
+  .sue-article-image--featured
+  .sue-article-main-content
+  .sue-article-manual-copy
+  .sue-article-metadata
+  .sue-article-meta-item
+  .sue-article-meta-label
+  .sue-article-page
+  .sue-article-primary-button
+  .sue-article-prose
+  .sue-article-quote
+  .sue-article-reading-layout
+  .sue-article-reading-layout--with-sidebar
+  .sue-article-reading-progress
+  .sue-article-related
+  .sue-article-related-heading
+  .sue-article-secondary-button
+  .sue-article-share-actions
+  .sue-article-share-status
+  .sue-article-sharing
+  .sue-article-sidebar
+  .sue-article-skeleton
+  .sue-article-skeleton-body
+  .sue-article-skeleton-header
+  .sue-article-skeleton-image
+  .sue-article-tags
+  .sue-article-text-link
+  .sue-article-toc
+  .sue-article-updated
+  .sue-blog-card
+  .sue-blog-card-category
+  .sue-blog-card-content
+  .sue-blog-card-excerpt
+  .sue-blog-card-featured-badge
+  .sue-blog-card-footer
+  .sue-blog-card-image-link
+  .sue-blog-card-inline-featured
+  .sue-blog-card-media
+  .sue-blog-card-metadata
+  .sue-blog-card-meta-item
+  .sue-blog-card--no-image
+  .sue-blog-card-placeholder
+  .sue-blog-card-read-more
+  .sue-blog-card-skeleton
+  .sue-blog-card-skeleton-action
+  .sue-blog-card-skeleton-category
+  .sue-blog-card-skeleton-content
+  .sue-blog-card-skeleton-image
+  .sue-blog-card-skeleton-line
+  .sue-blog-card-skeleton-line--short
+  .sue-blog-card-skeleton-meta
+  .sue-blog-card-skeleton-title
+  .sue-blog-card-skeleton-title--short
+  .sue-blog-card-title
+  .sue-blog-filter-active-count
+  .sue-blog-filter-active-dot
+  .sue-blog-filter-count
+  .sue-blog-filter-empty-message
+  .sue-blog-filter-footer
+  .sue-blog-filter-option
+  .sue-blog-filter-option-label
+  .sue-blog-filter-options
+  .sue-blog-filter-reset-button
+  .sue-blog-filter-reset-link
+  .sue-blog-filters
+  .sue-blog-filter-search
+  .sue-blog-filter-search-section
+  .sue-blog-filter-section
+  .sue-blog-filter-section-content
+  .sue-blog-filter-section-heading
+  .sue-blog-filter-section-title
+  .sue-blog-filters-header
+  .sue-blog-filters-heading
+  .sue-blog-filter-skeleton
+  .sue-blog-filter-skeleton-row
+  .sue-blog-filter-visually-hidden
+  .sue-blog-grid
+  .sue-blog-grid-content
+  .sue-blog-grid-empty
+  .sue-blog-grid-error
+  .sue-blog-grid-filter-count
+  .sue-blog-grid-items
+  .sue-blog-grid-load-more
+  .sue-blog-grid-mobile-filters
+  .sue-blog-grid-mobile-page
+  .sue-blog-grid-page-ellipsis
+  .sue-blog-grid-page-navigation
+  .sue-blog-grid-page-number
+  .sue-blog-grid-page-numbers
+  .sue-blog-grid-pagination
+  .sue-blog-grid-primary-button
+  .sue-blog-grid-refresh-error
+  .sue-blog-grid-refreshing
+  .sue-blog-grid--refreshing
+  .sue-blog-grid-result-summary
+  .sue-blog-grid-secondary-button
+  .sue-blog-grid-sort
+  .sue-blog-grid-state-icon
+  .sue-blog-grid-state-icon--error
+  .sue-blog-grid-toolbar
+  .sue-blog-grid-toolbar-end
+  .sue-blog-grid-toolbar-start
+  .sue-blog-grid-view-toggle
+  .sue-blog-page
+  .sue-blog-page-active-filters
+  .sue-blog-page-active-label
+  .sue-blog-page-breadcrumbs
+  .sue-blog-page-catalogue
+  .sue-blog-page-catalogue-layout
+  .sue-blog-page-catalogue-layout--full
+  .sue-blog-page-clear-filters
+  .sue-blog-page-community
+  .sue-blog-page-community-actions
+  .sue-blog-page-community-content
+  .sue-blog-page-community-icon
+  .sue-blog-page-community-inner
+  .sue-blog-page-container
+  .sue-blog-page-drawer-content
+  .sue-blog-page-drawer-footer
+  .sue-blog-page-drawer-header
+  .sue-blog-page-drawer-inner
+  .sue-blog-page-eyebrow
+  .sue-blog-page-featured
+  .sue-blog-page-featured-inner
+  .sue-blog-page-featured-skeleton
+  .sue-blog-page-filter-chip
+  .sue-blog-page-filter-drawer
+  .sue-blog-page-hero
+  .sue-blog-page-hero-content
+  .sue-blog-page-hero-inner
+  .sue-blog-page-hero-media
+  .sue-blog-page-hero--with-image
+  .sue-blog-page-lookup-error
+  .sue-blog-page-notice
+  .sue-blog-page-primary-button
+  .sue-blog-page-results
+  .sue-blog-page-secondary-button
+  .sue-blog-page-section-heading
+  .sue-blog-page-sidebar
+  .sue-blog-page-visually-hidden
+  .sue-header
+  .sue-v2-contents-toggle
+  .sue-v2-featured-story
+  .sue-v2-journal-article
+  .sue-v2-journal-article-hero
+  .sue-v2-journal-card
+  .sue-v2-journal-card-footer
+  .sue-v2-journal-filters
+  .sue-v2-journal-filter-section
+  .sue-v2-journal-grid
+  .sue-v2-journal-hero
+  .sue-v2-journal-hero-fallback
+  .sue-v2-journal-image-action
+  .sue-v2-journal-page
+  .sue-v2-journal-reading-page
+  .sue-v2-journal-toc
+  .sue-v2-journal-topics
+  .sue-v2-reading-tools
+
+3. DISCOVER ARTICLE READING CONTENT
+Article body candidates:
+  .sue-article-prose
+Article card candidates:
+  .sue-blog-card
+  .sue-v2-journal-card
+Photography candidates:
+  .sue-blog-card-media
+Existing journal hero candidates:
+  .sue-blog-page-hero
+  .sue-v2-journal-hero
+
+4. CREATE PROTECTED BACKUP
+[PASS] Complete 224-file backup verified.
+
+5. PREPARE CINEMATIC JOURNAL ENGINE
+[PASS] Discovered class selectors integrated.
+
+6. PREPARE JOURNAL DESIGN SYSTEM
+
+7. GENERATE VERIFIED JOURNAL CLASS RULES
+[MATCHED] Journal hero
+  .sue-blog-page-hero
+  .sue-v2-journal-hero
+[MATCHED] Article cards
+  .sue-blog-card
+  .sue-v2-journal-card
+[MATCHED] Article photography
+  .sue-blog-card-media
+[MATCHED] Article titles
+  .sue-blog-card-title
+[MATCHED] Article descriptions
+  .sue-article-excerpt
+  .sue-blog-card-excerpt
+[MATCHED] Editorial metadata
+  .sue-article-category
+  .sue-article-eyebrow
+  .sue-blog-card-category
+[MATCHED] Journal collections
+  .sue-blog-grid
+  .sue-blog-grid-items
+  .sue-v2-journal-grid
+[MATCHED] Journal filters
+  .sue-blog-filters
+  .sue-v2-journal-filters
+[MATCHED] Related articles
+  .sue-article-related
+[MATCHED] Journal actions
+  .sue-article-primary-button
+  .sue-blog-card-read-more
+  .sue-blog-grid-primary-button
+Generated selector groups: 10
+
+8. PREPARE JOURNAL PAGE INTEGRATION
+[PASS] Original journal catalogue preserved.
+[PASS] Original article component preserved.
+[PASS] New target available: components\blog\CinematicJournal.jsx
+[PASS] New target available: components\blog\CinematicJournal.css
+
+9. INSTALL CINEMATIC JOURNAL
+[PASS] Installed: components\blog\CinematicJournal.jsx
+[PASS] Installed: components\blog\CinematicJournal.css
+[PASS] Installed: pages\blog\BlogPage.jsx
+[PASS] Installed: pages\blog\ArticlePage.jsx
+
+10. VERIFY PROTECTED SOURCE
+[PASS] All 222 protected original files unchanged.
+[PASS] Expected final inventory: 226 files.
+[PASS] Protected contract registered: components\blog\BlogCard.jsx
+[PASS] Functional source preserved: components\blog\BlogCard.jsx
+[PASS] Protected contract registered: components\blog\BlogGrid.jsx
+[PASS] Functional source preserved: components\blog\BlogGrid.jsx
+[PASS] Protected contract registered: components\blog\BlogFilters.jsx
+[PASS] Functional source preserved: components\blog\BlogFilters.jsx
+[PASS] Protected contract registered: components\blog\EditorialJournal.css
+[PASS] Functional source preserved: components\blog\EditorialJournal.css
+[PASS] Protected contract registered: routes\AppRoutes.jsx
+[PASS] Functional source preserved: routes\AppRoutes.jsx
+
+11. PRODUCTION BUILD
+
+
+[FAIL] Vite build failed: exit code 1
+
+ROLLBACK
+[PASS] Restored: pages\blog\ArticlePage.jsx
+[PASS] Restored: pages\blog\BlogPage.jsx
+[RESTORED] Removed new file: components\blog\CinematicJournal.css
+[RESTORED] Removed new file: components\blog\CinematicJournal.jsx
+
+============================================================================
+Committed: False
+Build passed: False
+Rollback failures: 0
+Browser visual approval: Pending
+Original journal and article components: Preserved
+Backend, admin and database: Untouched
+Backup: C:\ved\sue\backups\frontend-redesign\42.6-20261206-042102-018
+Report: C:\ved\sue\reports\frontend-redesign\20261206-042102-018\42.6-cinematic-journal.txt
+STEP 42.6: FAILED
+============================================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261206042123
+**********************

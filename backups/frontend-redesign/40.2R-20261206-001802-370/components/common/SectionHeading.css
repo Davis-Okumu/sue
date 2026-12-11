@@ -1,0 +1,26 @@
+
+
+/* SUE LUXURY SHARED 40.2 */
+:where(.section-heading, .sue-section-heading) {
+    font-family: var(--font-body);
+}
+
+:where(.section-heading-title, .sue-section-heading-title) {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+:where(.section-heading-subtitle, .sue-section-heading-subtitle) {
+    line-height: 1.75;
+}
+
+:where(.section-heading-eyebrow, .sue-section-heading-eyebrow) {
+    font-family: var(--font-body);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}

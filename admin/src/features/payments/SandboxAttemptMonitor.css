@@ -1,0 +1,13 @@
+.sandbox-attempt-monitor {
+    display: grid;
+    gap: 12px;
+    border: 1px solid var(--color-border, #d9e0db);
+    border-radius: 10px;
+    padding: 18px;
+    margin-block: 16px;
+}
+.sandbox-attempt-monitor h2, .sandbox-attempt-monitor p { margin: 0; }
+.sandbox-attempt-monitor button { justify-self: start; padding: 8px 12px; font: inherit; cursor: pointer; }
+.sandbox-attempt-scroll { overflow-x: auto; }
+.sandbox-attempt-scroll table { width: 100%; border-collapse: collapse; text-align: left; }
+.sandbox-attempt-scroll th, .sandbox-attempt-scroll td { padding: 8px; border-bottom: 1px solid var(--color-border, #d9e0db); }

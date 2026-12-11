@@ -1,0 +1,54 @@
+{
+    "books":  [
+                  ".sue-v2-books-hero"
+              ],
+    "programs":  [
+                     ".sue-programs-hero",
+                     ".sue-v2-programs-hero"
+                 ],
+    "journal":  [
+                    ".sue-blog-page-hero",
+                    ".sue-v2-journal-hero"
+                ],
+    "about":  [
+                  ".sue-about-hero"
+              ],
+    "contact":  [
+                    ".sue-contact-hero",
+                    ".sue-v2-info-photo-hero"
+                ],
+    "support":  [
+                    ".sue-support-hero",
+                    ".sue-v2-info-photo-hero"
+                ],
+    "faq":  [
+                ".sue-faq-hero",
+                ".sue-v2-info-document-hero"
+            ],
+    "delivery":  [
+                     ".sue-dr-hero",
+                     ".sue-v2-info-document-hero"
+                 ],
+    "privacy":  [
+                    ".sue-privacy-hero",
+                    ".sue-v2-info-document-hero"
+                ],
+    "terms":  [
+                  ".sue-terms-hero",
+                  ".sue-v2-info-document-hero"
+              ],
+    "cart":  [
+                 ".sue-cart-page-header",
+                 ".sue-cart-page-heading",
+                 ".sue-v2-cart-hero"
+             ],
+    "account":  [
+                    ".sue-account-page-header"
+                ],
+    "orders":  [
+
+               ],
+    "my-programs":  [
+                        ".sue-my-programs-hero"
+                    ]
+}

@@ -1,0 +1,451 @@
+/* =========================================================
+   SUE - CINEMATIC COMMERCE AND CUSTOMER EXPERIENCE
+   STEP 42.8
+   ========================================================= */
+
+.sue-cinematic-layout main[data-sue-commerce],
+[data-sue-commerce-drawer="true"] {
+    --commerce-paper: #f7f4ed;
+    --commerce-light: #fcfaf5;
+    --commerce-ink: #28332b;
+    --commerce-muted: #62695e;
+    --commerce-bronze: #756347;
+    --commerce-line: rgba(40, 51, 43, .17);
+
+    --commerce-serif:
+        "Libre Baskerville",
+        Georgia,
+        serif;
+
+    --commerce-sans:
+        "DM Sans",
+        Arial,
+        sans-serif;
+
+    --commerce-ease:
+        cubic-bezier(.22, 1, .36, 1);
+
+    min-width: 0;
+}
+
+/* ---------------------------------------------------------
+   GENERAL PAGE PRESENTATION
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce] {
+    color: var(--commerce-ink);
+    background-color: var(--commerce-paper);
+}
+
+.sue-cinematic-layout main[data-sue-commerce] h1 {
+    font-family: var(--commerce-serif);
+    font-size: clamp(32px, 4.6vw, 64px);
+    font-weight: 400;
+    line-height: 1.16;
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
+}
+
+.sue-cinematic-layout main[data-sue-commerce] h2 {
+    font-family: var(--commerce-serif);
+    font-size: clamp(23px, 2.5vw, 35px);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+}
+
+.sue-cinematic-layout main[data-sue-commerce] h3 {
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+[data-sue-commerce-role="hero"] {
+    padding-block: clamp(28px, 5vw, 64px);
+    border-color: var(--commerce-line);
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+[data-sue-commerce-role="hero"] p {
+    max-width: 68ch;
+    line-height: 1.8;
+}
+
+/* ---------------------------------------------------------
+   PANELS AND ORDER SUMMARIES
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce]
+[data-sue-commerce-role="panel"],
+[data-sue-commerce-drawer="true"]
+[data-sue-commerce-role="panel"] {
+    min-width: 0;
+    border-radius: 4px;
+    border-color: var(--commerce-line);
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+[data-sue-commerce-role="panel"]:focus-within {
+    border-color: var(--commerce-bronze);
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+[data-sue-commerce-role="item"] {
+    min-width: 0;
+    border-color: var(--commerce-line);
+    border-radius: 3px;
+}
+
+/* ---------------------------------------------------------
+   SHOPPING CART
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce="cart"]
+[data-sue-commerce-role="panel"] {
+    border-color: var(--commerce-line);
+}
+
+.sue-cinematic-layout main[data-sue-commerce="cart"]
+[data-sue-commerce-role="item"] {
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-cinematic-layout main[data-sue-commerce="cart"]
+    [data-sue-commerce-role="item"]:hover {
+        border-color: var(--commerce-bronze);
+    }
+}
+
+/* ---------------------------------------------------------
+   PRODUCT PHOTOGRAPHY
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce]
+[data-sue-commerce-role="media"],
+[data-sue-commerce-drawer="true"]
+[data-sue-commerce-role="media"] {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 2px;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+[data-sue-commerce-role="media"] img,
+[data-sue-commerce-drawer="true"]
+[data-sue-commerce-role="media"] img {
+    max-width: 100%;
+    transition: scale 450ms var(--commerce-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-cinematic-layout main[data-sue-commerce="cart"]
+    [data-sue-commerce-role="media"]:hover img {
+        scale: 1.025;
+    }
+}
+
+/* ---------------------------------------------------------
+   FORM PRESENTATION
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce] form {
+    min-width: 0;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+:is(
+    input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]),
+    textarea,
+    select
+) {
+    max-width: 100%;
+    border-radius: 3px;
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+:is(input, textarea, select):focus-visible {
+    outline: 2px solid var(--commerce-bronze);
+    outline-offset: 3px;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+:is(input, textarea, select)[aria-invalid="true"] {
+    outline-color: currentColor;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+textarea {
+    resize: vertical;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+label {
+    line-height: 1.6;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+button[type="submit"] {
+    min-height: 46px;
+    border-radius: 3px;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+:is(button, a, input, textarea, select):focus-visible,
+[data-sue-commerce-drawer="true"]
+:is(button, a, input):focus-visible {
+    outline: 2px solid var(--commerce-bronze);
+    outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   AUTHENTICATION
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce-group="authentication"] h1 {
+    font-size: clamp(30px, 4vw, 54px);
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="authentication"]
+[data-sue-commerce-role="panel"] {
+    border-color: var(--commerce-line);
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="authentication"]
+form {
+    position: relative;
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="authentication"]
+form :is(input, select, textarea) {
+    font-family: var(--commerce-sans);
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="authentication"]
+form button[type="submit"] {
+    min-height: 48px;
+    letter-spacing: .015em;
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="authentication"]
+p {
+    line-height: 1.75;
+}
+
+/* ---------------------------------------------------------
+   CHECKOUT
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce="checkout"] h1 {
+    font-size: clamp(32px, 4.2vw, 58px);
+}
+
+.sue-cinematic-layout main[data-sue-commerce="checkout"] h2 {
+    font-size: clamp(21px, 2.3vw, 30px);
+}
+
+.sue-cinematic-layout main[data-sue-commerce="checkout"]
+fieldset {
+    min-width: 0;
+}
+
+.sue-cinematic-layout main[data-sue-commerce="checkout"]
+legend {
+    line-height: 1.5;
+}
+
+.sue-cinematic-layout main[data-sue-commerce="checkout"]
+[data-sue-commerce-role="panel"] {
+    border-color: var(--commerce-line);
+}
+
+/*
+   Do not animate checkout panels, payment controls,
+   delivery selectors, totals or validation messages.
+*/
+
+.sue-cinematic-layout main[data-sue-commerce="checkout"]
+[data-sue-commerce-role="panel"] {
+    transition: border-color 150ms ease;
+}
+
+/* ---------------------------------------------------------
+   ORDER COMPLETION
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce="order-success"] h1 {
+    font-size: clamp(34px, 4.8vw, 66px);
+}
+
+.sue-cinematic-layout main[data-sue-commerce="order-success"] p {
+    line-height: 1.8;
+}
+
+/* ---------------------------------------------------------
+   CUSTOMER DASHBOARD
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce-group="customer"]
+[data-sue-commerce-role="navigation"] {
+    min-width: 0;
+    border-color: var(--commerce-line);
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="customer"]
+[data-sue-commerce-role="navigation"]
+:is(a, button) {
+    transition:
+        color 180ms ease,
+        background-color 180ms ease;
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="customer"]
+[data-sue-commerce-role="navigation"]
+a[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="customer"]
+[data-sue-commerce-role="panel"] h3 {
+    font-family: var(--commerce-serif);
+    font-weight: 400;
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="customer"]
+table {
+    font-variant-numeric: tabular-nums;
+}
+
+.sue-cinematic-layout main[data-sue-commerce-group="customer"]
+:is(td, th) {
+    line-height: 1.6;
+}
+
+.sue-cinematic-layout main[data-sue-commerce="my-programs"]
+[data-sue-commerce-role="media"] img {
+    max-width: 100%;
+}
+
+/* ---------------------------------------------------------
+   CART DRAWER
+   --------------------------------------------------------- */
+
+[data-sue-commerce-drawer="true"] {
+    font-family: var(--commerce-sans);
+}
+
+[data-sue-commerce-drawer="true"] h2 {
+    font-family: var(--commerce-serif);
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 400;
+    line-height: 1.35;
+}
+
+[data-sue-commerce-drawer="true"] h3 {
+    line-height: 1.45;
+}
+
+[data-sue-commerce-drawer="true"] img {
+    max-width: 100%;
+}
+
+/*
+   Preserve existing drawer positioning, stacking order,
+   focus trap, portal, dismissal and scroll-lock behaviour.
+*/
+
+/* ---------------------------------------------------------
+   RESPONSIVE AND ACCESSIBLE PRESENTATION
+   --------------------------------------------------------- */
+
+.sue-cinematic-layout main[data-sue-commerce] img {
+    max-width: 100%;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+:is(button, a)[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+.sue-cinematic-layout main[data-sue-commerce]
+button:disabled {
+    cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+    .sue-cinematic-layout main[data-sue-commerce] h1 {
+        font-size: clamp(30px, 7.5vw, 44px);
+        letter-spacing: -.03em;
+    }
+
+    .sue-cinematic-layout main[data-sue-commerce] h2 {
+        font-size: clamp(22px, 5vw, 30px);
+    }
+
+    .sue-cinematic-layout main[data-sue-commerce]
+    [data-sue-commerce-role="hero"] {
+        padding-block: 28px;
+    }
+
+    .sue-cinematic-layout main[data-sue-commerce]
+    :is(input, select, textarea) {
+        font-size: 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-cinematic-layout main[data-sue-commerce]
+    [data-sue-commerce-role],
+    .sue-cinematic-layout main[data-sue-commerce]
+    [data-sue-commerce-role="media"] img,
+    [data-sue-commerce-drawer="true"]
+    [data-sue-commerce-role="media"] img {
+        transition: none !important;
+        scale: none !important;
+    }
+}
+
+@media print {
+    .sue-cinematic-layout main[data-sue-commerce] {
+        color: #000;
+        background: #fff;
+    }
+}
+/* Verified component selectors */
+.sue-cinematic-layout main[data-sue-commerce="cart"] .sue-cart-information-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="cart"] .sue-cart-items-panel { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="cart"] .sue-cart-order-summary { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="cart"] .sue-cart-summary-panel { min-width: 0; }
+[data-sue-commerce-drawer="true"] .sue-cart-drawer-summary { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="checkout"] .sue-checkout-order-summary { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="checkout"] .sue-checkout-panel { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="order-success"] .sue-order-success-panel { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="login"] .sue-login-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="login"] .sue-v2-auth-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="register"] .sue-register-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="register"] .sue-v2-auth-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="forgot-password"] .sue-forgot-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="forgot-password"] .sue-v2-auth-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="reset-password"] .sue-reset-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="reset-password"] .sue-v2-auth-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="account"] .sue-account-panel { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="account"] .sue-account-quick-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="account"] .sue-account-unavailable-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="orders"] .sue-orders-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="orders"] .sue-orders-filter-panel { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="order-details"] .sue-order-details-panel { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="order-details"] .sue-order-summary { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="my-programs"] .sue-my-programs-card { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="my-programs"] .sue-my-programs-summary { min-width: 0; }
+.sue-cinematic-layout main[data-sue-commerce="my-programs"] .sue-my-programs-summary-card { min-width: 0; }

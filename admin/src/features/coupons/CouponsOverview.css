@@ -1,0 +1,27 @@
+.coupon-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 14px;
+}
+
+.coupon-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.coupon-stat span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.coupon-stat strong {
+    color: #172b29;
+    font-size: 26px;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}

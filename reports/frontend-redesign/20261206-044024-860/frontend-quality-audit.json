@@ -1,0 +1,1785 @@
+{
+    "project":  "SUE",
+    "step":  "42.9",
+    "createdAt":  "2026-12-06T04:40:48.4355200+03:00",
+    "sourceFiles":  231,
+    "protectedOriginalFiles":  228,
+    "changedFiles":  [
+                         "components\\programs\\CinematicWellness.jsx",
+                         "components\\layout\\EditorialImageReliability.jsx",
+                         "components\\layout\\MainLayout.jsx"
+                     ],
+    "images":  [
+                   {
+                       "path":  "assets\\images\\editorial\\home-reading.jpg",
+                       "width":  1920,
+                       "height":  1280,
+                       "bytes":  162389
+                   },
+                   {
+                       "path":  "assets\\images\\editorial\\books-collection.jpg",
+                       "width":  1920,
+                       "height":  2880,
+                       "bytes":  498753
+                   },
+                   {
+                       "path":  "assets\\images\\editorial\\wellness-interior.jpg",
+                       "width":  1920,
+                       "height":  1440,
+                       "bytes":  486892
+                   },
+                   {
+                       "path":  "assets\\images\\editorial\\journal-editorial.jpg",
+                       "width":  1920,
+                       "height":  1285,
+                       "bytes":  426339
+                   },
+                   {
+                       "path":  "assets\\images\\editorial\\about-story.jpg",
+                       "width":  1920,
+                       "height":  1281,
+                       "bytes":  177518
+                   },
+                   {
+                       "path":  "assets\\images\\editorial\\contact-interior.jpg",
+                       "width":  1920,
+                       "height":  1281,
+                       "bytes":  306384
+                   }
+               ],
+    "stylesheets":  [
+                        {
+                            "path":  "App.css",
+                            "bytes":  10362,
+                            "kilobytes":  10.12,
+                            "sha256":  "C34D1E20700ED5F8B49AA63A76A5AD97EF43AE96D29BD68A08797B1B08207ACC"
+                        },
+                        {
+                            "path":  "index.css",
+                            "bytes":  13117,
+                            "kilobytes":  12.81,
+                            "sha256":  "7478FA2209197BC823602E8CC8D1F7E24D426BA6C305CBE874487272C0C4BC09"
+                        },
+                        {
+                            "path":  "components\\blog\\BlogCard.css",
+                            "bytes":  17306,
+                            "kilobytes":  16.9,
+                            "sha256":  "4DF8B66A7C68DCEA94159D7889FB6D27E125FE393E70A2A3F61E6713EB64E6E9"
+                        },
+                        {
+                            "path":  "components\\blog\\BlogFilters.css",
+                            "bytes":  15233,
+                            "kilobytes":  14.88,
+                            "sha256":  "4A92CC09C467C694F561D11535A2B4A166A554CF78FC3F00B430C55AA5E6895A"
+                        },
+                        {
+                            "path":  "components\\blog\\BlogGrid.css",
+                            "bytes":  19470,
+                            "kilobytes":  19.01,
+                            "sha256":  "52C6FB055D1003CCABE5487BEFC76906D69F5061422D27FFFE4B075EF01121A1"
+                        },
+                        {
+                            "path":  "components\\blog\\CinematicJournal.css",
+                            "bytes":  10772,
+                            "kilobytes":  10.52,
+                            "sha256":  "4FF5E29F1C957CEA96A3AF2956123C513EA348284AE9DD9E9CFFDAA1A3C6B9DF"
+                        },
+                        {
+                            "path":  "components\\blog\\EditorialJournal.css",
+                            "bytes":  14322,
+                            "kilobytes":  13.99,
+                            "sha256":  "CA36E3A3A7EF21AABB14E625CD75C430A35FBD6E3D759464CA5583B79BC4EA60"
+                        },
+                        {
+                            "path":  "components\\books\\BookCard.css",
+                            "bytes":  17705,
+                            "kilobytes":  17.29,
+                            "sha256":  "28CB835D790319D94F1BCBC7A5047FAB2C63F7634420A4A7D778E1B9B90F8D92"
+                        },
+                        {
+                            "path":  "components\\books\\BookFilters.css",
+                            "bytes":  26776,
+                            "kilobytes":  26.15,
+                            "sha256":  "FF9D8AB119FA938B2C1B6CA241B22DD0E704C13E36709AA7823648625E765921"
+                        },
+                        {
+                            "path":  "components\\books\\BookGrid.css",
+                            "bytes":  25556,
+                            "kilobytes":  24.96,
+                            "sha256":  "8B4B49D0A97A85699E9CCB3079F5DA984B7EB9642171C77BB7A3997840261ABA"
+                        },
+                        {
+                            "path":  "components\\books\\CinematicBookMotion.css",
+                            "bytes":  624,
+                            "kilobytes":  0.61,
+                            "sha256":  "B29B39B2CB851B33D8547073CC6DC9B20B227D328B1B84C30FBA2A65F69D3297"
+                        },
+                        {
+                            "path":  "components\\books\\CinematicBooks.css",
+                            "bytes":  14822,
+                            "kilobytes":  14.47,
+                            "sha256":  "C397DE134FE26828F864171FAD57CE04E924CA0CB1948B9DBE066CFC9E6F5162"
+                        },
+                        {
+                            "path":  "components\\books\\EditorialBooks.css",
+                            "bytes":  12484,
+                            "kilobytes":  12.19,
+                            "sha256":  "BC07B74B393D2655EE140A122F4DE70AC5C5719280521D2007F35C0BF1572778"
+                        },
+                        {
+                            "path":  "components\\cart\\CartDrawer.css",
+                            "bytes":  22336,
+                            "kilobytes":  21.81,
+                            "sha256":  "F2B8D304A06E80E9BD62EE3857A44AE4918F2BA1955735BC5D106D2DC4FE8E6E"
+                        },
+                        {
+                            "path":  "components\\cart\\CartItem.css",
+                            "bytes":  20738,
+                            "kilobytes":  20.25,
+                            "sha256":  "DE3C137054518C879C2433242A9E1DE44A0F4F08450E90B2C3B0806F176C12EF"
+                        },
+                        {
+                            "path":  "components\\checkout\\CheckoutCard.css",
+                            "bytes":  12919,
+                            "kilobytes":  12.62,
+                            "sha256":  "E906B62A3F7A5408E4E26EB1196AFB2A65548BCC185904F50997F50A0F95B350"
+                        },
+                        {
+                            "path":  "components\\checkout\\CheckoutDelivery.css",
+                            "bytes":  28220,
+                            "kilobytes":  27.56,
+                            "sha256":  "F26E179CDF1395C61814BE358834C42CA0F8142F4E248293EB70AA9164FEB32C"
+                        },
+                        {
+                            "path":  "components\\checkout\\CheckoutInformation.css",
+                            "bytes":  18400,
+                            "kilobytes":  17.97,
+                            "sha256":  "6405105A738B62ABBE096F9945E385FEB8E22DAC95789CAD07580467DDE2EDE6"
+                        },
+                        {
+                            "path":  "components\\checkout\\CheckoutMpesa.css",
+                            "bytes":  18759,
+                            "kilobytes":  18.32,
+                            "sha256":  "905C256722BF7AB7A691D23D5E8ED43D95BAEC0DA3A0F4187F9F9161B670307C"
+                        },
+                        {
+                            "path":  "components\\checkout\\CheckoutPayment.css",
+                            "bytes":  24053,
+                            "kilobytes":  23.49,
+                            "sha256":  "9B8F736442304ED2F89216D428DC39AA0AC012A2B0E070EC795B20BAE2E6376D"
+                        },
+                        {
+                            "path":  "components\\checkout\\CheckoutPaymentStatus.css",
+                            "bytes":  14974,
+                            "kilobytes":  14.62,
+                            "sha256":  "7A791C88557FD0E26C40EC5FA34CA6C822DFF61C76B9F2FE858885930F92E06E"
+                        },
+                        {
+                            "path":  "components\\checkout\\CheckoutReview.css",
+                            "bytes":  29801,
+                            "kilobytes":  29.1,
+                            "sha256":  "88467664EEB4C674D00F4D3DFC44A0B4DD982DD4F22CB086983B2974A43992FD"
+                        },
+                        {
+                            "path":  "components\\checkout\\CheckoutSummary.css",
+                            "bytes":  23506,
+                            "kilobytes":  22.96,
+                            "sha256":  "4E68602F86F0A8B713A827A83262267C238DD6A4CF7D5E53B983F282ED66E80D"
+                        },
+                        {
+                            "path":  "components\\checkout\\EditorialCommerce.css",
+                            "bytes":  17070,
+                            "kilobytes":  16.67,
+                            "sha256":  "F3F463FFB3E29C51873864D70EC0D26595BF02972E2E46BC4D467E822A512163"
+                        },
+                        {
+                            "path":  "components\\checkout\\SandboxOrderPayment.css",
+                            "bytes":  1127,
+                            "kilobytes":  1.1,
+                            "sha256":  "A64DFB887DB2DE06D744C18482C54D8ADDEE6BA4081A008394F80B61D150E458"
+                        },
+                        {
+                            "path":  "components\\common\\Button.css",
+                            "bytes":  0,
+                            "kilobytes":  0,
+                            "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                        },
+                        {
+                            "path":  "components\\common\\EmptyState.css",
+                            "bytes":  0,
+                            "kilobytes":  0,
+                            "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                        },
+                        {
+                            "path":  "components\\common\\LoadingSpinner.css",
+                            "bytes":  0,
+                            "kilobytes":  0,
+                            "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                        },
+                        {
+                            "path":  "components\\common\\Logo.css",
+                            "bytes":  10496,
+                            "kilobytes":  10.25,
+                            "sha256":  "3028BD2B2DA511823ACED977F6AF2AAAA39D90AE5B597A7C81B3230031BD88DB"
+                        },
+                        {
+                            "path":  "components\\common\\SearchOverlay.css",
+                            "bytes":  0,
+                            "kilobytes":  0,
+                            "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                        },
+                        {
+                            "path":  "components\\common\\SectionHeading.css",
+                            "bytes":  0,
+                            "kilobytes":  0,
+                            "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+                        },
+                        {
+                            "path":  "components\\home\\AboutPreview.css",
+                            "bytes":  22487,
+                            "kilobytes":  21.96,
+                            "sha256":  "D1EEE27779195D96D8FE68F8A091D7024C1278013BED38D11CDF0A429474D504"
+                        },
+                        {
+                            "path":  "components\\home\\BenefitsSection.css",
+                            "bytes":  17882,
+                            "kilobytes":  17.46,
+                            "sha256":  "7520E55811C14E20E12C9E878C281358C3E86FF584288EF530C9563E412034E1"
+                        },
+                        {
+                            "path":  "components\\home\\CinematicHero.css",
+                            "bytes":  843,
+                            "kilobytes":  0.82,
+                            "sha256":  "5E832123B5BF29DF49CD892DDA1A50CDE91B90CBE3B748848B2D8FBACCC9CACA"
+                        },
+                        {
+                            "path":  "components\\home\\CinematicHome.css",
+                            "bytes":  5616,
+                            "kilobytes":  5.48,
+                            "sha256":  "F82C43177E6345843A7C9DA58FB950E9B409E9F7D31AFADC4230C355466053A7"
+                        },
+                        {
+                            "path":  "components\\home\\EditorialHome.css",
+                            "bytes":  7434,
+                            "kilobytes":  7.26,
+                            "sha256":  "AA23694FC658E732BD8F794FF17D5A92F0A32A34DE0BF9A4367B7643450862D7"
+                        },
+                        {
+                            "path":  "components\\home\\FeaturedBooks.css",
+                            "bytes":  24740,
+                            "kilobytes":  24.16,
+                            "sha256":  "C138DD5BE53EF2DA1087A07F3186E5B7E58D7534FEC56E21C3F4996E58F16893"
+                        },
+                        {
+                            "path":  "components\\home\\HeroSection.css",
+                            "bytes":  28057,
+                            "kilobytes":  27.4,
+                            "sha256":  "6A50ACA0FBC34E788A3346A0C06FE2B0B8873A2F7963F95FA6F4A25E4405B897"
+                        },
+                        {
+                            "path":  "components\\home\\HeroV2.css",
+                            "bytes":  3777,
+                            "kilobytes":  3.69,
+                            "sha256":  "A9B30DCA5CCAE58A66BB740789BD8DBE97204B3BE5C84BE6CCCB75D0657336CF"
+                        },
+                        {
+                            "path":  "components\\home\\LatestBlog.css",
+                            "bytes":  19193,
+                            "kilobytes":  18.74,
+                            "sha256":  "777B3284FE475E8D3C874FDB8BC20A86CD9F6DC35AA3E38A0C16245B4E62E78C"
+                        },
+                        {
+                            "path":  "components\\home\\Newsletter.css",
+                            "bytes":  25712,
+                            "kilobytes":  25.11,
+                            "sha256":  "16DCEFFAB49E88A5D5DB6C75A0DFA82EB22D8649DA4D1904CEE65A2F35021C95"
+                        },
+                        {
+                            "path":  "components\\home\\WellnessPrograms.css",
+                            "bytes":  22704,
+                            "kilobytes":  22.17,
+                            "sha256":  "872F408A99F23DF2B805F80EEB9C3F64AB678C91818808704D7CA4350C701818"
+                        },
+                        {
+                            "path":  "components\\layout\\CinematicCommerce.css",
+                            "bytes":  13454,
+                            "kilobytes":  13.14,
+                            "sha256":  "0A6FB863A468682A4DDED8A8B08C66EEDD5782C265792343D7D55BD189A90D82"
+                        },
+                        {
+                            "path":  "components\\layout\\CinematicInformation.css",
+                            "bytes":  12706,
+                            "kilobytes":  12.41,
+                            "sha256":  "7AFB88518685C45BC2D308E9F40B4D55DB34D8357619C0F69F7B25A51462618D"
+                        },
+                        {
+                            "path":  "components\\layout\\CinematicLayout.css",
+                            "bytes":  9976,
+                            "kilobytes":  9.74,
+                            "sha256":  "53079969699E16793FDF05831F29E07662CFFF9D90B8A395798F36054490FA36"
+                        },
+                        {
+                            "path":  "components\\layout\\CinematicMotion.css",
+                            "bytes":  592,
+                            "kilobytes":  0.58,
+                            "sha256":  "28C2FCE5180139C5311C6A410CDBA0A7BDE9254684E5E81EC8A00567E5D6D94A"
+                        },
+                        {
+                            "path":  "components\\layout\\EditorialLayout.css",
+                            "bytes":  12250,
+                            "kilobytes":  11.96,
+                            "sha256":  "B281469C8F808011FA8F815DCCE12D0876AF9576D08D35EB0C4DFEA5E16356E8"
+                        },
+                        {
+                            "path":  "components\\layout\\EditorialMotion.css",
+                            "bytes":  3080,
+                            "kilobytes":  3.01,
+                            "sha256":  "7CCE0D036344DADD6CA3506B2F3B2EB9AB011E70EDE412CE57381F10268738F8"
+                        },
+                        {
+                            "path":  "components\\layout\\Footer.css",
+                            "bytes":  25391,
+                            "kilobytes":  24.8,
+                            "sha256":  "45CB0B06763FC1FA4DD603F5D4AC755D3C458AD4875586C28BB7AB486900C49A"
+                        },
+                        {
+                            "path":  "components\\layout\\Header.css",
+                            "bytes":  35918,
+                            "kilobytes":  35.08,
+                            "sha256":  "1274861D6C4CBDC076BC318EB29D43F17AB6CD84CBDB7DF9AD7EBB9CAA4E892E"
+                        },
+                        {
+                            "path":  "components\\layout\\MainLayout.css",
+                            "bytes":  7558,
+                            "kilobytes":  7.38,
+                            "sha256":  "875A79DF9A9AACA88DD31227CE6EC2C64A9EC48008951A1B269DC2F30B43AD4C"
+                        },
+                        {
+                            "path":  "components\\orders\\OrderTracking.css",
+                            "bytes":  11803,
+                            "kilobytes":  11.53,
+                            "sha256":  "2865636CDE3078055355D540F0C3B94BBA2BA69D3856837CFCE833E08B1B9D36"
+                        },
+                        {
+                            "path":  "components\\orders\\RecentOrders.css",
+                            "bytes":  7673,
+                            "kilobytes":  7.49,
+                            "sha256":  "4229061EC2FD5A7514A11983686A2408552849C95B3582C4C74842AE0DF7F8F0"
+                        },
+                        {
+                            "path":  "components\\programs\\CinematicWellness.css",
+                            "bytes":  5360,
+                            "kilobytes":  5.23,
+                            "sha256":  "7E9C4530D389100FCDA62096B2DDBC4AFCE47539FE9099517ACFEFB33F161865"
+                        },
+                        {
+                            "path":  "components\\programs\\EditorialPrograms.css",
+                            "bytes":  16778,
+                            "kilobytes":  16.38,
+                            "sha256":  "D23FD55DD8B4D65860F0DE7B203908347D761828165E6022B231C8B4FB78CC37"
+                        },
+                        {
+                            "path":  "components\\programs\\ProgramCard.css",
+                            "bytes":  16280,
+                            "kilobytes":  15.9,
+                            "sha256":  "BAFBA87EE4209F60B0D92DA51DBFAE7106AF685BE47910B8FE25228022BDAC7E"
+                        },
+                        {
+                            "path":  "components\\programs\\ProgramFilters.css",
+                            "bytes":  12447,
+                            "kilobytes":  12.16,
+                            "sha256":  "E0DB93AE3ADF4E71F0C38DC6284D537E2D4C0D86D06E2532D15837CB35CEB26F"
+                        },
+                        {
+                            "path":  "components\\programs\\ProgramGrid.css",
+                            "bytes":  22016,
+                            "kilobytes":  21.5,
+                            "sha256":  "54DD67653B39B6C29F0F0B7F3B92E78D766EA21A27AB56C286750ED796DD367D"
+                        },
+                        {
+                            "path":  "pages\\about\\AboutPage.css",
+                            "bytes":  32689,
+                            "kilobytes":  31.92,
+                            "sha256":  "347A050B3BA2B6C83F4ABBB7124EFA8FE1479433C4FA7B9FD424F3E6C34C5824"
+                        },
+                        {
+                            "path":  "pages\\account\\AccountPage.css",
+                            "bytes":  37633,
+                            "kilobytes":  36.75,
+                            "sha256":  "25204DB7A0D937A54628690ADCEB2F6AF3952EDF36D654360B5FD411E408216A"
+                        },
+                        {
+                            "path":  "pages\\account\\EditorialCustomer.css",
+                            "bytes":  16452,
+                            "kilobytes":  16.07,
+                            "sha256":  "34A34B8A2EF5DB805D5E89E50B8CD230264A47FFFD2CD99088FF2B5C29011758"
+                        },
+                        {
+                            "path":  "pages\\account\\MyProgramsPage.css",
+                            "bytes":  34860,
+                            "kilobytes":  34.04,
+                            "sha256":  "76CDF1DDAD79741513E8D34F0F8668902C74A45352675D100E0ABB9499922CBD"
+                        },
+                        {
+                            "path":  "pages\\account\\OrderDetailsPage.css",
+                            "bytes":  19351,
+                            "kilobytes":  18.9,
+                            "sha256":  "F7B1E6AD5F22F694FCA4009B2ED719429FA0BFE4FB5BDBECFB3D5380C4DC30D9"
+                        },
+                        {
+                            "path":  "pages\\account\\OrdersPage.css",
+                            "bytes":  31761,
+                            "kilobytes":  31.02,
+                            "sha256":  "C82FF9DE9E751712522A78B429894EED4BF720B4109251AE0888382357C28B79"
+                        },
+                        {
+                            "path":  "pages\\auth\\ForgotPasswordPage.css",
+                            "bytes":  26673,
+                            "kilobytes":  26.05,
+                            "sha256":  "A8188B61ABE1FB9020D622BD6A7D77A50F931F9151CC00BC5360D25346CD877F"
+                        },
+                        {
+                            "path":  "pages\\auth\\LoginPage.css",
+                            "bytes":  26329,
+                            "kilobytes":  25.71,
+                            "sha256":  "B9B0BEE7737030625F0838577F9870546355D3FB443ABF702DFDAB6750D4DEA1"
+                        },
+                        {
+                            "path":  "pages\\auth\\RegisterPage.css",
+                            "bytes":  28479,
+                            "kilobytes":  27.81,
+                            "sha256":  "301E74A22652BB6A719B86B429F4424D7788C31454309D106C2A84EE7B3E6AAA"
+                        },
+                        {
+                            "path":  "pages\\auth\\ResetPasswordPage.css",
+                            "bytes":  26938,
+                            "kilobytes":  26.31,
+                            "sha256":  "0F1F88607B1EF308B173C233661F18E6A81C91F86FED392D298F2A79B27D0435"
+                        },
+                        {
+                            "path":  "pages\\blog\\ArticlePage.css",
+                            "bytes":  42421,
+                            "kilobytes":  41.43,
+                            "sha256":  "B8338E6872F88DFDE83D770B2F950EAC93D6B78262A18591EF1121BFFDF71C97"
+                        },
+                        {
+                            "path":  "pages\\blog\\BlogPage.css",
+                            "bytes":  27929,
+                            "kilobytes":  27.27,
+                            "sha256":  "42F6D2C117ABE5BE7F46C15D76DBEDD948EEDB837DD3E59400FF5A56BCC5BB7E"
+                        },
+                        {
+                            "path":  "pages\\books\\BookDetailsPage.css",
+                            "bytes":  33906,
+                            "kilobytes":  33.11,
+                            "sha256":  "FAF948B2FF3A51D33152BCDB80BC6744CBC3E0735705324B6ADDC42748ACDC44"
+                        },
+                        {
+                            "path":  "pages\\books\\BooksPage.css",
+                            "bytes":  24100,
+                            "kilobytes":  23.54,
+                            "sha256":  "859602D8B79DB352FF34D1556470EEE9DD8F0C43164B89DC4C71345BCB569394"
+                        },
+                        {
+                            "path":  "pages\\cart\\CartPage.css",
+                            "bytes":  37911,
+                            "kilobytes":  37.02,
+                            "sha256":  "35000D062609F632916538E868A71255C844E8A8AD7A1A96F9F15E5CF84C547F"
+                        },
+                        {
+                            "path":  "pages\\checkout\\CheckoutPage.css",
+                            "bytes":  21885,
+                            "kilobytes":  21.37,
+                            "sha256":  "AFC7269A366CC0860DED48A1475478F7F298273825D9A7017C5410752C6126FB"
+                        },
+                        {
+                            "path":  "pages\\checkout\\OrderSuccessPage.css",
+                            "bytes":  25584,
+                            "kilobytes":  24.98,
+                            "sha256":  "74630621A9CA696F96922D6D78B1ABF30BBA01D5FCC8F653D06AF2189E841751"
+                        },
+                        {
+                            "path":  "pages\\contact\\ContactPage.css",
+                            "bytes":  34181,
+                            "kilobytes":  33.38,
+                            "sha256":  "243D5F6CF7C5FE6EBC4C1CDC534258A5BA20DCA2CA314EFE98944FB44B813A0E"
+                        },
+                        {
+                            "path":  "pages\\errors\\NotFoundPage.css",
+                            "bytes":  22773,
+                            "kilobytes":  22.24,
+                            "sha256":  "E6AF70EDD5826D4C15524D84C5394809AA4D393C587D0496A475CFB2655D7EFA"
+                        },
+                        {
+                            "path":  "pages\\home\\HomePage.css",
+                            "bytes":  16622,
+                            "kilobytes":  16.23,
+                            "sha256":  "2099FBCA765ACEAD593F14751C189E95151E68D04161D8A461744FE07D7C2B17"
+                        },
+                        {
+                            "path":  "pages\\information\\DeliveryReturnsPage.css",
+                            "bytes":  34514,
+                            "kilobytes":  33.71,
+                            "sha256":  "1DD0B137AF14A8E97A7664C3728423C507DF3D85DEDBCEB05E305C160E5B815B"
+                        },
+                        {
+                            "path":  "pages\\information\\EditorialFinish.css",
+                            "bytes":  8583,
+                            "kilobytes":  8.38,
+                            "sha256":  "C20C91990E4D8F08B54F9F83A4A3CFBF4570A10EF9CFBBFA0A086C95D4130BCE"
+                        },
+                        {
+                            "path":  "pages\\information\\EditorialInformation.css",
+                            "bytes":  11567,
+                            "kilobytes":  11.3,
+                            "sha256":  "0179082FBA1B1F83E655C8B0D9D7378AD91264A9D58D584053F7CEB1FA947E66"
+                        },
+                        {
+                            "path":  "pages\\information\\FAQPage.css",
+                            "bytes":  30441,
+                            "kilobytes":  29.73,
+                            "sha256":  "008092BAA023D722DB4CE5C99C573D509151B2578A00CFC1E24B31B4948C0C49"
+                        },
+                        {
+                            "path":  "pages\\information\\PrivacyPolicyPage.css",
+                            "bytes":  35122,
+                            "kilobytes":  34.3,
+                            "sha256":  "06C626C253062C039D01082490D62F944A4903BDE5F03FFBD2897CF39E42AF6D"
+                        },
+                        {
+                            "path":  "pages\\information\\TermsPage.css",
+                            "bytes":  34129,
+                            "kilobytes":  33.33,
+                            "sha256":  "F74EEBEEC6344274AD85DCD9278FB24B1FDC319949496E75F18E83DFB0576084"
+                        },
+                        {
+                            "path":  "pages\\newsletter\\NewsletterActionPage.css",
+                            "bytes":  9997,
+                            "kilobytes":  9.76,
+                            "sha256":  "1AA257A260B199B08E09AF08EA41D4B0650FB5A01EDC294C37065FE342EC0E23"
+                        },
+                        {
+                            "path":  "pages\\programs\\ProgramDetailsPage.css",
+                            "bytes":  34866,
+                            "kilobytes":  34.05,
+                            "sha256":  "2D50C9D15B29CB8E502755FF9F219A08DEAA3501A1B8E501B307D07E96E9B83C"
+                        },
+                        {
+                            "path":  "pages\\programs\\ProgramRegistrationPage.css",
+                            "bytes":  38371,
+                            "kilobytes":  37.47,
+                            "sha256":  "1B25D5EC0BD7F25D48C50218A51919EA1A0741A85399C1C1159CFDF01DB5B662"
+                        },
+                        {
+                            "path":  "pages\\programs\\ProgramsPage.css",
+                            "bytes":  28155,
+                            "kilobytes":  27.5,
+                            "sha256":  "1F1BF17817378163D87A2B4846B71B31DF80D3C6C8F0E94AAC9F9BD5D8EFBC90"
+                        },
+                        {
+                            "path":  "pages\\support\\SupportPage.css",
+                            "bytes":  59286,
+                            "kilobytes":  57.9,
+                            "sha256":  "6B6622FBC13BA8992DAEFB1422878192F9ACC304EEBF397CB53F1262A1B72581"
+                        },
+                        {
+                            "path":  "styles\\reset.css",
+                            "bytes":  9746,
+                            "kilobytes":  9.52,
+                            "sha256":  "BBF6336F7CE815B839D94FA78266E20EA72DD796491A9E0D040BBDEA8834256A"
+                        },
+                        {
+                            "path":  "styles\\typography.css",
+                            "bytes":  22164,
+                            "kilobytes":  21.64,
+                            "sha256":  "A11B74BD1CF79A4139ECF531111B85C58EBAE67658671F4386060EC72A890551"
+                        },
+                        {
+                            "path":  "styles\\utilities.css",
+                            "bytes":  30117,
+                            "kilobytes":  29.41,
+                            "sha256":  "51CE03654D069A36A747394EEC47483994361BBB5D201627C5AF382B4BE29A1F"
+                        },
+                        {
+                            "path":  "styles\\variables.css",
+                            "bytes":  13878,
+                            "kilobytes":  13.55,
+                            "sha256":  "96FAD4D97AD4ADDA34AC8FE7EB4543B7E95D001681880C7A9A33E0EB7F3A017C"
+                        }
+                    ],
+    "duplicateStylesheets":  [
+                                 {
+                                     "sha256":  "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+                                     "files":  [
+                                                   "components\\common\\Button.css",
+                                                   "components\\common\\EmptyState.css",
+                                                   "components\\common\\LoadingSpinner.css",
+                                                   "components\\common\\SearchOverlay.css",
+                                                   "components\\common\\SectionHeading.css"
+                                               ]
+                                 }
+                             ],
+    "fonts":  [
+                  {
+                      "path":  "assets\\fonts\\CormorantGaramond.ttf",
+                      "bytes":  1195560,
+                      "kilobytes":  1167.54
+                  },
+                  {
+                      "path":  "assets\\fonts\\Manrope.ttf",
+                      "bytes":  164700,
+                      "kilobytes":  160.84
+                  }
+              ],
+    "productionAssets":  [
+                             {
+                                 "path":  "favicon.svg",
+                                 "bytes":  9522,
+                                 "kilobytes":  9.3
+                             },
+                             {
+                                 "path":  "icons.svg",
+                                 "bytes":  5031,
+                                 "kilobytes":  4.91
+                             },
+                             {
+                                 "path":  "index.html",
+                                 "bytes":  971,
+                                 "kilobytes":  0.95
+                             },
+                             {
+                                 "path":  "assets\\about-story-Bfwe3_3q.jpg",
+                                 "bytes":  177518,
+                                 "kilobytes":  173.36
+                             },
+                             {
+                                 "path":  "assets\\about-story-Fp-AkVqL.js",
+                                 "bytes":  250,
+                                 "kilobytes":  0.24
+                             },
+                             {
+                                 "path":  "assets\\AboutPage-5vGeCk2o.css",
+                                 "bytes":  21358,
+                                 "kilobytes":  20.86
+                             },
+                             {
+                                 "path":  "assets\\AboutPage-DZGEeiHe.js",
+                                 "bytes":  15527,
+                                 "kilobytes":  15.16
+                             },
+                             {
+                                 "path":  "assets\\AccountPage-C915HPJy.css",
+                                 "bytes":  28114,
+                                 "kilobytes":  27.46
+                             },
+                             {
+                                 "path":  "assets\\AccountPage-CemMm7j1.js",
+                                 "bytes":  37295,
+                                 "kilobytes":  36.42
+                             },
+                             {
+                                 "path":  "assets\\arrow-left-pfQhr3BA.js",
+                                 "bytes":  205,
+                                 "kilobytes":  0.2
+                             },
+                             {
+                                 "path":  "assets\\ArticlePage-CiCRor4Z.css",
+                                 "bytes":  27523,
+                                 "kilobytes":  26.88
+                             },
+                             {
+                                 "path":  "assets\\ArticlePage-DOJNYE0h.js",
+                                 "bytes":  25553,
+                                 "kilobytes":  24.95
+                             },
+                             {
+                                 "path":  "assets\\blog-BMzkVx-7.css",
+                                 "bytes":  24400,
+                                 "kilobytes":  23.83
+                             },
+                             {
+                                 "path":  "assets\\blog.service-BlHdmXek.js",
+                                 "bytes":  39898,
+                                 "kilobytes":  38.96
+                             },
+                             {
+                                 "path":  "assets\\BlogGrid-DIhqo6ku.css",
+                                 "bytes":  11796,
+                                 "kilobytes":  11.52
+                             },
+                             {
+                                 "path":  "assets\\BlogGrid-uJF37XGZ.js",
+                                 "bytes":  12029,
+                                 "kilobytes":  11.75
+                             },
+                             {
+                                 "path":  "assets\\BlogPage-B3T7Lpf4.css",
+                                 "bytes":  26233,
+                                 "kilobytes":  25.62
+                             },
+                             {
+                                 "path":  "assets\\BlogPage-BOpzEaoE.js",
+                                 "bytes":  27956,
+                                 "kilobytes":  27.3
+                             },
+                             {
+                                 "path":  "assets\\BookDetailsPage-CY0BCSJ-.css",
+                                 "bytes":  21059,
+                                 "kilobytes":  20.57
+                             },
+                             {
+                                 "path":  "assets\\BookDetailsPage-DKM9FmcX.js",
+                                 "bytes":  19324,
+                                 "kilobytes":  18.87
+                             },
+                             {
+                                 "path":  "assets\\BookGrid-C5v66Fi4.js",
+                                 "bytes":  13653,
+                                 "kilobytes":  13.33
+                             },
+                             {
+                                 "path":  "assets\\BookGrid-DfRIeSKW.css",
+                                 "bytes":  25872,
+                                 "kilobytes":  25.27
+                             },
+                             {
+                                 "path":  "assets\\books-BAvgO5Nr.css",
+                                 "bytes":  21302,
+                                 "kilobytes":  20.8
+                             },
+                             {
+                                 "path":  "assets\\books-collection-BHnT1BfS.jpg",
+                                 "bytes":  498753,
+                                 "kilobytes":  487.06
+                             },
+                             {
+                                 "path":  "assets\\books.service-E3aVfyud.js",
+                                 "bytes":  14020,
+                                 "kilobytes":  13.69
+                             },
+                             {
+                                 "path":  "assets\\BooksPage-CAIk243M.css",
+                                 "bytes":  29630,
+                                 "kilobytes":  28.94
+                             },
+                             {
+                                 "path":  "assets\\BooksPage-DAZwOXwc.js",
+                                 "bytes":  27244,
+                                 "kilobytes":  26.61
+                             },
+                             {
+                                 "path":  "assets\\calendar-days-B1sbkjOV.js",
+                                 "bytes":  532,
+                                 "kilobytes":  0.52
+                             },
+                             {
+                                 "path":  "assets\\CartItem-B_WCScpC.js",
+                                 "bytes":  9879,
+                                 "kilobytes":  9.65
+                             },
+                             {
+                                 "path":  "assets\\CartItem-vKE-GPyz.css",
+                                 "bytes":  12676,
+                                 "kilobytes":  12.38
+                             },
+                             {
+                                 "path":  "assets\\CartPage-CkYSd9V2.css",
+                                 "bytes":  23308,
+                                 "kilobytes":  22.76
+                             },
+                             {
+                                 "path":  "assets\\CartPage-DFCJsQ5B.js",
+                                 "bytes":  22268,
+                                 "kilobytes":  21.75
+                             },
+                             {
+                                 "path":  "assets\\check-CEOmV97r.js",
+                                 "bytes":  164,
+                                 "kilobytes":  0.16
+                             },
+                             {
+                                 "path":  "assets\\CheckoutPage-CFMSX9dN.css",
+                                 "bytes":  87949,
+                                 "kilobytes":  85.89
+                             },
+                             {
+                                 "path":  "assets\\CheckoutPage-DKjSYLZB.js",
+                                 "bytes":  127440,
+                                 "kilobytes":  124.45
+                             },
+                             {
+                                 "path":  "assets\\chevron-down-COUofoRC.js",
+                                 "bytes":  168,
+                                 "kilobytes":  0.16
+                             },
+                             {
+                                 "path":  "assets\\chevron-left-B6frgxrW.js",
+                                 "bytes":  170,
+                                 "kilobytes":  0.17
+                             },
+                             {
+                                 "path":  "assets\\chevron-right-Dsq-ZRKL.js",
+                                 "bytes":  170,
+                                 "kilobytes":  0.17
+                             },
+                             {
+                                 "path":  "assets\\CinematicWellness-BUepLnWW.css",
+                                 "bytes":  4078,
+                                 "kilobytes":  3.98
+                             },
+                             {
+                                 "path":  "assets\\CinematicWellness-D184SylV.js",
+                                 "bytes":  2441,
+                                 "kilobytes":  2.38
+                             },
+                             {
+                                 "path":  "assets\\circle-check-B88yGUz8.js",
+                                 "bytes":  250,
+                                 "kilobytes":  0.24
+                             },
+                             {
+                                 "path":  "assets\\circle-exclamation-point-0V5dXXLr.js",
+                                 "bytes":  342,
+                                 "kilobytes":  0.33
+                             },
+                             {
+                                 "path":  "assets\\circle-question-mark-BGPDQFRS.js",
+                                 "bytes":  324,
+                                 "kilobytes":  0.32
+                             },
+                             {
+                                 "path":  "assets\\circle-x-BfWHCAry.js",
+                                 "bytes":  268,
+                                 "kilobytes":  0.26
+                             },
+                             {
+                                 "path":  "assets\\clock-3-rDVk9_GY.js",
+                                 "bytes":  209,
+                                 "kilobytes":  0.2
+                             },
+                             {
+                                 "path":  "assets\\clock-DgEhWuT1.js",
+                                 "bytes":  209,
+                                 "kilobytes":  0.2
+                             },
+                             {
+                                 "path":  "assets\\compass-DhnB7xOV.js",
+                                 "bytes":  291,
+                                 "kilobytes":  0.28
+                             },
+                             {
+                                 "path":  "assets\\contact-interior-2-WfBsb5.jpg",
+                                 "bytes":  306384,
+                                 "kilobytes":  299.2
+                             },
+                             {
+                                 "path":  "assets\\ContactPage-DJrvcRi2.js",
+                                 "bytes":  24423,
+                                 "kilobytes":  23.85
+                             },
+                             {
+                                 "path":  "assets\\ContactPage-DomtUAze.css",
+                                 "bytes":  21902,
+                                 "kilobytes":  21.39
+                             },
+                             {
+                                 "path":  "assets\\content.service-BfT-zLlq.js",
+                                 "bytes":  36197,
+                                 "kilobytes":  35.35
+                             },
+                             {
+                                 "path":  "assets\\CormorantGaramond-CENw2G75.ttf",
+                                 "bytes":  1195560,
+                                 "kilobytes":  1167.54
+                             },
+                             {
+                                 "path":  "assets\\createLucideIcon-DrQxlNGq.js",
+                                 "bytes":  121528,
+                                 "kilobytes":  118.68
+                             },
+                             {
+                                 "path":  "assets\\credit-card-1jmVrsgg.js",
+                                 "bytes":  283,
+                                 "kilobytes":  0.28
+                             },
+                             {
+                                 "path":  "assets\\csrf.service-m1kcT_HS.js",
+                                 "bytes":  4094,
+                                 "kilobytes":  4
+                             },
+                             {
+                                 "path":  "assets\\DeliveryReturnsPage-CDnsqoMI.css",
+                                 "bytes":  22063,
+                                 "kilobytes":  21.55
+                             },
+                             {
+                                 "path":  "assets\\DeliveryReturnsPage-Dd7m4Oen.js",
+                                 "bytes":  22478,
+                                 "kilobytes":  21.95
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-300-normal-C46oWILc.woff2",
+                                 "bytes":  13708,
+                                 "kilobytes":  13.39
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-300-normal-CsNfKS1n.woff",
+                                 "bytes":  17840,
+                                 "kilobytes":  17.42
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-400-italic-DRLHr0TN.woff2",
+                                 "bytes":  15140,
+                                 "kilobytes":  14.79
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-400-italic-i6QPgQBE.woff",
+                                 "bytes":  19600,
+                                 "kilobytes":  19.14
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-400-normal-BwCSEQnW.woff",
+                                 "bytes":  18356,
+                                 "kilobytes":  17.93
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-400-normal-CW0RaeGs.woff2",
+                                 "bytes":  14200,
+                                 "kilobytes":  13.87
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-500-normal-B9HHJjqV.woff2",
+                                 "bytes":  14304,
+                                 "kilobytes":  13.97
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-500-normal-Dr3UlScf.woff",
+                                 "bytes":  18520,
+                                 "kilobytes":  18.09
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-600-normal-Aqo67rzb.woff2",
+                                 "bytes":  14144,
+                                 "kilobytes":  13.81
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-600-normal-BmdmIIQ2.woff",
+                                 "bytes":  18320,
+                                 "kilobytes":  17.89
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-700-normal-CUSSCpQX.woff",
+                                 "bytes":  18504,
+                                 "kilobytes":  18.07
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-700-normal-DvUfVpUG.woff2",
+                                 "bytes":  14348,
+                                 "kilobytes":  14.01
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-300-normal-COYJju1g.woff",
+                                 "bytes":  9940,
+                                 "kilobytes":  9.71
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-300-normal-WGwOtXxi.woff2",
+                                 "bytes":  7188,
+                                 "kilobytes":  7.02
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-400-italic-2EvOpbQN.woff",
+                                 "bytes":  10972,
+                                 "kilobytes":  10.71
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-400-italic-BpitL8Uu.woff2",
+                                 "bytes":  8128,
+                                 "kilobytes":  7.94
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-400-normal-BjWJ59Pq.woff",
+                                 "bytes":  9976,
+                                 "kilobytes":  9.74
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-400-normal-BtiwyxMk.woff2",
+                                 "bytes":  7364,
+                                 "kilobytes":  7.19
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-500-normal-BJfUCQsA.woff2",
+                                 "bytes":  7432,
+                                 "kilobytes":  7.26
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-500-normal-DR84L5F-.woff",
+                                 "bytes":  10068,
+                                 "kilobytes":  9.83
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-600-normal-4vooXBpG.woff2",
+                                 "bytes":  7420,
+                                 "kilobytes":  7.25
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-600-normal-DRtaDpgU.woff",
+                                 "bytes":  10024,
+                                 "kilobytes":  9.79
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-700-normal-BLI3TTWz.woff",
+                                 "bytes":  10012,
+                                 "kilobytes":  9.78
+                             },
+                             {
+                                 "path":  "assets\\dm-sans-latin-ext-700-normal-CJIcxD6K.woff2",
+                                 "bytes":  7452,
+                                 "kilobytes":  7.28
+                             },
+                             {
+                                 "path":  "assets\\EditorialCommerce-CmAWJwuN.css",
+                                 "bytes":  15060,
+                                 "kilobytes":  14.71
+                             },
+                             {
+                                 "path":  "assets\\EditorialCustomer-axiHu8ha.css",
+                                 "bytes":  14280,
+                                 "kilobytes":  13.95
+                             },
+                             {
+                                 "path":  "assets\\EditorialInformation-14RRaoWh.css",
+                                 "bytes":  9882,
+                                 "kilobytes":  9.65
+                             },
+                             {
+                                 "path":  "assets\\EditorialPrograms-CT2xruC3.css",
+                                 "bytes":  16034,
+                                 "kilobytes":  15.66
+                             },
+                             {
+                                 "path":  "assets\\eye-caPvyqKY.js",
+                                 "bytes":  296,
+                                 "kilobytes":  0.29
+                             },
+                             {
+                                 "path":  "assets\\eye-off-zsJEfRiZ.js",
+                                 "bytes":  470,
+                                 "kilobytes":  0.46
+                             },
+                             {
+                                 "path":  "assets\\FAQPage-Bg9HAfw0.css",
+                                 "bytes":  18487,
+                                 "kilobytes":  18.05
+                             },
+                             {
+                                 "path":  "assets\\FAQPage-CKcFfYL7.js",
+                                 "bytes":  15257,
+                                 "kilobytes":  14.9
+                             },
+                             {
+                                 "path":  "assets\\file-text-D_sjgVRD.js",
+                                 "bytes":  425,
+                                 "kilobytes":  0.42
+                             },
+                             {
+                                 "path":  "assets\\ForgotPasswordPage-0uPHyYEk.js",
+                                 "bytes":  13439,
+                                 "kilobytes":  13.12
+                             },
+                             {
+                                 "path":  "assets\\ForgotPasswordPage-DdpiOK_7.css",
+                                 "bytes":  15237,
+                                 "kilobytes":  14.88
+                             },
+                             {
+                                 "path":  "assets\\globe-BrlAkC3t.js",
+                                 "bytes":  282,
+                                 "kilobytes":  0.28
+                             },
+                             {
+                                 "path":  "assets\\graduation-cap-l41qC0Bl.js",
+                                 "bytes":  372,
+                                 "kilobytes":  0.36
+                             },
+                             {
+                                 "path":  "assets\\grid-2x2-DNstpKhO.js",
+                                 "bytes":  285,
+                                 "kilobytes":  0.28
+                             },
+                             {
+                                 "path":  "assets\\headphones-Dh8fXnAu.js",
+                                 "bytes":  277,
+                                 "kilobytes":  0.27
+                             },
+                             {
+                                 "path":  "assets\\heart-CCfpf8F7.js",
+                                 "bytes":  298,
+                                 "kilobytes":  0.29
+                             },
+                             {
+                                 "path":  "assets\\heart-handshake-DxkJy4WK.js",
+                                 "bytes":  498,
+                                 "kilobytes":  0.49
+                             },
+                             {
+                                 "path":  "assets\\hero-CLDdwZDr.png",
+                                 "bytes":  13057,
+                                 "kilobytes":  12.75
+                             },
+                             {
+                                 "path":  "assets\\home-reading-Dc-QMI-y.jpg",
+                                 "bytes":  162389,
+                                 "kilobytes":  158.58
+                             },
+                             {
+                                 "path":  "assets\\HomePage-BPfNs1nf.css",
+                                 "bytes":  105022,
+                                 "kilobytes":  102.56
+                             },
+                             {
+                                 "path":  "assets\\HomePage-DRbd8coQ.js",
+                                 "bytes":  75847,
+                                 "kilobytes":  74.07
+                             },
+                             {
+                                 "path":  "assets\\index-BAna7yqp.css",
+                                 "bytes":  78255,
+                                 "kilobytes":  76.42
+                             },
+                             {
+                                 "path":  "assets\\index-yuWn4AlI.js",
+                                 "bytes":  312388,
+                                 "kilobytes":  305.07
+                             },
+                             {
+                                 "path":  "assets\\info-ii_fUgl5.js",
+                                 "bytes":  244,
+                                 "kilobytes":  0.24
+                             },
+                             {
+                                 "path":  "assets\\journal-editorial-D2hnJ0_R.jpg",
+                                 "bytes":  426339,
+                                 "kilobytes":  416.35
+                             },
+                             {
+                                 "path":  "assets\\key-round-Bl27VZ4b.js",
+                                 "bytes":  395,
+                                 "kilobytes":  0.39
+                             },
+                             {
+                                 "path":  "assets\\layout-list-BhfAxOLl.js",
+                                 "bytes":  401,
+                                 "kilobytes":  0.39
+                             },
+                             {
+                                 "path":  "assets\\leaf-CbbvxGTD.js",
+                                 "bytes":  341,
+                                 "kilobytes":  0.33
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-400-italic-DvfstiAl.woff",
+                                 "bytes":  26384,
+                                 "kilobytes":  25.77
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-400-italic-Dx5Rrf3o.woff2",
+                                 "bytes":  21564,
+                                 "kilobytes":  21.06
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-400-normal-BTm3cn9P.woff",
+                                 "bytes":  24300,
+                                 "kilobytes":  23.73
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-400-normal-C42RasBZ.woff2",
+                                 "bytes":  20108,
+                                 "kilobytes":  19.64
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-700-normal-CLGq6Yj4.woff2",
+                                 "bytes":  20436,
+                                 "kilobytes":  19.96
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-700-normal-D1DCMXWx.woff",
+                                 "bytes":  24948,
+                                 "kilobytes":  24.36
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-ext-400-italic-BgvGgHFw.woff2",
+                                 "bytes":  23036,
+                                 "kilobytes":  22.5
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-ext-400-italic-DZExQWkT.woff",
+                                 "bytes":  31580,
+                                 "kilobytes":  30.84
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-ext-400-normal-BWURas-n.woff",
+                                 "bytes":  29228,
+                                 "kilobytes":  28.54
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-ext-400-normal-DehDhP4C.woff2",
+                                 "bytes":  21272,
+                                 "kilobytes":  20.77
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-ext-700-normal-CL-pJSzx.woff",
+                                 "bytes":  29548,
+                                 "kilobytes":  28.86
+                             },
+                             {
+                                 "path":  "assets\\libre-baskerville-latin-ext-700-normal-URU-TBJY.woff2",
+                                 "bytes":  21708,
+                                 "kilobytes":  21.2
+                             },
+                             {
+                                 "path":  "assets\\list-D3NE44DU.js",
+                                 "bytes":  342,
+                                 "kilobytes":  0.33
+                             },
+                             {
+                                 "path":  "assets\\loader-circle-DLgdMjwE.js",
+                                 "bytes":  205,
+                                 "kilobytes":  0.2
+                             },
+                             {
+                                 "path":  "assets\\lock-C3NxnMir.js",
+                                 "bytes":  246,
+                                 "kilobytes":  0.24
+                             },
+                             {
+                                 "path":  "assets\\log-out-Db6UloM5.js",
+                                 "bytes":  532,
+                                 "kilobytes":  0.52
+                             },
+                             {
+                                 "path":  "assets\\LoginPage-BxnHgb5X.js",
+                                 "bytes":  15019,
+                                 "kilobytes":  14.67
+                             },
+                             {
+                                 "path":  "assets\\LoginPage-NW7Efn6a.css",
+                                 "bytes":  15473,
+                                 "kilobytes":  15.11
+                             },
+                             {
+                                 "path":  "assets\\MainLayout-BbOP-vwe.css",
+                                 "bytes":  103333,
+                                 "kilobytes":  100.91
+                             },
+                             {
+                                 "path":  "assets\\MainLayout-Ph7e9CRG.js",
+                                 "bytes":  62642,
+                                 "kilobytes":  61.17
+                             },
+                             {
+                                 "path":  "assets\\Manrope-DIRNzeTG.ttf",
+                                 "bytes":  164700,
+                                 "kilobytes":  160.84
+                             },
+                             {
+                                 "path":  "assets\\map-pin-fbs03YRD.js",
+                                 "bytes":  299,
+                                 "kilobytes":  0.29
+                             },
+                             {
+                                 "path":  "assets\\message-circle-DgPCsJDa.js",
+                                 "bytes":  281,
+                                 "kilobytes":  0.27
+                             },
+                             {
+                                 "path":  "assets\\monitor-ISLbIxP0.js",
+                                 "bytes":  299,
+                                 "kilobytes":  0.29
+                             },
+                             {
+                                 "path":  "assets\\MyProgramsPage-Bu8Ef9Oi.js",
+                                 "bytes":  22530,
+                                 "kilobytes":  22
+                             },
+                             {
+                                 "path":  "assets\\MyProgramsPage-BVCPQgG3.css",
+                                 "bytes":  22776,
+                                 "kilobytes":  22.24
+                             },
+                             {
+                                 "path":  "assets\\NotFoundPage-CG_V6fXY.css",
+                                 "bytes":  14525,
+                                 "kilobytes":  14.18
+                             },
+                             {
+                                 "path":  "assets\\NotFoundPage-Dv8Rp78k.js",
+                                 "bytes":  13510,
+                                 "kilobytes":  13.19
+                             },
+                             {
+                                 "path":  "assets\\OrderDetailsPage-Cg2H3Q4p.js",
+                                 "bytes":  26214,
+                                 "kilobytes":  25.6
+                             },
+                             {
+                                 "path":  "assets\\OrderDetailsPage-CmyjPnlY.css",
+                                 "bytes":  22866,
+                                 "kilobytes":  22.33
+                             },
+                             {
+                                 "path":  "assets\\orders.service-BOmmJcDJ.js",
+                                 "bytes":  16371,
+                                 "kilobytes":  15.99
+                             },
+                             {
+                                 "path":  "assets\\OrdersPage-Bd6aBNgn.js",
+                                 "bytes":  22771,
+                                 "kilobytes":  22.24
+                             },
+                             {
+                                 "path":  "assets\\OrdersPage-DV9UyZhZ.css",
+                                 "bytes":  20059,
+                                 "kilobytes":  19.59
+                             },
+                             {
+                                 "path":  "assets\\OrderSuccessPage-BQCtxyIe.css",
+                                 "bytes":  16246,
+                                 "kilobytes":  15.87
+                             },
+                             {
+                                 "path":  "assets\\OrderSuccessPage-DaRmVmoI.js",
+                                 "bytes":  16633,
+                                 "kilobytes":  16.24
+                             },
+                             {
+                                 "path":  "assets\\package-CjbohtMS.js",
+                                 "bytes":  412,
+                                 "kilobytes":  0.4
+                             },
+                             {
+                                 "path":  "assets\\phone-CGRIXKgv.js",
+                                 "bytes":  362,
+                                 "kilobytes":  0.35
+                             },
+                             {
+                                 "path":  "assets\\plus-DYNuhES8.js",
+                                 "bytes":  282,
+                                 "kilobytes":  0.28
+                             },
+                             {
+                                 "path":  "assets\\printer-3NTJ8m2e.js",
+                                 "bytes":  359,
+                                 "kilobytes":  0.35
+                             },
+                             {
+                                 "path":  "assets\\PrivacyPolicyPage-CDsX0V__.css",
+                                 "bytes":  22477,
+                                 "kilobytes":  21.95
+                             },
+                             {
+                                 "path":  "assets\\PrivacyPolicyPage-EEdzFL7H.js",
+                                 "bytes":  18151,
+                                 "kilobytes":  17.73
+                             },
+                             {
+                                 "path":  "assets\\ProgramCard-BCo2UdUh.css",
+                                 "bytes":  8493,
+                                 "kilobytes":  8.29
+                             },
+                             {
+                                 "path":  "assets\\ProgramCard-BkZhbj_r.js",
+                                 "bytes":  4640,
+                                 "kilobytes":  4.53
+                             },
+                             {
+                                 "path":  "assets\\ProgramDetailsPage-3WbZfSr7.css",
+                                 "bytes":  22269,
+                                 "kilobytes":  21.75
+                             },
+                             {
+                                 "path":  "assets\\ProgramDetailsPage-55gfBE-u.js",
+                                 "bytes":  23962,
+                                 "kilobytes":  23.4
+                             },
+                             {
+                                 "path":  "assets\\ProgramGrid-Bw2zoyXB.css",
+                                 "bytes":  13048,
+                                 "kilobytes":  12.74
+                             },
+                             {
+                                 "path":  "assets\\ProgramGrid-BycMUxfD.js",
+                                 "bytes":  12765,
+                                 "kilobytes":  12.47
+                             },
+                             {
+                                 "path":  "assets\\ProgramRegistrationPage-CTjiD7tR.css",
+                                 "bytes":  25375,
+                                 "kilobytes":  24.78
+                             },
+                             {
+                                 "path":  "assets\\ProgramRegistrationPage-kt_eYa3D.js",
+                                 "bytes":  28631,
+                                 "kilobytes":  27.96
+                             },
+                             {
+                                 "path":  "assets\\programs.service-DnrN2qAY.js",
+                                 "bytes":  20032,
+                                 "kilobytes":  19.56
+                             },
+                             {
+                                 "path":  "assets\\ProgramsPage-BcbVvpMM.js",
+                                 "bytes":  24270,
+                                 "kilobytes":  23.7
+                             },
+                             {
+                                 "path":  "assets\\ProgramsPage-CeZrrxp0.css",
+                                 "bytes":  23680,
+                                 "kilobytes":  23.12
+                             },
+                             {
+                                 "path":  "assets\\receipt-CTR8qjHX.js",
+                                 "bytes":  694,
+                                 "kilobytes":  0.68
+                             },
+                             {
+                                 "path":  "assets\\RegisterPage-CiXmMdM4.js",
+                                 "bytes":  18425,
+                                 "kilobytes":  17.99
+                             },
+                             {
+                                 "path":  "assets\\RegisterPage-DYfnr66o.css",
+                                 "bytes":  17057,
+                                 "kilobytes":  16.66
+                             },
+                             {
+                                 "path":  "assets\\ResetPasswordPage-DYPeMJpc.js",
+                                 "bytes":  16177,
+                                 "kilobytes":  15.8
+                             },
+                             {
+                                 "path":  "assets\\ResetPasswordPage-zbMJ3J38.css",
+                                 "bytes":  15536,
+                                 "kilobytes":  15.17
+                             },
+                             {
+                                 "path":  "assets\\rotate-ccw-KNUoy0e6.js",
+                                 "bytes":  240,
+                                 "kilobytes":  0.23
+                             },
+                             {
+                                 "path":  "assets\\search-D8kwrOAh.js",
+                                 "bytes":  214,
+                                 "kilobytes":  0.21
+                             },
+                             {
+                                 "path":  "assets\\shopping-bag-CZTg4ydt.js",
+                                 "bytes":  380,
+                                 "kilobytes":  0.37
+                             },
+                             {
+                                 "path":  "assets\\sliders-horizontal-B1s3HMVB.js",
+                                 "bytes":  464,
+                                 "kilobytes":  0.45
+                             },
+                             {
+                                 "path":  "assets\\smartphone-CVMVpZnf.js",
+                                 "bytes":  237,
+                                 "kilobytes":  0.23
+                             },
+                             {
+                                 "path":  "assets\\store-C6CR_Xzg.js",
+                                 "bytes":  921,
+                                 "kilobytes":  0.9
+                             },
+                             {
+                                 "path":  "assets\\SupportPage-BLp1tOx0.css",
+                                 "bytes":  38391,
+                                 "kilobytes":  37.49
+                             },
+                             {
+                                 "path":  "assets\\SupportPage-Dcmh7zOK.js",
+                                 "bytes":  21953,
+                                 "kilobytes":  21.44
+                             },
+                             {
+                                 "path":  "assets\\tag-CdlwVn--.js",
+                                 "bytes":  366,
+                                 "kilobytes":  0.36
+                             },
+                             {
+                                 "path":  "assets\\TermsPage-BnWnbSLD.css",
+                                 "bytes":  21205,
+                                 "kilobytes":  20.71
+                             },
+                             {
+                                 "path":  "assets\\TermsPage-DvrDExvW.js",
+                                 "bytes":  17692,
+                                 "kilobytes":  17.28
+                             },
+                             {
+                                 "path":  "assets\\truck-DWZOVxTy.js",
+                                 "bytes":  446,
+                                 "kilobytes":  0.44
+                             },
+                             {
+                                 "path":  "assets\\useCart-CewPlWiE.js",
+                                 "bytes":  298,
+                                 "kilobytes":  0.29
+                             },
+                             {
+                                 "path":  "assets\\usePageContent-DJrATyZ2.js",
+                                 "bytes":  13599,
+                                 "kilobytes":  13.28
+                             },
+                             {
+                                 "path":  "assets\\user-round-D_coeVGC.js",
+                                 "bytes":  241,
+                                 "kilobytes":  0.24
+                             },
+                             {
+                                 "path":  "assets\\users-E8WkrA14.js",
+                                 "bytes":  346,
+                                 "kilobytes":  0.34
+                             },
+                             {
+                                 "path":  "assets\\useSupport-CspDB6io.js",
+                                 "bytes":  48046,
+                                 "kilobytes":  46.92
+                             },
+                             {
+                                 "path":  "assets\\wallet-D-vR85C_.js",
+                                 "bytes":  326,
+                                 "kilobytes":  0.32
+                             },
+                             {
+                                 "path":  "assets\\wellness-interior-CSxsyf9G.jpg",
+                                 "bytes":  486892,
+                                 "kilobytes":  475.48
+                             },
+                             {
+                                 "path":  "assets\\x-ByhUHDe0.js",
+                                 "bytes":  194,
+                                 "kilobytes":  0.19
+                             },
+                             {
+                                 "path":  "images\\hero\\concept.png",
+                                 "bytes":  1568781,
+                                 "kilobytes":  1532.01
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main.webp",
+                                 "bytes":  3646696,
+                                 "kilobytes":  3561.23
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\0c5e0a2f7584.css",
+                                 "bytes":  4401,
+                                 "kilobytes":  4.3
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\1a495d5060c1.css",
+                                 "bytes":  69510,
+                                 "kilobytes":  67.88
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\225b7e817ac3.css",
+                                 "bytes":  110644,
+                                 "kilobytes":  108.05
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\2e301c229eee.css",
+                                 "bytes":  79338,
+                                 "kilobytes":  77.48
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\317c0751b22d.css",
+                                 "bytes":  16620,
+                                 "kilobytes":  16.23
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\32a486438198.css",
+                                 "bytes":  8150,
+                                 "kilobytes":  7.96
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\33af36f2af29.css",
+                                 "bytes":  24968,
+                                 "kilobytes":  24.38
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\4573cdc73e87.css",
+                                 "bytes":  19718,
+                                 "kilobytes":  19.26
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\46d45c1982a9.css",
+                                 "bytes":  36057,
+                                 "kilobytes":  35.21
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\4b70751e7b64.css",
+                                 "bytes":  93842,
+                                 "kilobytes":  91.64
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\58cd2fdfab20.css",
+                                 "bytes":  1082,
+                                 "kilobytes":  1.06
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\5a7fee8bc017.css",
+                                 "bytes":  514,
+                                 "kilobytes":  0.5
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\67d11f1928b1.css",
+                                 "bytes":  1108,
+                                 "kilobytes":  1.08
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\6a6e6486ffa0.css",
+                                 "bytes":  79694,
+                                 "kilobytes":  77.83
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\6b41eac6f5f7.css",
+                                 "bytes":  91059,
+                                 "kilobytes":  88.92
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\781ed85c00c5.css",
+                                 "bytes":  88399,
+                                 "kilobytes":  86.33
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\7f0ec7147e4c.css",
+                                 "bytes":  23329,
+                                 "kilobytes":  22.78
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\81e8952f7056.css",
+                                 "bytes":  96612,
+                                 "kilobytes":  94.35
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\8323660fdfc2.css",
+                                 "bytes":  28195,
+                                 "kilobytes":  27.53
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\869218a823d4.css",
+                                 "bytes":  2226945,
+                                 "kilobytes":  2174.75
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\a5f2da8f291d.css",
+                                 "bytes":  11627,
+                                 "kilobytes":  11.35
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\a73d84d071a3.css",
+                                 "bytes":  83142,
+                                 "kilobytes":  81.19
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\aca8450b83b8.css",
+                                 "bytes":  11495,
+                                 "kilobytes":  11.23
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\ae06c2d91ba6.css",
+                                 "bytes":  32722,
+                                 "kilobytes":  31.96
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\api.js.download",
+                                 "bytes":  5330,
+                                 "kilobytes":  5.21
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\c1ab3ca954c9.css",
+                                 "bytes":  266,
+                                 "kilobytes":  0.26
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\c56e66b9a94c.css",
+                                 "bytes":  20595,
+                                 "kilobytes":  20.11
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\c7b3a26e7c0a.css",
+                                 "bytes":  3570,
+                                 "kilobytes":  3.49
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\c825ae976f4c.css",
+                                 "bytes":  86661,
+                                 "kilobytes":  84.63
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\cf86acabebd1.css",
+                                 "bytes":  6607,
+                                 "kilobytes":  6.45
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\CjEI5-DMAgR7gknOVAvTJm7o0oRB-2cEHHvpUWbuoNo9tGRxn31xX0sO970cvTZomcn3dw96cX4dJPVw7-D753wEcjmYuc-Pff6uGNwu1oz9MpBJ1mwNFDtHa5FlkFpXTIHYb3gtu8EEkMVNViy8vephAV703I1C9opc_xZqbE8",
+                                 "bytes":  97614,
+                                 "kilobytes":  95.33
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\do.png",
+                                 "bytes":  1927,
+                                 "kilobytes":  1.88
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\f813678c40c7.css",
+                                 "bytes":  1068,
+                                 "kilobytes":  1.04
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\ffb5675af5e2.css",
+                                 "bytes":  23780,
+                                 "kilobytes":  23.22
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\HH-hs98eAO6kmGcGRvtOnthN_SgV0hwwfBW2BTSdtsIGPZ56JlAROD775At9LseaD4N9qiRFEuI-aM7t1bVYj2iftn3CrUuSazDJHw-34FnxJCiIpelgczVBHMmEbQqI24NTAQZWRsaFGyL1YF9fT7ZU7j0oQaKWcCjbYs5HMAY",
+                                 "bytes":  87172,
+                                 "kilobytes":  85.13
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\in-browser-notifications",
+                                 "bytes":  110857,
+                                 "kilobytes":  108.26
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\runner-5Y86U5Vz.js.download",
+                                 "bytes":  180441,
+                                 "kilobytes":  176.21
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\runner.html",
+                                 "bytes":  14779,
+                                 "kilobytes":  14.43
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\settings-manager",
+                                 "bytes":  209928,
+                                 "kilobytes":  205.01
+                             },
+                             {
+                                 "path":  "images\\hero\\hero-main_files\\ta6QtU87Q89N4Lz-t7MdSrFXtXJhnSB-rNI3mp-Sj5oyBhqBFIVY3SVm9lDeokNt_t4Iw5srnQGEF6qm55o8JMFxbuSskdHlS_qXJSp7Kah3qp4CJowpOJIVR9zgp6ZxWy20Ndxigxn4NRZcQOa9xX7GHRBc2IPQot36ymZh8zY",
+                                 "bytes":  98681,
+                                 "kilobytes":  96.37
+                             }
+                         ],
+    "productionBytes":  16054057,
+    "dynamicImportWarnings":  3,
+    "reviewItems":  [
+                        "Newsletter warnings require inspection of the exact import registry. No speculative route changes made.",
+                        "Journal progress visibility must be verified on a populated article before changing sticky positioning.",
+                        "Large font asset: assets\\fonts\\CormorantGaramond.ttf - 1167.54 KB",
+                        "3 dynamic import warnings remain. Exact import registry reconciliation is still required."
+                    ],
+    "browserApproved":  false
+}

@@ -1,0 +1,36 @@
+
+
+/* SUE LUXURY SHARED 40.2 */
+:where(.btn, .sue-button, .button) {
+    font-family: var(--font-body);
+    border-radius: var(--radius-button);
+    letter-spacing: .015em;
+    text-decoration: none;
+}
+
+:where(.btn-primary, .sue-button--primary, .button-primary) {
+    background-color: var(--sue-french-blue);
+    border-color: var(--sue-french-blue);
+    color: #FFFFFF;
+}
+
+:where(.btn-primary, .sue-button--primary, .button-primary):not(:disabled):not([aria-disabled="true"]):hover {
+    background-color: #293E50;
+    border-color: #293E50;
+}
+
+:where(.btn-outline, .sue-button--outline, .button-outline) {
+    border-color: var(--sue-french-blue);
+    color: var(--sue-french-blue);
+}
+
+:where(.btn, .sue-button, .button):focus-visible {
+    outline: 2px solid var(--sue-french-blue);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(.btn, .sue-button, .button) {
+        transition: none;
+    }
+}

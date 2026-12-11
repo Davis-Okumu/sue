@@ -1,0 +1,586 @@
+/* =========================================================
+   SUE — WELLNESS PROGRAM FILTERS
+   ========================================================= */
+
+.sue-program-filters {
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--color-text, #18201a);
+
+    font-family: var(--font-body,
+            Arial,
+            sans-serif);
+}
+
+/* =========================================================
+   FILTER HEADER
+   ========================================================= */
+
+.sue-program-filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid var(--color-border, #dcdcd1);
+}
+
+.sue-program-filter-title {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--color-heading, #1d3523);
+}
+
+.sue-program-filter-title h2 {
+    margin: 0;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.sue-program-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 22px;
+    height: 22px;
+
+    padding-inline: 5px;
+
+    border-radius: 9999px;
+
+    background: var(--color-primary, #3b592d);
+
+    color: #ffffff;
+
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.sue-program-filter-reset {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 5px;
+
+    padding: 5px 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-primary, #3b592d);
+
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    cursor: pointer;
+}
+
+.sue-program-filter-reset:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================================================
+   SEARCH INPUT
+   ========================================================= */
+
+.sue-program-filter-search {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    min-height: 44px;
+
+    padding-inline: 12px;
+
+    border: 1px solid var(--color-border-dark, #b9c0b2);
+
+    border-radius: var(--radius-input, 8px);
+
+    background: var(--color-background-light,
+            #faf8f3);
+
+    color: var(--color-text-muted, #72776d);
+}
+
+.sue-program-filter-search:focus-within {
+    border-color: var(--color-primary, #3b592d);
+
+    box-shadow: 0 0 0 3px rgba(59, 89, 45, 0.12);
+}
+
+.sue-program-filter-search>svg {
+    flex-shrink: 0;
+}
+
+.sue-program-filter-search input {
+    flex: 1;
+
+    width: 100%;
+    min-width: 0;
+
+    padding-block: 10px;
+
+    border: 0;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--color-text, #18201a);
+
+    font-family: inherit;
+    font-size: 0.8rem;
+}
+
+.sue-program-filter-search input::placeholder {
+    color: var(--color-text-muted, #72776d);
+}
+
+.sue-program-filter-search input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.sue-program-filter-search button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 25px;
+    height: 25px;
+
+    padding: 0;
+
+    border: 0;
+    border-radius: 50%;
+
+    background: transparent;
+
+    color: var(--color-text-muted, #72776d);
+
+    cursor: pointer;
+}
+
+.sue-program-filter-search button:hover {
+    background: var(--color-secondary-light,
+            #e8e9db);
+}
+
+/* =========================================================
+   FILTER SECTIONS
+   ========================================================= */
+
+.sue-program-filter-section {
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--color-border-light, #e8e5dc);
+}
+
+.sue-program-filter-section:last-child {
+    padding-bottom: 0;
+
+    border-bottom: 0;
+}
+
+.sue-program-filter-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--color-heading, #1d3523);
+
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.sue-program-filter-section-heading svg {
+    flex-shrink: 0;
+
+    color: var(--color-text-muted, #72776d);
+
+    transition: transform 200ms ease;
+}
+
+.sue-program-filter-section-heading svg.is-expanded {
+    transform: rotate(180deg);
+}
+
+.sue-program-filter-section-content {
+    padding-top: 16px;
+}
+
+.sue-program-filter-section-content[hidden] {
+    display: none;
+}
+
+/* =========================================================
+   FILTER OPTIONS
+   ========================================================= */
+
+.sue-program-filter-options {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.sue-program-filter-option {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-height: 22px;
+
+    color: var(--color-text-secondary,
+            #465044);
+
+    font-size: 0.8rem;
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+.sue-program-filter-option input {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    margin: 0;
+
+    accent-color: var(--color-primary,
+            #3b592d);
+
+    cursor: pointer;
+}
+
+.sue-program-filter-option-label {
+    flex: 1;
+
+    min-width: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-program-filter-option:hover {
+    color: var(--color-primary, #3b592d);
+}
+
+.sue-program-filter-option:has(input:checked) {
+    color: var(--color-heading, #1d3523);
+
+    font-weight: 500;
+}
+
+.sue-program-filter-option:has(input:disabled) {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+.sue-program-filter-option-count {
+    color: var(--color-text-muted, #72776d);
+
+    font-size: 0.75rem;
+
+    font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   PRICE RANGE
+   ========================================================= */
+
+.sue-program-filter-price-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.sue-program-filter-price-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.sue-program-filter-field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.sue-program-filter-field label {
+    color: var(--color-text-muted, #72776d);
+
+    font-size: 0.7rem;
+    font-weight: 500;
+}
+
+.sue-program-filter-price-input {
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    min-width: 0;
+    min-height: 40px;
+
+    padding-inline: 8px;
+
+    border: 1px solid var(--color-border-dark, #b9c0b2);
+
+    border-radius: var(--radius-input, 8px);
+
+    background: var(--color-background-light,
+            #faf8f3);
+}
+
+.sue-program-filter-price-input span {
+    flex-shrink: 0;
+
+    color: var(--color-text-muted, #72776d);
+
+    font-size: 0.65rem;
+}
+
+.sue-program-filter-price-input input {
+    width: 100%;
+    min-width: 0;
+
+    padding-block: 10px;
+
+    border: 0;
+    outline: none;
+
+    background: transparent;
+
+    color: var(--color-text, #18201a);
+
+    font-family: inherit;
+    font-size: 0.75rem;
+
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.sue-program-filter-price-input input::-webkit-inner-spin-button,
+.sue-program-filter-price-input input::-webkit-outer-spin-button {
+    margin: 0;
+
+    -webkit-appearance: none;
+}
+
+.sue-program-filter-price-input:focus-within {
+    border-color: var(--color-primary, #3b592d);
+
+    box-shadow: 0 0 0 3px rgba(59, 89, 45, 0.12);
+}
+
+.sue-program-filter-apply {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 38px;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--color-primary, #3b592d);
+
+    border-radius: var(--radius-button, 8px);
+
+    background: transparent;
+
+    color: var(--color-primary, #3b592d);
+
+    font-family: inherit;
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+}
+
+.sue-program-filter-apply:hover {
+    background: var(--color-primary, #3b592d);
+
+    color: #ffffff;
+}
+
+.sue-program-filter-error {
+    margin: 0;
+
+    color: var(--color-error, #b44242);
+
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   LOADING SKELETON
+   ========================================================= */
+
+.sue-program-filter-skeleton {
+    display: flex;
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.sue-program-filter-skeleton>div {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.sue-program-filter-skeleton span {
+    position: relative;
+
+    display: block;
+
+    height: 14px;
+
+    overflow: hidden;
+
+    border-radius: 4px;
+
+    background: #e5e3d9;
+}
+
+.sue-program-filter-skeleton span:first-child {
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+
+    border-radius: 50%;
+}
+
+.sue-program-filter-skeleton span:last-child {
+    width: 70%;
+}
+
+.sue-program-filter-skeleton span::after {
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.5),
+            transparent);
+
+    content: '';
+
+    transform: translateX(-100%);
+
+    animation:
+        sue-program-filter-shimmer 1.5s infinite;
+}
+
+@keyframes sue-program-filter-shimmer {
+    to {
+        transform: translateX(100%);
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-program-filters button:focus-visible,
+.sue-program-filter-option input:focus-visible {
+    outline: 2px solid var(--color-primary, #3b592d);
+
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 767px) {
+    .sue-program-filters {
+        gap: 22px;
+    }
+
+    .sue-program-filter-search {
+        min-height: 46px;
+    }
+
+    .sue-program-filter-option {
+        min-height: 30px;
+
+        font-size: 0.875rem;
+    }
+
+    .sue-program-filter-section-heading {
+        font-size: 0.95rem;
+    }
+
+    .sue-program-filter-apply {
+        min-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-program-filters * {
+        transition: none;
+    }
+
+    .sue-program-filter-skeleton span::after {
+        animation: none;
+    }
+}
+
+@media print {
+    .sue-program-filters {
+        display: none !important;
+    }
+}

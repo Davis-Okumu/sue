@@ -1,0 +1,13 @@
+.blog-category-directory {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+}
+
+.blog-category-description {
+    padding: var(--space-4);
+    background: var(--color-surface-muted);
+    border-radius: var(--radius-lg);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

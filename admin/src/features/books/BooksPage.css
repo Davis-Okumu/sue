@@ -1,0 +1,235 @@
+.books-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.books-page-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.books-table-panel {
+    min-width: 0;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+}
+
+.books-table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.books-table-heading h2 {
+    margin: 0 0 5px;
+    font-size: 1.05rem;
+    font-weight: 650;
+}
+
+.books-table-heading p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: .85rem;
+}
+
+.books-table-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 220px;
+}
+
+.books-thumbnail {
+    width: 46px;
+    height: 62px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--color-surface-muted);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-muted);
+    overflow: hidden;
+}
+
+.books-thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.books-table-title-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    max-width: 280px;
+}
+
+.books-title-button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 650;
+    text-align: left;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+.books-title-button:hover {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+.books-table-title-text span {
+    font-size: .8rem;
+    color: var(--color-text-secondary);
+}
+
+.books-table-title-text small {
+    font-size: .72rem;
+    color: var(--color-text-muted);
+}
+
+.books-price-cell,
+.books-stock-cell,
+.books-category-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+.books-price-cell {
+    white-space: nowrap;
+}
+
+.books-price-cell del {
+    font-size: .75rem;
+    color: var(--color-text-muted);
+}
+
+.books-category-cell small {
+    font-size: .72rem;
+    color: var(--color-warning);
+}
+
+.books-feature-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: .8rem;
+    cursor: pointer;
+}
+
+.books-feature-button:hover {
+    background: var(--color-surface-hover);
+}
+
+.books-feature-button.is-featured {
+    color: var(--color-warning);
+    background: var(--color-warning-bg);
+}
+
+.books-feature-button:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.books-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.books-row-actions button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+}
+
+.books-row-actions button:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    border-color: var(--color-primary-border);
+}
+
+.books-notice,
+.books-category-warning {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    font-size: .875rem;
+}
+
+.books-notice {
+    background: var(--color-success-bg);
+    color: var(--color-success);
+    border: 1px solid #bbf7d0;
+}
+
+.books-category-warning {
+    background: var(--color-warning-bg);
+    color: var(--color-warning);
+    border: 1px solid #fde68a;
+}
+
+.books-notice button {
+    padding: 4px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.books-pagination-warning {
+    padding: 12px 20px;
+    color: var(--color-warning);
+    font-size: .8rem;
+}
+
+@media (max-width: 600px) {
+    .books-page {
+        gap: 16px;
+    }
+
+    .books-notice,
+    .books-category-warning {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .books-table-heading {
+        padding: 16px;
+    }
+}

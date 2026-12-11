@@ -1,0 +1,340 @@
+.support-faq-form {
+    --sff-surface: var(--color-surface, #fff);
+    --sff-text: var(--color-text, #17251f);
+    --sff-muted: var(--color-text-muted, #68756e);
+    --sff-border: var(--color-border, #e2e8e4);
+    --sff-primary: var(--color-primary, #315e48);
+    --sff-background: var(--color-background, #f5f7f5);
+
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(680px, 100vw);
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-left: 1px solid var(--sff-border);
+    background: var(--sff-surface);
+    color: var(--sff-text);
+    overflow: hidden;
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.12);
+}
+
+.support-faq-form::backdrop {
+    background: rgba(15, 23, 20, 0.48);
+}
+
+.support-faq-form *,
+.support-faq-form *::before,
+.support-faq-form *::after {
+    box-sizing: border-box;
+}
+
+.support-faq-form-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+}
+
+.support-faq-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-shrink: 0;
+    padding: 24px 26px;
+    border-bottom: 1px solid var(--sff-border);
+}
+
+.support-faq-form-header h2 {
+    margin: 6px 0 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.support-faq-form-eyebrow {
+    color: var(--sff-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.support-faq-form-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--sff-border);
+    border-radius: 8px;
+    background: var(--sff-surface);
+    color: var(--sff-text);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.support-faq-form-editor {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.support-faq-form-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 1;
+    min-height: 0;
+    padding: 26px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.support-faq-form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid var(--sff-border);
+    border-radius: 12px;
+    background: var(--sff-surface);
+}
+
+.support-faq-form-section h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.support-faq-form-section > p {
+    margin: -6px 0 0;
+    color: var(--sff-muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+}
+
+.support-faq-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.support-faq-form-field > span {
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.support-faq-form-field input,
+.support-faq-form-field textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 11px 13px;
+    border: 1px solid var(--sff-border);
+    border-radius: 8px;
+    background: var(--sff-surface);
+    color: var(--sff-text);
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.65;
+}
+
+.support-faq-form-field textarea {
+    resize: vertical;
+}
+
+.support-faq-form-field input:disabled,
+.support-faq-form-field textarea:disabled {
+    background: var(--sff-background);
+    opacity: 0.85;
+}
+
+.support-faq-form-field [aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.support-faq-form button:focus-visible,
+.support-faq-form input:focus-visible,
+.support-faq-form textarea:focus-visible {
+    outline: 2px solid var(--sff-primary);
+    outline-offset: 3px;
+}
+
+.support-faq-form-field-error {
+    margin: 0;
+    color: #b91c1c;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.support-faq-form-hint {
+    color: var(--sff-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.support-faq-form-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid var(--sff-border);
+    border-radius: 8px;
+    background: var(--sff-background);
+}
+
+.support-faq-form-checkbox input {
+    width: 17px;
+    height: 17px;
+    margin: 2px 0 0;
+    accent-color: var(--sff-primary);
+}
+
+.support-faq-form-checkbox > span {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.support-faq-form-checkbox strong {
+    font-size: 0.875rem;
+}
+
+.support-faq-form-checkbox small {
+    color: var(--sff-muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.support-faq-form-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+}
+
+.support-faq-form-metadata dt {
+    margin-bottom: 6px;
+    color: var(--sff-muted);
+    font-size: 0.75rem;
+}
+
+.support-faq-form-metadata dd {
+    margin: 0;
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+}
+
+.support-faq-form-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 17px;
+    border: 1px solid var(--sff-border);
+    border-radius: 8px;
+    background: var(--sff-surface);
+    color: var(--sff-text);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.support-faq-form-button--primary {
+    border-color: var(--sff-primary);
+    background: var(--sff-primary);
+    color: #fff;
+}
+
+.support-faq-form-button:hover:not(:disabled) {
+    filter: brightness(0.96);
+}
+
+.support-faq-form button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.support-faq-form-error {
+    padding: 14px 16px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.support-faq-form-feedback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    min-height: 280px;
+    padding: 24px;
+    text-align: center;
+    color: var(--sff-muted);
+    font-size: 0.875rem;
+}
+
+.support-faq-form-feedback h3 {
+    margin: 0;
+    color: var(--sff-text);
+}
+
+.support-faq-form-feedback p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.support-faq-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+    padding: 18px 26px;
+    border-top: 1px solid var(--sff-border);
+    background: var(--sff-surface);
+}
+
+@media (max-width: 600px) {
+    .support-faq-form {
+        width: 100vw;
+    }
+
+    .support-faq-form-header,
+    .support-faq-form-body,
+    .support-faq-form-footer {
+        padding: 18px;
+    }
+
+    .support-faq-form-section {
+        padding: 16px;
+    }
+
+    .support-faq-form-metadata {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .support-faq-form-footer button {
+        flex: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .support-faq-form *,
+    .support-faq-form *::before,
+    .support-faq-form *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

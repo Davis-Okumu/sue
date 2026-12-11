@@ -1,0 +1,1220 @@
+/* =========================================================
+   SUE — Books, Wellness & Growth
+   Dynamic Homepage Hero Stylesheet
+   File: src/components/home/HeroSection.css
+   ========================================================= */
+
+/* =========================================================
+   HERO SECTION
+   ========================================================= */
+
+.sue-hero {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--color-background, #f6f2e9);
+}
+
+/* =========================================================
+   HERO CONTAINER
+   ========================================================= */
+
+.sue-hero-container {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 0.95fr) minmax(0, 1.05fr);
+
+    align-items: stretch;
+
+    width: 100%;
+    max-width: var(--container-wide-width, 1600px);
+
+    min-height: max(460px,
+            var(--hero-min-height, 440px));
+
+    margin-inline: auto;
+}
+
+/* =========================================================
+   HERO CONTENT
+   ========================================================= */
+
+.sue-hero-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding:
+        clamp(3rem, 6vw, 6rem) clamp(2rem, 5vw, 5rem);
+}
+
+.sue-hero-content-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    width: 100%;
+    max-width: 580px;
+
+    min-width: 0;
+}
+
+/* =========================================================
+   EYEBROW
+   ========================================================= */
+
+.sue-hero-eyebrow {
+    display: inline-block;
+
+    margin-bottom: 1rem;
+
+    color: var(--color-primary, #3b592d);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-xs, 0.75rem);
+    font-weight: var(--font-weight-semibold, 600);
+
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   HERO HEADING
+   ========================================================= */
+
+.sue-hero-heading {
+    width: 100%;
+
+    margin: 0;
+
+    color: var(--color-heading, #1d3523);
+
+    font-family: var(--font-heading,
+            'Libre Baskerville',
+            Georgia,
+            serif);
+
+    font-size: clamp(2.25rem, 3.8vw, 4rem);
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    letter-spacing: -0.045em;
+
+    overflow-wrap: break-word;
+}
+
+.sue-hero-heading-line {
+    display: block;
+}
+
+/* =========================================================
+   HERO DESCRIPTION
+   ========================================================= */
+
+.sue-hero-description {
+    max-width: 470px;
+
+    margin: 1.5rem 0 0;
+
+    color: var(--color-text-secondary, #465044);
+
+    font-family: var(--font-body);
+    font-size: clamp(0.95rem, 1.2vw, 1.125rem);
+
+    font-weight: 400;
+
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+}
+
+/* =========================================================
+   HERO ACTIONS
+   ========================================================= */
+
+.sue-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 0.875rem;
+
+    width: 100%;
+
+    margin-top: 2rem;
+}
+
+/* =========================================================
+   SHARED HERO BUTTON
+   ========================================================= */
+
+.sue-hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 0.625rem;
+
+    min-height: 48px;
+    max-width: 100%;
+
+    padding: 0.75rem 1.5rem;
+
+    border: 1px solid transparent;
+
+    border-radius: var(--radius-button, 8px);
+
+    font-family: var(--font-body);
+    font-size: var(--font-size-sm, 0.875rem);
+    font-weight: var(--font-weight-semibold, 600);
+
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+}
+
+.sue-hero-button span {
+    overflow-wrap: anywhere;
+}
+
+.sue-hero-button svg {
+    flex: 0 0 auto;
+
+    width: 17px;
+    height: 17px;
+
+    stroke-width: 1.8;
+
+    transition: transform 180ms ease;
+}
+
+.sue-hero-button:hover svg {
+    transform: translateX(3px);
+}
+
+.sue-hero-button:active {
+    transform: translateY(1px);
+}
+
+.sue-hero-button:focus-visible {
+    outline: 2px solid var(--color-primary, #3b592d);
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   PRIMARY BUTTON
+   ========================================================= */
+
+.sue-hero-button--primary {
+    background: var(--color-primary, #3b592d);
+
+    border-color: var(--color-primary, #3b592d);
+
+    color: var(--color-text-inverse, #ffffff);
+}
+
+.sue-hero-button--primary:hover {
+    background: var(--color-primary-hover, #304b25);
+
+    border-color: var(--color-primary-hover, #304b25);
+
+    color: var(--color-text-inverse, #ffffff);
+
+    box-shadow: 0 4px 12px rgba(29, 53, 35, 0.12);
+}
+
+/* =========================================================
+   SECONDARY BUTTON
+   ========================================================= */
+
+.sue-hero-button--secondary {
+    background: transparent;
+
+    border-color: var(--color-primary, #3b592d);
+
+    color: var(--color-primary-dark, #1d3523);
+}
+
+.sue-hero-button--secondary:hover {
+    background: var(--color-primary-light, #dce5d4);
+
+    border-color: var(--color-primary, #3b592d);
+
+    color: var(--color-primary-dark, #1d3523);
+}
+
+/* =========================================================
+   HERO VISUAL
+   ========================================================= */
+
+.sue-hero-visual {
+    position: relative;
+
+    display: flex;
+
+    min-width: 0;
+    min-height: 100%;
+
+    overflow: hidden;
+
+    background: var(--color-background-beige, #e9dfd0);
+}
+
+.sue-hero-image-wrapper {
+    position: relative;
+
+    width: 100%;
+    min-height: 100%;
+
+    overflow: hidden;
+}
+
+/* =========================================================
+   HERO IMAGE
+   ========================================================= */
+
+.sue-hero-image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+/* =========================================================
+   HERO IMAGE GRADIENT
+   ========================================================= */
+
+.sue-hero-image-gradient {
+    position: absolute;
+    inset: 0;
+
+    z-index: 1;
+
+    background: linear-gradient(90deg,
+            rgba(246, 242, 233, 0.28) 0%,
+            rgba(246, 242, 233, 0.08) 18%,
+            transparent 45%);
+
+    pointer-events: none;
+}
+
+/* =========================================================
+   IMAGE LEFT ALIGNMENT
+   ========================================================= */
+
+.sue-hero--image-left .sue-hero-container {
+    grid-template-columns:
+        minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.sue-hero--image-left .sue-hero-visual {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.sue-hero--image-left .sue-hero-content {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.sue-hero--image-left .sue-hero-image-gradient {
+    background: linear-gradient(270deg,
+            rgba(246, 242, 233, 0.28) 0%,
+            rgba(246, 242, 233, 0.08) 18%,
+            transparent 45%);
+}
+
+/* =========================================================
+   TEXT-ONLY HERO
+   ========================================================= */
+
+.sue-hero--without-image .sue-hero-container {
+    grid-template-columns: minmax(0, 1fr);
+
+    min-height: 360px;
+}
+
+.sue-hero--without-image .sue-hero-content {
+    grid-column: 1;
+    grid-row: 1;
+
+    padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.sue-hero--without-image .sue-hero-content-inner {
+    align-items: center;
+
+    max-width: 800px;
+
+    text-align: center;
+}
+
+.sue-hero--without-image .sue-hero-description {
+    max-width: 640px;
+}
+
+.sue-hero--without-image .sue-hero-actions {
+    justify-content: center;
+}
+
+/* =========================================================
+   IMAGE-ONLY HERO
+   ========================================================= */
+
+.sue-hero--without-content .sue-hero-container {
+    grid-template-columns: minmax(0, 1fr);
+
+    min-height: clamp(300px, 36vw, 560px);
+}
+
+.sue-hero--without-content .sue-hero-visual {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.sue-hero--without-content .sue-hero-image-gradient {
+    display: none;
+}
+
+/* =========================================================
+   IMAGE FALLBACK
+   ========================================================= */
+
+.sue-hero-image-fallback {
+    position: absolute;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    background: linear-gradient(135deg,
+            #e9dfd0 0%,
+            #e8e9db 52%,
+            #cbd7c2 100%);
+}
+
+/* =========================================================
+   FALLBACK DECORATIONS
+   ========================================================= */
+
+.sue-hero-fallback-decoration {
+    position: absolute;
+
+    z-index: -1;
+
+    width: 320px;
+    height: 320px;
+
+    border: 1px solid rgba(59, 89, 45, 0.12);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.sue-hero-fallback-decoration--first {
+    top: -100px;
+    right: -60px;
+
+    width: 380px;
+    height: 380px;
+
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.sue-hero-fallback-decoration--second {
+    bottom: -150px;
+    left: -70px;
+
+    width: 420px;
+    height: 420px;
+
+    background: rgba(59, 89, 45, 0.035);
+}
+
+/* =========================================================
+   FALLBACK BRAND CONTENT
+   ========================================================= */
+
+.sue-hero-fallback-content {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 0.75rem;
+
+    padding: 2rem;
+
+    text-align: center;
+}
+
+.sue-hero-fallback-icon {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 110px;
+    height: 100px;
+
+    color: var(--color-primary-dark, #1d3523);
+}
+
+.sue-hero-fallback-book {
+    position: absolute;
+    bottom: 0;
+
+    width: 88px;
+    height: 70px;
+
+    stroke-width: 1.15;
+}
+
+.sue-hero-fallback-leaf {
+    position: absolute;
+    top: 0;
+    right: 15px;
+
+    width: 46px;
+    height: 46px;
+
+    color: var(--color-primary, #3b592d);
+
+    stroke-width: 1.25;
+
+    transform: rotate(-15deg);
+}
+
+.sue-hero-fallback-brand {
+    color: var(--color-primary-dark, #1d3523);
+
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+
+    font-weight: 700;
+
+    line-height: 1.15;
+    letter-spacing: -0.05em;
+}
+
+.sue-hero-fallback-tagline {
+    color: var(--color-text-secondary, #465044);
+
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+
+    font-weight: 500;
+
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+}
+
+/* =========================================================
+   LOADING SKELETON
+   ========================================================= */
+
+.sue-hero-skeleton {
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: var(--radius-md, 8px);
+
+    background: #e4e1d7;
+}
+
+.sue-hero-skeleton::after {
+    position: absolute;
+    inset: 0;
+
+    content: '';
+
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.5),
+            transparent);
+
+    transform: translateX(-100%);
+
+    animation: sue-hero-shimmer 1.6s infinite;
+}
+
+.sue-hero-skeleton--heading {
+    width: 95%;
+    height: clamp(35px, 4vw, 60px);
+}
+
+.sue-hero-skeleton--heading-short {
+    width: 80%;
+    height: clamp(35px, 4vw, 60px);
+
+    margin-top: 0.75rem;
+}
+
+.sue-hero-skeleton-description {
+    display: flex;
+    flex-direction: column;
+
+    gap: 0.75rem;
+
+    width: 100%;
+
+    margin-top: 1.75rem;
+}
+
+.sue-hero-skeleton--text {
+    width: 95%;
+    height: 15px;
+}
+
+.sue-hero-skeleton--text-short {
+    width: 65%;
+    height: 15px;
+}
+
+.sue-hero-skeleton--button {
+    width: 145px;
+    height: 48px;
+}
+
+.sue-hero-skeleton--image {
+    width: 100%;
+    min-height: 100%;
+
+    border-radius: 0;
+
+    background: #e1dfd3;
+}
+
+@keyframes sue-hero-shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* =========================================================
+   ERROR STATE
+   ========================================================= */
+
+.sue-hero-error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 1rem;
+
+    width: 100%;
+    max-width: 640px;
+
+    min-height: 340px;
+
+    margin-inline: auto;
+
+    padding: 3rem 1.5rem;
+
+    text-align: center;
+}
+
+.sue-hero-error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    border-radius: 50%;
+
+    background: var(--color-primary-light, #dce5d4);
+
+    color: var(--color-primary-dark, #1d3523);
+}
+
+.sue-hero-error-icon svg {
+    width: 26px;
+    height: 26px;
+
+    stroke-width: 1.6;
+}
+
+.sue-hero-error-heading {
+    margin: 0;
+
+    color: var(--color-heading, #1d3523);
+
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2vw, 1.75rem);
+
+    line-height: 1.4;
+}
+
+.sue-hero-error-description {
+    max-width: 400px;
+
+    margin: 0;
+
+    color: var(--color-text-secondary, #465044);
+
+    font-size: 0.9375rem;
+
+    line-height: 1.7;
+}
+
+.sue-hero-error-container .sue-hero-button {
+    margin-top: 0.5rem;
+}
+
+.sue-hero-error-container .sue-hero-button:hover svg {
+    transform: rotate(30deg);
+}
+
+/* =========================================================
+   LARGE DESKTOP
+   ========================================================= */
+
+@media (min-width: 1440px) {
+    .sue-hero-container {
+        min-height: 500px;
+    }
+
+    .sue-hero-content {
+        padding-inline: 4.5rem;
+    }
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-hero-container {
+        min-height: 400px;
+    }
+
+    .sue-hero-content {
+        padding:
+            3rem clamp(1.5rem, 3.5vw, 3rem);
+    }
+
+    .sue-hero-heading {
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+
+    .sue-hero-description {
+        margin-top: 1.25rem;
+
+        font-size: 0.9375rem;
+    }
+
+    .sue-hero-actions {
+        gap: 0.625rem;
+
+        margin-top: 1.5rem;
+    }
+
+    .sue-hero-button {
+        min-height: 44px;
+
+        padding-inline: 1.125rem;
+
+        font-size: 0.8125rem;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+    .sue-hero-container,
+    .sue-hero--image-left .sue-hero-container {
+        grid-template-columns: minmax(0, 1fr);
+
+        min-height: auto;
+    }
+
+    .sue-hero-content,
+    .sue-hero--image-left .sue-hero-content {
+        grid-column: 1;
+        grid-row: 1;
+
+        padding:
+            2.75rem var(--container-padding, 1rem);
+    }
+
+    .sue-hero-content-inner {
+        align-items: center;
+
+        max-width: 560px;
+
+        text-align: center;
+    }
+
+    .sue-hero-eyebrow {
+        margin-bottom: 0.875rem;
+    }
+
+    .sue-hero-heading {
+        font-size: clamp(2rem, 6vw, 3rem);
+
+        line-height: 1.25;
+        letter-spacing: -0.035em;
+    }
+
+    .sue-hero-description {
+        max-width: 480px;
+
+        margin-top: 1rem;
+
+        font-size: 0.9375rem;
+
+        line-height: 1.75;
+    }
+
+    .sue-hero-actions {
+        justify-content: center;
+
+        gap: 0.75rem;
+
+        margin-top: 1.5rem;
+    }
+
+    .sue-hero-button {
+        min-height: 46px;
+
+        padding-inline: 1.25rem;
+    }
+
+    .sue-hero-visual,
+    .sue-hero--image-left .sue-hero-visual {
+        grid-column: 1;
+        grid-row: 2;
+
+        min-height: clamp(260px, 58vw, 400px);
+    }
+
+    .sue-hero-image-gradient,
+    .sue-hero--image-left .sue-hero-image-gradient {
+        background: linear-gradient(180deg,
+                rgba(246, 242, 233, 0.16),
+                transparent 25%);
+    }
+
+    .sue-hero--without-image .sue-hero-container {
+        min-height: auto;
+    }
+
+    .sue-hero--without-image .sue-hero-content {
+        padding-block: 3rem;
+    }
+
+    .sue-hero--without-content .sue-hero-visual {
+        grid-row: 1;
+    }
+
+    .sue-hero-fallback-decoration--first {
+        width: 280px;
+        height: 280px;
+    }
+
+    .sue-hero-fallback-decoration--second {
+        width: 300px;
+        height: 300px;
+    }
+
+    .sue-hero-fallback-icon {
+        width: 90px;
+        height: 80px;
+    }
+
+    .sue-hero-fallback-book {
+        width: 72px;
+        height: 58px;
+    }
+
+    .sue-hero-fallback-leaf {
+        width: 36px;
+        height: 36px;
+    }
+
+    .sue-hero--loading .sue-hero-content-inner {
+        align-items: center;
+    }
+
+    .sue-hero-skeleton-description {
+        align-items: center;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 380px) {
+    .sue-hero-content {
+        padding-block: 2.25rem;
+    }
+
+    .sue-hero-heading {
+        font-size: 1.85rem;
+    }
+
+    .sue-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        max-width: 280px;
+    }
+
+    .sue-hero-button {
+        width: 100%;
+    }
+
+    .sue-hero-skeleton--button {
+        width: 100%;
+    }
+
+    .sue-hero-visual {
+        min-height: 240px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-hero-button,
+    .sue-hero-button svg {
+        transition: none;
+    }
+
+    .sue-hero-skeleton::after {
+        animation: none;
+    }
+
+    .sue-hero-button:hover svg {
+        transform: none;
+    }
+}
+
+/* =========================================================
+   PRINT
+   ========================================================= */
+
+@media print {
+    .sue-hero-container {
+        display: block;
+
+        min-height: auto;
+    }
+
+    .sue-hero-content {
+        padding: 1rem 0;
+    }
+
+    .sue-hero-heading {
+        color: #000000;
+
+        font-size: 24pt;
+    }
+
+    .sue-hero-description {
+        color: #333333;
+    }
+
+    .sue-hero-actions,
+    .sue-hero-visual,
+    .sue-hero--loading,
+    .sue-hero--error {
+        display: none;
+    }
+}
+
+/* SUE LUXURY HOMEPAGE 40.3A */
+.sue-hero {
+    background-color: var(--sue-ivory);
+    color: var(--sue-midnight);
+}
+
+.sue-hero-container {
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+.sue-hero-content {
+    background-color: var(--sue-ice-blue);
+}
+
+.sue-hero-content-inner {
+    padding-block: clamp(3rem, 6vw, 7rem);
+}
+
+.sue-hero-eyebrow {
+    color: #344B60;
+    font-family: var(--font-body);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+}
+
+.sue-hero-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 5.5vw, 6rem);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -.045em;
+    color: #292E35;
+    text-wrap: balance;
+}
+
+.sue-hero-heading-line {
+    color: inherit;
+}
+
+.sue-hero-description {
+    max-width: 55ch;
+    color: #465563;
+    font-size: clamp(1rem, 1.2vw, 1.15rem);
+    line-height: 1.85;
+}
+
+.sue-hero-actions {
+    gap: .85rem;
+    flex-wrap: wrap;
+}
+
+.sue-hero-button {
+    min-height: 52px;
+    padding-inline: clamp(1.25rem, 2.5vw, 2rem);
+    border-radius: 5px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: .025em;
+}
+
+.sue-hero-button--primary {
+    background-color: #344B60;
+    color: #FFFFFF;
+    border-color: #344B60;
+    box-shadow: 0 8px 24px rgba(52, 75, 96, .12);
+}
+
+.sue-hero-button--primary:hover {
+    background-color: #292E35;
+    border-color: #292E35;
+    color: #FFFFFF;
+}
+
+.sue-hero-button--secondary {
+    background-color: transparent;
+    border-color: #344B60;
+    color: #344B60;
+}
+
+.sue-hero-button--secondary:hover {
+    background-color: #FDFBF7;
+    color: #292E35;
+}
+
+.sue-hero-visual {
+    background-color: #DCE7EF;
+}
+
+.sue-hero-image-wrapper {
+    overflow: hidden;
+    background-color: #DCE7EF;
+}
+
+.sue-hero-image {
+    object-fit: cover;
+    transition: transform 900ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.sue-hero-image-gradient {
+    opacity: .35;
+}
+
+.sue-hero-image-fallback {
+    background:
+        radial-gradient(
+            ellipse at 75% 20%,
+            #FDFBF7,
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #DCE7EF,
+            #8FAEC4
+        );
+}
+
+.sue-hero-fallback-brand {
+    color: #344B60;
+    font-family: var(--font-heading);
+    letter-spacing: .12em;
+}
+
+.sue-hero-fallback-tagline {
+    color: #344B60;
+}
+
+.sue-hero-fallback-decoration {
+    border-color: rgba(52, 75, 96, .15);
+}
+
+@media (min-width: 1024px) {
+    .sue-hero:not(.sue-hero--without-image)
+    .sue-hero-image-wrapper {
+        min-height: clamp(480px, 45vw, 720px);
+    }
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sue-hero-image-wrapper:hover .sue-hero-image {
+        transform: scale(1.025);
+    }
+}
+
+@media (max-width: 767px) {
+    .sue-hero-heading {
+        font-size: clamp(2.3rem, 9vw, 3.5rem);
+    }
+
+    .sue-hero-content-inner {
+        padding-block: 2.75rem;
+    }
+
+    .sue-hero-description {
+        font-size: 1rem;
+    }
+
+    .sue-hero-image-wrapper {
+        min-height: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sue-hero-image {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+
+/* SUE EDITORIAL PHOTOGRAPHY 40.3C.1 */
+
+.sue-hero-image-fallback {
+    background-color: var(--sue-ice-blue);
+
+    background-image:
+        linear-gradient(
+            145deg,
+            rgba(253, 251, 247, .88),
+            rgba(220, 231, 239, .75)
+        ),
+        url('../../assets/images/editorial/home-reading.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+@media print {
+    .sue-hero-image-fallback {
+        background-image: none;
+    }
+}
+
+
+
+/* SUE FINAL LUXURY REFINEMENT 40.5 */
+
+.sue-hero-image-fallback {
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(41,46,53,.08) 0%,
+            rgba(41,46,53,.25) 35%,
+            rgba(41,46,53,.86) 100%
+        ),
+        url('../../assets/images/editorial/home-reading.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.sue-hero-fallback-content {
+    color: #fff;
+    text-shadow: 0 1px 5px rgba(0,0,0,.85);
+    background-color: rgba(41,46,53,.78);
+    border-radius: 8px;
+    padding: clamp(1rem,2vw,2rem);
+}
+
+.sue-hero-fallback-brand,
+.sue-hero-fallback-tagline {
+    color: #fff;
+}
+
+.sue-hero-heading {
+    text-wrap: balance;
+}
+
+.sue-hero-description {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .sue-hero-heading {
+        font-size: clamp(2.3rem,9vw,3.5rem);
+    }
+
+    .sue-hero-actions {
+        max-width: 100%;
+    }
+
+    .sue-hero-button {
+        white-space: normal;
+    }
+}
+

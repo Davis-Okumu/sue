@@ -1,0 +1,17 @@
+.reg-lifecycle {
+    display: grid;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+}
+
+.reg-lifecycle h2 {
+    font-size: var(--font-lg);
+}
+
+.reg-lifecycle > p {
+    font-size: var(--font-sm);
+    color: var(--color-text-secondary);
+}

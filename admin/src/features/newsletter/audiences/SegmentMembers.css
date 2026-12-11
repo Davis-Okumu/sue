@@ -1,0 +1,25 @@
+.segment-members__list {
+    display: grid;
+    gap: .6rem;
+}
+
+.segment-members__list article {
+    display: grid;
+    gap: .35rem;
+    padding: .85rem;
+    border: 1px solid var(--color-border, #dce5df);
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+.segment-members__list span,
+.segment-members p {
+    font-size: .85rem;
+    color: var(--color-text-secondary, #66736b);
+}
+
+.segment-members .segment-members__confirmation {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+}

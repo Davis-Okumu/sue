@@ -1,0 +1,40 @@
+.coupon-details {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.coupon-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.coupon-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+    margin: 0;
+}
+
+.coupon-detail-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 7px;
+}
+
+.coupon-detail-grid dt {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.coupon-detail-grid dd {
+    margin: 0;
+    color: #172b29;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}

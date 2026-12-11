@@ -1,0 +1,98 @@
+# ==============================================
+# SUE BACKEND - GIT IGNORE
+# ==============================================
+
+# Node.js dependencies
+node_modules/
+.npm/
+.pnpm-store/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Security certificates and private keys
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+secrets/
+credentials/
+
+# Application logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime files
+pids/
+*.pid
+*.pid.lock
+*.seed
+
+# Build outputs
+dist/
+build/
+out/
+
+# Testing and coverage
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+
+# Cache directories
+.cache/
+.eslintcache
+.tmp/
+temp/
+tmp/
+
+# Database backups and exports
+database/backups/
+database/dumps/
+database/exports/
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+
+# User-uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# IDE and editor configuration
+.vscode/
+.idea/
+*.suo
+*.swp
+*.swo
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*~
+
+# Local deployment configuration
+.vercel/
+.netlify/
+
+# Diagnostic reports
+report.*.json
+
+# Local documentation exports
+docs/local/

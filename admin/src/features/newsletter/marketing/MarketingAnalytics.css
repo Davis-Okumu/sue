@@ -1,0 +1,17 @@
+.marketing-analytics {
+    min-width: 0;
+}
+
+.marketing-analytics p {
+    margin: 0;
+    line-height: 1.7;
+    color: var(--color-text-secondary, #66736b);
+}
+
+.marketing-analytics__notice {
+    padding: .9rem 1rem;
+    border-left: 3px solid #b48b48;
+    background: var(--color-background, #f4f6f4);
+    border-radius: 5px;
+    font-size: .85rem;
+}

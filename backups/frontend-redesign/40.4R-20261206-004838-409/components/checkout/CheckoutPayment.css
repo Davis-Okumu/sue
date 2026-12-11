@@ -1,0 +1,1177 @@
+/* =========================================================
+   SUE — CHECKOUT PAYMENT METHOD SELECTION
+   ========================================================= */
+
+.sue-payment {
+    --payment-primary: var(--color-primary, #1d3523);
+    --payment-olive: #3b592d;
+    --payment-sage: #e8e9db;
+    --payment-cream: #f6f2e9;
+    --payment-beige: #e9dfd0;
+    --payment-white: #ffffff;
+    --payment-surface: #faf8f3;
+    --payment-text: #18201a;
+    --payment-muted: #697269;
+    --payment-border: #dedfd5;
+    --payment-error: #a33d35;
+    --payment-error-bg: #fff4f2;
+    --payment-warning: #806024;
+    --payment-warning-bg: #fbf5e7;
+
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+
+    width: 100%;
+    min-width: 0;
+
+    color: var(--payment-text);
+
+    font-family: var(--font-body,
+            'DM Sans',
+            sans-serif);
+}
+
+.sue-payment *,
+.sue-payment *::before,
+.sue-payment *::after {
+    box-sizing: border-box;
+}
+
+.sue-payment button,
+.sue-payment input {
+    font: inherit;
+}
+
+.sue-payment button {
+    cursor: pointer;
+}
+
+.sue-payment button:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.sue-payment-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.sue-payment-header-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 51px;
+    height: 51px;
+
+    border: 1px solid #d9dfd0;
+    border-radius: 12px;
+
+    background: var(--payment-sage);
+    color: var(--payment-primary);
+}
+
+.sue-payment-header h2 {
+    margin: 0 0 7px;
+
+    color: var(--payment-primary);
+
+    font-family: var(--font-heading,
+            'Libre Baskerville',
+            Georgia,
+            serif);
+
+    font-size: clamp(20px, 2.5vw, 25px);
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.sue-payment-header p {
+    margin: 0;
+
+    color: var(--payment-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   PREVIEW NOTICE
+   ========================================================= */
+
+.sue-payment-preview-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 15px 17px;
+
+    border: 1px solid var(--payment-border);
+    border-radius: 8px;
+
+    background: var(--payment-surface);
+    color: var(--payment-primary);
+}
+
+.sue-payment-preview-notice svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-payment-preview-notice p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   PAYMENT METHODS FIELDSET
+   ========================================================= */
+
+.sue-payment-methods {
+    min-width: 0;
+
+    margin: 0;
+    padding: 0;
+
+    border: 0;
+}
+
+.sue-payment-methods legend {
+    width: 100%;
+
+    margin-bottom: 15px;
+    padding: 0;
+
+    color: var(--payment-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sue-payment-method-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+/* =========================================================
+   PAYMENT METHOD CARD
+   ========================================================= */
+
+.sue-payment-method {
+    position: relative;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    min-width: 0;
+
+    padding: 20px;
+
+    border: 1px solid var(--payment-border);
+    border-radius: 10px;
+
+    background: var(--payment-white);
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.sue-payment-method:hover:not(.sue-payment-method--disabled):not(.sue-payment-method--unavailable) {
+    border-color: var(--payment-olive);
+
+    background: var(--payment-surface);
+}
+
+.sue-payment-method--selected {
+    border-color: var(--payment-olive);
+
+    background: #f5f7ef;
+
+    box-shadow:
+        0 0 0 1px var(--payment-olive);
+}
+
+.sue-payment-method--unavailable {
+    border-color: #e3e5dd;
+
+    background: #f7f7f3;
+
+    cursor: not-allowed;
+}
+
+.sue-payment-method--disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   NATIVE RADIO INPUT
+   ========================================================= */
+
+.sue-payment-method-input {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+}
+
+.sue-payment-method:focus-within {
+    outline: 2px solid var(--payment-olive);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   CUSTOM RADIO INDICATOR
+   ========================================================= */
+
+.sue-payment-method-radio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin-top: 13px;
+
+    border: 1.5px solid #b9c2b3;
+    border-radius: 50%;
+
+    background: var(--payment-white);
+
+    transition:
+        border-color 180ms ease,
+        background-color 180ms ease;
+}
+
+.sue-payment-method-radio>span {
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: var(--payment-olive);
+}
+
+.sue-payment-method--selected .sue-payment-method-radio {
+    border-color: var(--payment-olive);
+}
+
+.sue-payment-method--unavailable .sue-payment-method-radio {
+    border-color: #d2d6ce;
+
+    background: #eeeeea;
+}
+
+/* =========================================================
+   PAYMENT METHOD ICON
+   ========================================================= */
+
+.sue-payment-method-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 47px;
+    height: 47px;
+
+    border: 1px solid #e1e5d9;
+    border-radius: 9px;
+
+    background: var(--payment-sage);
+    color: var(--payment-primary);
+}
+
+.sue-payment-method--mpesa .sue-payment-method-icon {
+    background: #e8f0df;
+    color: #3b592d;
+}
+
+.sue-payment-method--card .sue-payment-method-icon {
+    background: #e8e9db;
+    color: #1d3523;
+}
+
+.sue-payment-method--cash .sue-payment-method-icon {
+    background: #f1eadc;
+    color: #79633e;
+}
+
+.sue-payment-method--bank .sue-payment-method-icon {
+    background: #e9eee7;
+    color: #36543d;
+}
+
+.sue-payment-method--unavailable .sue-payment-method-icon {
+    border-color: #e3e5dd;
+
+    background: #edeee8;
+    color: #8a9386;
+}
+
+/* =========================================================
+   PAYMENT METHOD CONTENT
+   ========================================================= */
+
+.sue-payment-method-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    flex: 1;
+
+    min-width: 0;
+}
+
+.sue-payment-method-title-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.sue-payment-method-title-row>strong {
+    color: var(--payment-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-payment-method-description {
+    color: var(--payment-muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+}
+
+.sue-payment-method--unavailable .sue-payment-method-title-row>strong {
+    color: #788075;
+}
+
+/* =========================================================
+   RECOMMENDED LABEL
+   ========================================================= */
+
+.sue-payment-method-recommended {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 7px;
+
+    border-radius: 4px;
+
+    background: var(--payment-sage);
+    color: var(--payment-olive);
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* =========================================================
+   SUPPORTED PAYMENT NETWORKS
+   ========================================================= */
+
+.sue-payment-method-networks {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    margin-top: 3px;
+}
+
+.sue-payment-method-networks>span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 40px;
+    min-height: 24px;
+
+    padding: 4px 8px;
+
+    border: 1px solid var(--payment-border);
+    border-radius: 4px;
+
+    background: var(--payment-white);
+    color: var(--payment-primary);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   UNAVAILABLE REASON
+   ========================================================= */
+
+.sue-payment-method-reason {
+    color: var(--payment-warning);
+
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   SELECTED CHECKMARK
+   ========================================================= */
+
+.sue-payment-method-check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 24px;
+    height: 24px;
+
+    margin-top: 10px;
+
+    border-radius: 50%;
+
+    background: var(--payment-olive);
+    color: var(--payment-white);
+}
+
+/* =========================================================
+   SELECTED METHOD INFORMATION
+   ========================================================= */
+
+.sue-payment-selected-information {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    padding: 20px;
+
+    border: 1px solid var(--payment-border);
+    border-radius: 10px;
+
+    background: var(--payment-surface);
+}
+
+.sue-payment-selected-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sue-payment-selected-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 43px;
+    height: 43px;
+
+    border-radius: 8px;
+
+    background: var(--payment-sage);
+    color: var(--payment-primary);
+}
+
+.sue-payment-selected-heading>div {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.sue-payment-selected-heading h3 {
+    margin: 0 0 4px;
+
+    color: var(--payment-primary);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sue-payment-selected-heading p {
+    margin: 0;
+
+    color: var(--payment-muted);
+
+    font-size: 11px;
+}
+
+.sue-payment-selected-check {
+    flex-shrink: 0;
+
+    color: var(--payment-olive);
+}
+
+.sue-payment-selected-instructions {
+    margin: 0;
+
+    color: var(--payment-muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    white-space: pre-line;
+}
+
+.sue-payment-selected-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid var(--payment-border);
+
+    color: var(--payment-muted);
+}
+
+.sue-payment-selected-notice svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    color: var(--payment-olive);
+}
+
+.sue-payment-selected-notice p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   REVIEW NOTICE
+   ========================================================= */
+
+.sue-payment-review-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 16px 18px;
+
+    border: 1px solid var(--payment-border);
+    border-radius: 8px;
+
+    background: var(--payment-cream);
+    color: var(--payment-primary);
+}
+
+.sue-payment-review-notice svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-payment-review-notice p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   ERROR AND VALIDATION STATES
+   ========================================================= */
+
+.sue-payment-error,
+.sue-payment-validation,
+.sue-payment-unavailable-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    padding: 15px 17px;
+
+    border: 1px solid #eed2ce;
+    border-radius: 8px;
+
+    background: var(--payment-error-bg);
+    color: var(--payment-error);
+}
+
+.sue-payment-error>svg,
+.sue-payment-validation>svg,
+.sue-payment-unavailable-notice>svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+}
+
+.sue-payment-error>div {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.sue-payment-error strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.sue-payment-error p,
+.sue-payment-validation p,
+.sue-payment-unavailable-notice p {
+    margin: 0;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.sue-payment-unavailable-notice {
+    border-color: #e8dcbf;
+
+    background: var(--payment-warning-bg);
+    color: var(--payment-warning);
+}
+
+.sue-payment-error-retry {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    margin-top: 10px;
+    padding: 3px 0;
+
+    border: 0;
+
+    background: transparent;
+    color: inherit;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.sue-payment-error-retry:hover:not(:disabled) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* =========================================================
+   EMPTY STATE
+   ========================================================= */
+
+.sue-payment-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+
+    padding: 40px 25px;
+
+    border: 1px dashed #cfd5c9;
+    border-radius: 10px;
+
+    background: var(--payment-surface);
+
+    text-align: center;
+}
+
+.sue-payment-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 65px;
+    height: 65px;
+
+    margin-bottom: 3px;
+
+    border-radius: 50%;
+
+    background: var(--payment-sage);
+    color: var(--payment-olive);
+}
+
+.sue-payment-empty h3 {
+    margin: 0;
+
+    color: var(--payment-primary);
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.sue-payment-empty p {
+    max-width: 350px;
+
+    margin: 0;
+
+    color: var(--payment-muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================================
+   RETRY BUTTON
+   ========================================================= */
+
+.sue-payment-retry {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 40px;
+
+    margin-top: 5px;
+    padding: 10px 17px;
+
+    border: 1px solid var(--payment-olive);
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--payment-olive);
+
+    font-size: 12px;
+    font-weight: 700;
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease;
+}
+
+.sue-payment-retry:hover:not(:disabled) {
+    background: var(--payment-olive);
+    color: var(--payment-white);
+}
+
+.sue-payment-retry:disabled,
+.sue-payment-error-retry:disabled {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   LOADING STATE
+   ========================================================= */
+
+.sue-payment-loading {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.sue-payment-loading-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 3px;
+
+    color: var(--payment-muted);
+
+    font-size: 13px;
+}
+
+.sue-payment-loading-message svg {
+    color: var(--payment-olive);
+}
+
+.sue-payment-skeleton {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    min-height: 100px;
+
+    padding: 20px;
+
+    border: 1px solid var(--payment-border);
+    border-radius: 10px;
+}
+
+.sue-payment-skeleton-radio,
+.sue-payment-skeleton-icon,
+.sue-payment-skeleton-content>span {
+    background: linear-gradient(90deg,
+            #e9ebe3 25%,
+            #f3f4ee 50%,
+            #e9ebe3 75%);
+
+    background-size: 200% 100%;
+
+    animation:
+        sue-payment-shimmer 1.5s ease infinite;
+}
+
+.sue-payment-skeleton-radio {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+}
+
+.sue-payment-skeleton-icon {
+    flex-shrink: 0;
+
+    width: 47px;
+    height: 47px;
+
+    border-radius: 9px;
+}
+
+.sue-payment-skeleton-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    flex: 1;
+}
+
+.sue-payment-skeleton-content>span {
+    width: 45%;
+    height: 13px;
+
+    border-radius: 4px;
+}
+
+.sue-payment-skeleton-content>span:last-child {
+    width: 80%;
+    height: 10px;
+}
+
+@keyframes sue-payment-shimmer {
+    from {
+        background-position: 200% 0;
+    }
+
+    to {
+        background-position: -200% 0;
+    }
+}
+
+/* =========================================================
+   CHECKOUT NAVIGATION
+   ========================================================= */
+
+.sue-payment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--payment-border);
+}
+
+.sue-payment-back,
+.sue-payment-continue {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 48px;
+
+    padding: 12px 21px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+/* =========================================================
+   BACK BUTTON
+   ========================================================= */
+
+.sue-payment-back {
+    border: 1px solid var(--payment-border);
+
+    background: var(--payment-white);
+    color: var(--payment-primary);
+}
+
+.sue-payment-back:hover:not(:disabled) {
+    border-color: var(--payment-olive);
+
+    background: var(--payment-surface);
+}
+
+.sue-payment-back:disabled {
+    opacity: 0.5;
+}
+
+/* =========================================================
+   CONTINUE BUTTON
+   ========================================================= */
+
+.sue-payment-continue {
+    min-width: 190px;
+
+    margin-left: auto;
+
+    border: 1px solid var(--payment-primary);
+
+    background: var(--payment-primary);
+    color: var(--payment-white);
+}
+
+.sue-payment-continue:hover:not(:disabled) {
+    border-color: var(--payment-olive);
+
+    background: var(--payment-olive);
+
+    box-shadow:
+        0 4px 12px rgba(29, 53, 35, 0.12);
+}
+
+.sue-payment-continue:disabled {
+    border-color: #b7bfb2;
+
+    background: #b7bfb2;
+    color: #ffffff;
+
+    box-shadow: none;
+}
+
+/* =========================================================
+   SPINNER
+   ========================================================= */
+
+.sue-payment-spinner {
+    flex-shrink: 0;
+
+    animation:
+        sue-payment-spin 800ms linear infinite;
+}
+
+@keyframes sue-payment-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
+.sue-payment button:focus-visible {
+    outline: 2px solid var(--payment-olive);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@media (max-width: 1024px) {
+    .sue-payment {
+        gap: 23px;
+    }
+
+    .sue-payment-method {
+        gap: 12px;
+
+        padding: 17px;
+    }
+
+    .sue-payment-method-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .sue-payment-method-radio {
+        margin-top: 12px;
+    }
+}
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .sue-payment {
+        gap: 20px;
+    }
+
+    .sue-payment-header {
+        gap: 12px;
+    }
+
+    .sue-payment-header-icon {
+        width: 43px;
+        height: 43px;
+
+        border-radius: 9px;
+    }
+
+    .sue-payment-header-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+
+    .sue-payment-header h2 {
+        font-size: 20px;
+    }
+
+    .sue-payment-header p {
+        font-size: 12px;
+    }
+
+    .sue-payment-method {
+        gap: 10px;
+
+        padding: 15px 12px;
+    }
+
+    .sue-payment-method-radio {
+        width: 18px;
+        height: 18px;
+
+        margin-top: 10px;
+    }
+
+    .sue-payment-method-icon {
+        width: 38px;
+        height: 38px;
+
+        border-radius: 7px;
+    }
+
+    .sue-payment-method-icon svg {
+        width: 21px;
+        height: 21px;
+    }
+
+    .sue-payment-method-title-row>strong {
+        font-size: 13px;
+    }
+
+    .sue-payment-method-description {
+        font-size: 11px;
+    }
+
+    .sue-payment-method-check {
+        width: 20px;
+        height: 20px;
+
+        margin-top: 9px;
+    }
+
+    .sue-payment-selected-information {
+        padding: 16px;
+    }
+
+    .sue-payment-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 11px;
+    }
+
+    .sue-payment-back,
+    .sue-payment-continue {
+        width: 100%;
+        min-width: 0;
+
+        margin-left: 0;
+    }
+
+    .sue-payment-empty {
+        padding: 30px 17px;
+    }
+}
+
+/* =========================================================
+   SMALL MOBILE
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .sue-payment-method {
+        gap: 8px;
+
+        padding: 13px 10px;
+    }
+
+    .sue-payment-method-icon {
+        width: 33px;
+        height: 33px;
+    }
+
+    .sue-payment-method-radio {
+        margin-top: 8px;
+    }
+
+    .sue-payment-method-check {
+        display: none;
+    }
+
+    .sue-payment-method-recommended {
+        font-size: 9px;
+    }
+
+    .sue-payment-preview-notice,
+    .sue-payment-review-notice,
+    .sue-payment-error,
+    .sue-payment-validation {
+        padding: 12px;
+    }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sue-payment *,
+    .sue-payment *::before,
+    .sue-payment *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+    }
+}

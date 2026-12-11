@@ -1,0 +1,377 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261206041533
+Username: DESKTOP-DIE4PRU\USER
+RunAs User: DESKTOP-DIE4PRU\USER
+Configuration Name: 
+Machine: DESKTOP-DIE4PRU (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Program Files\Microsoft VS Code\645f29cc31\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 20952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\ved\sue\reports\frontend-redesign\20261206-041533-482\42.5-cinematic-wellness.txt
+============================================================================
+SUE - STEP 42.5
+CINEMATIC WELLNESS AND BOOKS REFINEMENT
+============================================================================
+
+1. VERIFY COMMITTED BASELINE
+[PASS] Committed Step 42.4 manifest exists.
+[PASS] Authoritative manifest SHA256 verified.
+[PASS] Previous installation committed and compiled.
+[PASS] Original inventory: 222 files.
+[PASS] All 222 original source hashes verified.
+[PASS] Local Vite compiler exists.
+
+2. VERIFY WELLNESS ARCHITECTURE
+[PASS] Existing source: pages\programs\ProgramsPage.jsx
+[PASS] Existing source: pages\programs\ProgramDetailsPage.jsx
+[PASS] Existing source: pages\programs\ProgramRegistrationPage.jsx
+[PASS] Existing source: components\programs\ProgramCard.jsx
+[PASS] Existing source: components\programs\ProgramGrid.jsx
+[PASS] Existing source: components\programs\ProgramFilters.jsx
+[PASS] Existing source: components\programs\EditorialPrograms.css
+[PASS] Existing source: components\books\CinematicBooks.css
+[PASS] Existing source: components\books\CinematicBookMotion.jsx
+[PASS] Existing source: components\books\CinematicBookMotion.css
+[PASS] Existing source: services\programs.service.js
+[PASS] Existing source: assets\images\editorial\wellness-interior.jpg
+[PASS] Existing source: assets\images\editorial\books-collection.jpg
+[PASS] Actual programme class names discovered.
+  .sue-program-actions
+  .sue-program-badge
+  .sue-program-badge--
+  .sue-program-button
+  .sue-program-button--primary
+  .sue-program-button--secondary
+  .sue-program-card
+  .sue-program-category
+  .sue-program-description
+  .sue-program-details-accordion
+  .sue-program-details-accordion-body
+  .sue-program-details-audience
+  .sue-program-details-availability
+  .sue-program-details-availability-error
+  .sue-program-details-breadcrumbs
+  .sue-program-details-category
+  .sue-program-details-checklist
+  .sue-program-details-container
+  .sue-program-details-cover
+  .sue-program-details-date-range
+  .sue-program-details-error
+  .sue-program-details-error-icon
+  .sue-program-details-facilitator
+  .sue-program-details-facilitator-content
+  .sue-program-details-facilitator-image
+  .sue-program-details-facilitator-role
+  .sue-program-details-hero
+  .sue-program-details-image-fallback
+  .sue-program-details-intro
+  .sue-program-details-layout
+  .sue-program-details-loading
+  .sue-program-details-loading-main
+  .sue-program-details-loading-sidebar
+  .sue-program-details-main
+  .sue-program-details-metadata
+  .sue-program-details-meta-icon
+  .sue-program-details-meta-item
+  .sue-program-details-module-number
+  .sue-program-details-module-title
+  .sue-program-details-notice
+  .sue-program-details-page
+  .sue-program-details-price
+  .sue-program-details-primary-button
+  .sue-program-details-qualifications
+  .sue-program-details-registration
+  .sue-program-details-registration-facts
+  .sue-program-details-registration-label
+  .sue-program-details-registration-note
+  .sue-program-details-related
+  .sue-program-details-related-heading
+  .sue-program-details-schedule
+  .sue-program-details-secondary-button
+  .sue-program-details-section
+  .sue-program-details-session
+  .sue-program-details-session-date
+  .sue-program-details-session-time
+  .sue-program-details-sidebar
+  .sue-program-details-skeleton
+  .sue-program-details-slots
+  .sue-program-fallback-circle
+  .sue-program-filter-apply
+  .sue-program-filter-count
+  .sue-program-filter-error
+  .sue-program-filter-field
+  .sue-program-filter-header
+  .sue-program-filter-option
+  .sue-program-filter-option-count
+  .sue-program-filter-option-label
+  .sue-program-filter-options
+  .sue-program-filter-price-form
+  .sue-program-filter-price-grid
+  .sue-program-filter-price-input
+  .sue-program-filter-reset
+  .sue-program-filters
+  .sue-program-filter-search
+  .sue-program-filter-section
+  .sue-program-filter-section-content
+  .sue-program-filter-section-heading
+  .sue-program-filter-skeleton
+  .sue-program-filter-title
+  .sue-program-grid
+  .sue-program-grid-item
+  .sue-program-grid-items
+  .sue-program-grid-load-more
+  .sue-program-grid-mobile-filters
+  .sue-program-grid-page-button
+  .sue-program-grid-page-direction
+  .sue-program-grid-page-ellipsis
+  .sue-program-grid-page-numbers
+  .sue-program-grid-pagination
+  .sue-program-grid-refresh-error
+  .sue-program-grid-result-summary
+  .sue-program-grid-skeleton-block
+  .sue-program-grid-skeleton-button
+  .sue-program-grid-skeleton-card
+  .sue-program-grid-skeleton-category
+  .sue-program-grid-skeleton-content
+  .sue-program-grid-skeleton-description
+  .sue-program-grid-skeleton-image
+  .sue-program-grid-skeleton-meta
+  .sue-program-grid-skeleton-meta-item
+  .sue-program-grid-skeleton-price
+  .sue-program-grid-skeleton-title
+  .sue-program-grid-sort
+  .sue-program-grid-spinning
+  .sue-program-grid-state
+  .sue-program-grid-state-button
+  .sue-program-grid-state--error
+  .sue-program-grid-state-icon
+  .sue-program-grid-toolbar
+  .sue-program-grid-toolbar-end
+  .sue-program-grid-toolbar-start
+  .sue-program-grid-updating
+  .sue-program-grid-view-toggle
+  .sue-program-image
+  .sue-program-image-fallback
+  .sue-program-image-link
+  .sue-program-information
+  .sue-program-media
+  .sue-program-metadata
+  .sue-program-meta-item
+  .sue-program-price
+  .sue-program-price-label
+  .sue-program-pricing
+  .sue-program-registration-availability
+  .sue-program-registration-back-link
+  .sue-program-registration-breadcrumbs
+  .sue-program-registration-category
+  .sue-program-registration-checkbox-row
+  .sue-program-registration-consent-item
+  .sue-program-registration-consents
+  .sue-program-registration-container
+  .sue-program-registration-cost-row
+  .sue-program-registration-costs
+  .sue-program-registration-error
+  .sue-program-registration-field
+  .sue-program-registration-field-error
+  .sue-program-registration-field-row
+  .sue-program-registration-fields
+  .sue-program-registration-form
+  .sue-program-registration-header
+  .sue-program-registration-help-link
+  .sue-program-registration-image
+  .sue-program-registration-image-fallback
+  .sue-program-registration-information
+  .sue-program-registration-layout
+  .sue-program-registration-loading
+  .sue-program-registration-loading-main
+  .sue-program-registration-loading-summary
+  .sue-program-registration-page
+  .sue-program-registration-panel
+  .sue-program-registration-panel-description
+  .sue-program-registration-panel-heading
+  .sue-program-registration-panel-icon
+  .sue-program-registration-primary-button
+  .sue-program-registration-receipt
+  .sue-program-registration-required
+  .sue-program-registration-requirements
+  .sue-program-registration-secondary-button
+  .sue-program-registration-sidebar
+  .sue-program-registration-skeleton
+  .sue-program-registration-spinner
+  .sue-program-registration-state
+  .sue-program-registration-state-actions
+  .sue-program-registration-state-icon
+  .sue-program-registration-status-text
+  .sue-program-registration-success
+  .sue-program-registration-success-actions
+  .sue-program-registration-success-icon
+  .sue-program-registration-summary
+  .sue-program-registration-summary-facts
+  .sue-program-registration-summary-note
+  .sue-program-registration-summary-program
+  .sue-program-registration-text-button
+  .sue-program-registration-total
+  .sue-program-registration-warning
+  .sue-program-registration-wellness-notice
+  .sue-programs-active-filters
+  .sue-programs-active-label
+  .sue-programs-breadcrumbs
+  .sue-programs-catalogue
+  .sue-programs-catalogue-layout
+  .sue-programs-clear-filters
+  .sue-programs-contact
+  .sue-programs-contact-button
+  .sue-programs-contact-content
+  .sue-programs-contact-icon
+  .sue-programs-contact-inner
+  .sue-programs-container
+  .sue-programs-eyebrow
+  .sue-programs-filter-chip
+  .sue-programs-hero
+  .sue-programs-hero-content
+  .sue-programs-hero-image-fallback
+  .sue-programs-hero-layout
+  .sue-programs-hero-media
+  .sue-programs-lookup-error
+  .sue-programs-mobile-body
+  .sue-programs-mobile-dialog
+  .sue-programs-mobile-footer
+  .sue-programs-mobile-header
+  .sue-programs-mobile-panel
+  .sue-programs-mobile-reset
+  .sue-programs-mobile-results
+  .sue-programs-notice
+  .sue-programs-page
+  .sue-programs-results
+  .sue-programs-section-heading
+  .sue-programs-sidebar
+  .sue-program-title
+  .sue-v2-program-card
+  .sue-v2-program-card-footer
+  .sue-v2-program-card-list
+  .sue-v2-program-category-options
+  .sue-v2-program-category-rail
+  .sue-v2-program-chapter
+  .sue-v2-program-chapter-nav
+  .sue-v2-program-detail-hero
+  .sue-v2-program-detail-intro
+  .sue-v2-program-details
+  .sue-v2-program-discover
+  .sue-v2-program-filters
+  .sue-v2-program-filter-section
+  .sue-v2-program-grid
+  .sue-v2-program-registration
+  .sue-v2-program-registration-card
+  .sue-v2-programs-explore
+  .sue-v2-programs-hero
+  .sue-v2-programs-page
+  .sue-v2-registration-chapter
+  .sue-v2-registration-nav
+  .sue-v2-registration-program-name
+  .sue-v2-registration-summary
+
+3. CREATE PROTECTED BACKUP
+[PASS] Complete 222-file backup verified.
+
+4. CORRECT BOOKS PRESENTATION SELECTORS
+[PASS] Books refinement not previously installed.
+[PASS] Existing cover selector declaration located.
+[PASS] Existing reveal selector declaration located.
+[PASS] Book selectors corrected using verified class names.
+
+5. PREPARE WELLNESS INTERACTION ENGINE
+
+6. PREPARE WELLNESS DESIGN SYSTEM
+
+7. GENERATE VERIFIED PROGRAMME SELECTORS
+[MATCHED] Programme media
+  .sue-program-media
+[MATCHED] Programme titles
+  .sue-program-title
+[MATCHED] Programme descriptions
+  .sue-program-description
+[MATCHED] Programme filter panels
+  .sue-program-filters
+  .sue-v2-program-filters
+[MATCHED] Programme details layout
+  .sue-program-details-layout
+  .sue-program-details-main
+[MATCHED] Programme form panels
+  .sue-program-registration-form
+  .sue-program-registration-panel
+  .sue-program-registration-summary
+  .sue-v2-program-registration-card
+[MATCHED] Programme action buttons
+  .sue-program-details-primary-button
+  .sue-program-registration-primary-button
+Generated selector groups: 7
+
+8. PREPARE WELLNESS PAGE INTEGRATION
+[PASS] Original programme catalogue preserved.
+[PASS] Original programme details preserved.
+[PASS] Original registration component preserved.
+[PASS] New target available: components\programs\CinematicWellness.jsx
+[PASS] New target available: components\programs\CinematicWellness.css
+
+9. INSTALL CINEMATIC WELLNESS
+[PASS] Installed: components\books\CinematicBooks.css
+[PASS] Installed: components\books\CinematicBookMotion.jsx
+[PASS] Installed: components\programs\CinematicWellness.jsx
+[PASS] Installed: components\programs\CinematicWellness.css
+[PASS] Installed: pages\programs\ProgramsPage.jsx
+[PASS] Installed: pages\programs\ProgramDetailsPage.jsx
+[PASS] Installed: pages\programs\ProgramRegistrationPage.jsx
+
+10. VERIFY PROTECTED SOURCE
+[PASS] All 217 protected original files unchanged.
+[PASS] Expected final inventory: 224 files.
+[PASS] Protected contract registered: services\programs.service.js
+[PASS] Functional source preserved: services\programs.service.js
+[PASS] Protected contract registered: services\books.service.js
+[PASS] Functional source preserved: services\books.service.js
+[PASS] Protected contract registered: components\programs\ProgramCard.jsx
+[PASS] Functional source preserved: components\programs\ProgramCard.jsx
+[PASS] Protected contract registered: components\programs\ProgramGrid.jsx
+[PASS] Functional source preserved: components\programs\ProgramGrid.jsx
+[PASS] Protected contract registered: components\programs\ProgramFilters.jsx
+[PASS] Functional source preserved: components\programs\ProgramFilters.jsx
+[PASS] Protected contract registered: components\books\BookCard.jsx
+[PASS] Functional source preserved: components\books\BookCard.jsx
+[PASS] Protected contract registered: context\CartContext.jsx
+[PASS] Functional source preserved: context\CartContext.jsx
+[PASS] Protected contract registered: routes\AppRoutes.jsx
+[PASS] Functional source preserved: routes\AppRoutes.jsx
+
+11. PRODUCTION BUILD
+
+[PASS] Production build completed.
+
+12. COMMIT SOURCE MANIFEST
+[PASS] Committed source manifest verified.
+Manifest: C:\ved\sue\reports\frontend-redesign\20261206-041533-482\42.5-source-integrity-manifest.json
+Manifest SHA256: C804F5E014C8341B227BFA2AAF7F6BB2D71325FAC7552384672F971A0E129C44
+
+============================================================================
+Committed: True
+Build passed: True
+Rollback failures: 0
+Browser visual approval: Pending
+Programme API and registration logic: Preserved
+Backend, admin and database: Untouched
+Backup: C:\ved\sue\backups\frontend-redesign\42.5-20261206-041533-482
+Report: C:\ved\sue\reports\frontend-redesign\20261206-041533-482\42.5-cinematic-wellness.txt
+STEP 42.5: PASSED
+============================================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261206041555
+**********************
